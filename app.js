@@ -68,8 +68,8 @@
   function dishNode(item, lang) {
     var primary = item.pendingName ? item.name.zh : item.name[lang];
     var nameKids = [primary];
-    (item.tags || []).forEach(function (tag) { nameKids.push(tagNode(tag, lang)); });
-    if (item.pendingName) { nameKids.push(h('span', { class: 'tag pending', lang: 'zh-Hans' }, [D.ui.pending[lang]])); }
+    (item.tags || []).forEach(function (tag) { nameKids.push(' ', tagNode(tag, lang)); });
+    if (item.pendingName) { nameKids.push(' ', h('span', { class: 'tag pending', lang: 'zh-Hans' }, [D.ui.pending[lang]])); }
 
     var body = [
       h('div', { class: 'dish-top' }, [
@@ -176,7 +176,7 @@
     D.sections.map(function (s) { return { id: s.id, title: s.title }; })
       .concat([{ id: 'visit', title: ui.visit }])
       .forEach(function (entry) {
-        var btn = h('button', { type: 'button' }, [entry.title[lang]]);
+        var btn = h('button', { type: 'button', 'data-target': entry.id }, [entry.title[lang]]);
         btn.addEventListener('click', function () {
           var target = $(entry.id);
           if (target) { target.scrollIntoView({ block: 'start' }); }
@@ -208,7 +208,39 @@
     visit.appendChild(h('div', { class: 'actions' }, [routeButton(lang, false)]));
 
     $('foot').textContent = ui.foot[lang];
+    markCurrent();
   }
+
+  // Show on the chips which section is on screen right now.
+  var currentId = null;
+  function markCurrent() {
+    var jump = $('jump');
+    var line = jump.getBoundingClientRect().bottom + 24;
+    var found = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.section, .visit'), function (sec) {
+      if (sec.getBoundingClientRect().top <= line) { found = sec.id; }
+    });
+    // at the very end of the page the last section may be too short to reach the line
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { found = 'visit'; }
+    var changed = found !== currentId;
+    currentId = found;
+    Array.prototype.forEach.call(jump.querySelectorAll('button'), function (btn) {
+      var on = btn.getAttribute('data-target') === found;
+      if (on) { btn.setAttribute('aria-current', 'true'); } else { btn.removeAttribute('aria-current'); }
+      if (on && changed) {
+        // keep the active chip in view inside the chip row, without moving the page
+        var left = btn.offsetLeft - (jump.clientWidth - btn.offsetWidth) / 2;
+        jump.scrollLeft = Math.max(0, left);
+      }
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; markCurrent(); });
+  }, { passive: true });
+  window.addEventListener('resize', markCurrent);
 
   function setLang(lang) {
     try { window.localStorage.setItem(STORE_KEY, lang); } catch (e) { /* storage not available */ }

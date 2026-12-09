@@ -11,8 +11,11 @@
   --rule-strong: rgba(30, 29, 27, 0.55);
   --veg: #4E6A35;
   --hot: #8E2F25;
-  --font-display: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', Georgia, serif;
-  --font-body: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', Georgia, serif;
+  --font-cjk: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', Georgia, serif;
+  /* Latin text first in a Latin serif with lining figures; Chinese falls through to the CJK faces */
+  --font-latin: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
+  --font-display: var(--font-cjk);
+  --font-body: var(--font-latin);
   color-scheme: light;
 }
 
@@ -28,6 +31,9 @@ body {
   font-size: 16px;
   line-height: 1.5;
 }
+
+html:lang(zh) { --font-body: var(--font-cjk); }
+[lang|="zh"] { font-family: var(--font-cjk); }
 
 img { max-width: 100%; }
 
@@ -72,7 +78,8 @@ img { max-width: 100%; }
   font: inherit;
   font-size: 13px;
   line-height: 1;
-  padding: 8px 9px;
+  min-height: 40px;
+  padding: 0 10px;
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -91,7 +98,7 @@ img { max-width: 100%; }
 }
 .tagline {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: inherit;
   font-size: 22px;
   font-weight: 700;
   line-height: 1.3;
@@ -136,13 +143,15 @@ img { max-width: 100%; }
   font-size: 14px;
   line-height: 1;
   white-space: nowrap;
-  padding: 9px 14px;
+  min-height: 40px;
+  padding: 0 15px;
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
 }
+.jump button[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* Menu sections */
 .section { padding-top: 34px; scroll-margin-top: 62px; }
@@ -151,6 +160,18 @@ img { max-width: 100%; }
   align-items: flex-end;
   gap: 12px;
   margin: 0 0 6px;
+  position: relative;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.section-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--rule-strong);
 }
 .section-head .big {
   font-family: var(--font-display);
@@ -211,6 +232,7 @@ img { max-width: 100%; }
   overflow: hidden;
 }
 .photo .mark { height: 22px; width: auto; opacity: 0.28; }
+.photo span { padding: 0 8px; }
 .photo.has-img { border: 0; }
 .photo.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -241,7 +263,6 @@ img { max-width: 100%; }
 
 .tag {
   display: inline-block;
-  margin-left: 6px;
   padding: 2px 4px;
   border: 1px solid currentColor;
   border-radius: 3px;
@@ -252,8 +273,8 @@ img { max-width: 100%; }
   vertical-align: 2px;
   white-space: nowrap;
 }
-.tag.veg, .tag.vegan { color: var(--veg); }
-.tag.hot { color: var(--hot); }
+.tag.veg, .tag.vegan { color: var(--veg); border-color: transparent; padding-left: 0; padding-right: 0; letter-spacing: 0.12em; }
+.tag.hot { color: var(--card); background: var(--hot); border-color: var(--hot); border-radius: 2px; }
 .tag.pending { color: var(--accent); border-style: dashed; font-weight: 400; }
 
 /* Noodle types and the five colours */
@@ -289,7 +310,7 @@ img { max-width: 100%; }
   font-size: 13px;
   color: var(--muted);
 }
-.legend .tag { margin-left: 0; margin-right: 6px; }
+.legend .tag { margin-right: 6px; }
 
 /* Visit */
 .visit { padding-top: 34px; scroll-margin-top: 62px; }

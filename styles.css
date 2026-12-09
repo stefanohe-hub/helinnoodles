@@ -180,6 +180,8 @@ img { max-width: 100%; }
   font-size: 40px;
   font-weight: 700;
   line-height: 1;
+  flex: none;
+  white-space: nowrap; /* keep 小吃 on one line; the Western label wraps beside it */
 }
 .section-head .label {
   padding-bottom: 5px;

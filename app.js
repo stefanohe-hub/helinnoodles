@@ -101,7 +101,7 @@
     var primary = item.pendingName ? item.name.zh : item.name[lang];
     var nameKids = [primary];
     (item.tags || []).forEach(function (tag) { nameKids.push(' ', tagNode(tag, lang)); });
-    if (item.pendingName) { nameKids.push(' ', h('span', { class: 'tag pending', lang: 'zh-Hans' }, [D.ui.pending[lang]])); }
+    if (item.pendingName) { nameKids.push(' ', h('span', { class: 'tag pending' }, [D.ui.pending[lang]])); }
 
     var body = [
       h('div', { class: 'dish-top' }, [
@@ -184,7 +184,7 @@
     var draft = $('draft');
     if (D.draft) {
       draft.hidden = false;
-      draft.lang = 'zh-Hans';
+      draft.lang = HTML_LANG[lang];
       draft.textContent = ui.draft[lang];
     } else {
       draft.hidden = true;

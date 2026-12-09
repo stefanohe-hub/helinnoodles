@@ -9,7 +9,7 @@ window.HELIN = {
   draft: true,
 
   ui: {
-    draft: { zh: '草稿预览：照片还没放，翻译和饮品价格待确认。', en: '草稿预览：照片还没放，翻译和饮品价格待确认。', nl: '草稿预览：照片还没放，翻译和饮品价格待确认。', fr: '草稿预览：照片还没放，翻译和饮品价格待确认。' },
+    draft: { zh: '草稿预览：照片还没放，翻译和饮品价格待确认。', en: 'Draft preview: photos to come; translations and drink prices not yet confirmed.', nl: 'Voorlopige versie: foto’s volgen; vertalingen en drankprijzen zijn nog niet bevestigd.', fr: 'Version provisoire : photos à venir ; traductions et prix des boissons à confirmer.' },
     tagline: { zh: '兰州牛肉面', en: 'Lanzhou beef noodles', nl: 'Lanzhou-rundvleesnoedels', fr: 'Nouilles au bœuf de Lanzhou' },
     daily: { zh: '每天 10:00 – 22:00', en: 'Open daily 10:00 – 22:00', nl: 'Elke dag open 10:00 – 22:00', fr: 'Ouvert tous les jours 10:00 – 22:00' },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
@@ -17,7 +17,7 @@ window.HELIN = {
     jump: { zh: '菜单分类', en: 'Menu sections', nl: 'Onderdelen van de kaart', fr: 'Rubriques de la carte' },
     photoSoon: { zh: '照片待放', en: 'Photo coming', nl: 'Foto volgt', fr: 'Photo à venir' },
     priceSoon: { zh: '价格待定', en: 'Prices to be announced', nl: 'Prijzen volgen', fr: 'Prix à venir' },
-    pending: { zh: '待确认', en: '待确认', nl: '待确认', fr: '待确认' },
+    pending: { zh: '待确认', en: 'to be confirmed', nl: 'nog te bevestigen', fr: 'à confirmer' },
     pcs: { zh: '个', en: 'pcs', nl: 'stuks', fr: 'pièces' },
     chooseNoodle: { zh: '面型任选', en: 'Choose your noodle', nl: 'Kies je noedel', fr: 'Choisissez vos nouilles' },
     fiveColours: {

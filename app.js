@@ -65,7 +65,7 @@
       return open;
     }
     return h('div', { class: 'photo' }, [
-      h('img', { class: 'mark', src: 'img/he.png', alt: '' }),
+      h('img', { class: 'mark', src: 'img/he.svg', alt: '' }),
       h('span', null, [D.ui.photoSoon[lang]])
     ]);
   }

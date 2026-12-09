@@ -139,6 +139,10 @@ img { max-width: 100%; }
   scrollbar-width: none;
 }
 .jump::-webkit-scrollbar { display: none; }
+/* With a mouse a sideways-scrolling row is awkward: let the chips wrap onto a second line instead. */
+@media (hover: hover) and (pointer: fine) {
+  .jump { flex-wrap: wrap; overflow-x: visible; }
+}
 .jump button {
   flex: 0 0 auto;
   font: inherit;
@@ -156,7 +160,7 @@ img { max-width: 100%; }
 .jump button[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* Menu sections */
-.section { padding-top: 34px; scroll-margin-top: 62px; }
+.section { padding-top: 34px; scroll-margin-top: var(--jump-h, 62px); }
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -350,7 +354,7 @@ html.viewing { overflow: hidden; }
 .legend .tag { margin-right: 6px; }
 
 /* Visit */
-.visit { padding-top: 34px; scroll-margin-top: 62px; }
+.visit { padding-top: 34px; scroll-margin-top: var(--jump-h, 62px); }
 .info { margin: 14px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 18px; }
 .info dt { font-size: 13px; color: var(--muted); padding-top: 2px; }
 .info dd { margin: 0; font-size: 16px; line-height: 1.4; }

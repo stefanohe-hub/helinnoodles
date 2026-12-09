@@ -258,8 +258,14 @@
 
   // Show on the chips which section is on screen right now.
   var currentId = null;
+  var barHeight = 0;
   function markCurrent() {
     var jump = $('jump');
+    // the chip row can be one or two lines tall: sections stop just below it when a chip is pressed
+    if (jump.offsetHeight !== barHeight) {
+      barHeight = jump.offsetHeight;
+      document.documentElement.style.setProperty('--jump-h', barHeight + 'px');
+    }
     var line = jump.getBoundingClientRect().bottom + 24;
     var found = null;
     Array.prototype.forEach.call(document.querySelectorAll('.section, .visit'), function (sec) {

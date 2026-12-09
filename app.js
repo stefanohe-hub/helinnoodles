@@ -61,7 +61,7 @@
       var open = h('button', { type: 'button', class: 'photo has-img', 'aria-label': altText }, [
         h('img', { src: item.photo, alt: altText, loading: 'lazy' })
       ]);
-      open.addEventListener('click', function () { showPhoto(item.photo, altText); });
+      open.addEventListener('click', function () { showPhoto(item.photoLarge || item.photo, altText); });
       return open;
     }
     return h('div', { class: 'photo' }, [

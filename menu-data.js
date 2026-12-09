@@ -3,6 +3,8 @@
    Each text has four languages: zh (中文), en (English), nl (Nederlands), fr (Français).
    photo: null  = no photo yet (a "photo coming" slot is shown)
    photo: 'photos/xxx.jpg' = show this photo
+   photoLarge: 'photos/large/xxx.jpg' = bigger copy for the tap-to-enlarge view (optional)
+   Both are written by ~/Documents/Helin/_tools/add_dish_photo.py <dish-id> <photo file>
    photo: false = this row never shows a photo slot
    price: null  = price not decided yet */
 window.HELIN = {

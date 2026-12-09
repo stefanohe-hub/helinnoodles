@@ -73,6 +73,7 @@
   // Large view of a dish photo. Closes on tap, on the close button or with Escape.
   // The small list picture shows at once; the large one replaces it when it has loaded.
   var opener = null;
+  var CLOSE_LABEL = { 'zh-Hans': '关闭', en: 'Close', nl: 'Sluiten', fr: 'Fermer' };
   function showPhoto(src, caption, thumb) {
     var box = $('viewer');
     if (!box) {
@@ -85,6 +86,7 @@
       document.body.appendChild(box);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hidePhoto(); } });
     }
+    box.querySelector('.viewer-close').setAttribute('aria-label', CLOSE_LABEL[document.documentElement.lang] || 'Close');
     var img = box.querySelector('img');
     opener = document.activeElement;
     img.setAttribute('data-want', src);

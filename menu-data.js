@@ -193,11 +193,12 @@ window.HELIN = {
           items: [
             { id: 'soft-drinks', price: null, photo: false,
               name: { zh: '汽水 · 矿泉水', en: 'Soft drinks & water', nl: 'Frisdrank & water', fr: 'Sodas & eaux' },
+              // \u00A0 is a space that does not break: each brand name stays on one line
               desc: {
-                zh: 'Spa Blauw / Rood · Cola / Cola Zero · Fanta · Lipton Ice Tea · Schweppes Tonic · 王老吉',
-                en: 'Spa Blauw / Rood · Cola / Cola Zero · Fanta · Lipton Ice Tea · Schweppes Tonic · Wong Lo Kat',
-                nl: 'Spa Blauw / Rood · Cola / Cola Zero · Fanta · Lipton Ice Tea · Schweppes Tonic · Wong Lo Kat',
-                fr: 'Spa Blauw / Rood · Cola / Cola Zero · Fanta · Lipton Ice Tea · Schweppes Tonic · Wong Lo Kat'
+                zh: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · 王老吉',
+                en: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat',
+                nl: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat',
+                fr: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat'
               } },
             { id: 'tsingtao', price: null, photo: false,
               name: { zh: '青岛啤酒', en: 'Tsingtao Beer', nl: 'Tsingtao-bier', fr: 'Bière Tsingtao' } },

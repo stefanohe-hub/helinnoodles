@@ -46,13 +46,16 @@
     return 'en';
   }
 
+  // The small line above a heading shows the name in the other script: English on the Chinese page, Chinese elsewhere.
+  function altLang(lang) { return lang === 'zh' ? 'en' : 'zh'; }
+
   function tagNode(tag, lang) {
     var text = tag === 'hot' ? (lang === 'zh' ? '辣' : D.ui.legendHot[lang]) : TAG_TEXT[tag];
     return h('span', { class: 'tag ' + tag }, [text]);
   }
 
   function priceNode(price) {
-    return h('span', { class: 'price' }, ['€ ' + price]);
+    return h('span', { class: 'price' }, ['€ ' + price]);
   }
 
   function photoNode(item, altText, lang) {
@@ -111,36 +114,44 @@
     opener = null;
   }
 
-  function dishNode(item, lang) {
+  function rowNode(item, lang) {
     var primary = item.pendingName ? item.name.zh : item.name[lang];
     var nameKids = [primary];
     (item.tags || []).forEach(function (tag) { nameKids.push(' ', tagNode(tag, lang)); });
     if (item.pendingName) { nameKids.push(' ', h('span', { class: 'tag pending' }, [D.ui.pending[lang]])); }
 
+    var price = null;
+    if (item.price) {
+      price = priceNode(item.price);
+    } else if (!item.variants) {
+      // no price yet: a dash for the eye, the words for a screen reader
+      price = h('span', { class: 'price none' }, [
+        h('span', { 'aria-hidden': 'true' }, ['—']),
+        h('span', { class: 'sr' }, [D.ui.priceSoon[lang]])
+      ]);
+    }
+
     var body = [
-      h('div', { class: 'dish-top' }, [
-        h('h4', { class: 'dish-name' }, nameKids),
-        item.price ? priceNode(item.price) : null
-      ])
+      h('div', { class: 'row-top' }, [h('h4', { class: 'name' }, nameKids), price])
     ];
 
     if (lang !== 'zh' && !item.pendingName) {
-      body.push(h('p', { class: 'dish-sub dish-zh', lang: 'zh-Hans' }, [item.name.zh]));
+      body.push(h('p', { class: 'alt', lang: 'zh-Hans' }, [item.name.zh]));
     }
 
     var parts = [];
     if (item.desc && item.desc[lang]) { parts.push(item.desc[lang]); }
     if (item.pcs) { parts.push(item.pcs + ' ' + D.ui.pcs[lang]); }
-    if (parts.length) { body.push(h('p', { class: 'dish-sub' }, [parts.join(' · ')])); }
+    if (parts.length) { body.push(h('p', { class: 'alt' }, [parts.join(' · ')])); }
 
     if (item.variants) {
       body.push(h('ul', { class: 'variants' }, item.variants.map(function (v) {
-        return h('li', null, [v.label[lang] + ' ', priceNode(v.price)]);
+        return h('li', null, [h('span', null, [v.label[lang]]), priceNode(v.price)]);
       })));
     }
 
     var photo = photoNode(item, primary, lang);
-    return h('li', { class: photo ? 'dish' : 'dish no-photo' }, [photo, h('div', { class: 'dish-body' }, body)]);
+    return h('li', { class: photo ? 'row' : 'row no-photo' }, [photo, h('div', { class: 'row-body' }, body)]);
   }
 
   function groupNode(group, lang) {
@@ -148,57 +159,46 @@
     if (group.title) {
       var headKids = [h('span', null, [group.title[lang]])];
       if (lang !== 'zh') { headKids.push(h('span', { class: 'zh', lang: 'zh-Hans' }, [group.title.zh])); }
-      (group.tags || []).forEach(function (tag) { headKids.push(tagNode(tag, lang)); });
-      kids.push(h('h3', { class: 'group-head' }, headKids));
+      (group.tags || []).forEach(function (tag) { headKids.push(' ', tagNode(tag, lang)); });
+      kids.push(h('h3', null, headKids));
     }
-    kids.push(h('ul', { class: 'dishes' }, group.items.map(function (item) { return dishNode(item, lang); })));
+    kids.push(h('ul', { class: 'list' }, group.items.map(function (item) { return rowNode(item, lang); })));
     return h('div', { class: 'group' }, kids);
   }
 
-  function sectionHead(title, lang, extraClass) {
-    return h('h2', { class: 'section-head' + (extraClass ? ' ' + extraClass : '') }, [
-      h('span', { class: 'big', lang: 'zh-Hans' }, [title.zh]),
-      lang !== 'zh' ? h('span', { class: 'label' }, [title[lang]]) : null
-    ]);
-  }
-
-  function noodleBox(lang) {
-    return h('div', { class: 'noodle-box' }, [
-      h('h3', null, [D.ui.chooseNoodle[lang]]),
-      h('ul', { class: 'noodle-types' }, D.noodleTypes.map(function (n) {
-        return h('li', null, [
-          h('span', { lang: 'zh-Hans' }, [n.zh]),
-          lang !== 'zh' ? h('span', { class: 'py' }, [n.pinyin]) : null
-        ]);
-      })),
-      h('ul', { class: 'five', lang: 'zh-Hans' }, D.fiveColours.map(function (c) {
-        return h('li', null, [h('span', { class: 'dot', style: 'background:' + c.colour }), c.zh]);
-      })),
-      h('p', { class: 'five-text' }, [D.ui.fiveColours[lang]])
-    ]);
-  }
-
   function sectionNode(section, lang) {
-    var kids = [sectionHead(section.title, lang)];
-    if (section.pricesPending) { kids.push(h('p', { class: 'section-note' }, [D.ui.priceSoon[lang]])); }
+    var other = altLang(lang);
+    var head = [
+      h('p', { class: 'eyebrow', lang: HTML_LANG[other] }, [section.title[other]]),
+      h('h2', { class: lang === 'zh' ? 'cjk' : null }, [section.title[lang]])
+    ];
+    if (section.pricesPending) { head.push(h('p', { class: 'sec-note' }, [D.ui.priceSoon[lang]])); }
+    var kids = [h('header', { class: 'sec-head' }, head)];
+    if (section.showNoodleTypes) {
+      kids.push(h('div', { class: 'types' }, [
+        h('p', null, [D.ui.chooseNoodle[lang]]),
+        h('ul', null, D.noodleTypes.map(function (n) {
+          return h('li', { lang: 'zh-Hans' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]);
+        }))
+      ]));
+    }
     section.groups.forEach(function (group) { kids.push(groupNode(group, lang)); });
-    if (section.showNoodleTypes) { kids.push(noodleBox(lang)); }
-    return h('section', { class: 'section', id: section.id }, kids);
+    return h('section', { class: 'sec', id: section.id }, kids);
   }
 
-  function routeButton(lang, primary) {
-    return h('a', { class: primary ? 'btn primary' : 'btn', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [D.ui.route[lang]]);
+  function routeButton(lang) {
+    return h('a', { class: 'pill', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [D.ui.route[lang]]);
   }
 
   function render(lang) {
     var ui = D.ui;
+    var other = altLang(lang);
     document.documentElement.lang = HTML_LANG[lang];
-    document.title = lang === 'zh' ? '禾临阁 HELIN NOODLES · ' + D.ui.tagline.zh : 'HELIN NOODLES 禾临阁 · ' + D.ui.tagline[lang];
+    document.title = lang === 'zh' ? '禾临阁 HELIN NOODLES · ' + ui.tagline.zh : 'HELIN NOODLES 禾临阁 · ' + ui.tagline[lang];
 
     var draft = $('draft');
     if (D.draft) {
       draft.hidden = false;
-      draft.lang = HTML_LANG[lang];
       draft.textContent = ui.draft[lang];
     } else {
       draft.hidden = true;
@@ -208,82 +208,94 @@
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
 
-    var intro = $('intro');
-    clear(intro);
-    intro.appendChild(h('h2', { class: 'tagline' }, [ui.tagline[lang]]));
-    intro.appendChild(h('p', { class: 'facts' }, [D.shop.street + ', ' + D.shop.city + ' · ' + ui.daily[lang]]));
-    intro.appendChild(h('div', { class: 'actions' }, [
-      routeButton(lang, true),
-      h('a', { class: 'btn', href: D.shop.phoneLink }, [ui.call[lang]])
-    ]));
+    // opening screen
+    $('hero-eyebrow').textContent = ui.tagline[lang];
+    var sub = $('hero-sub');
+    clear(sub);
+    sub.appendChild(document.createTextNode(D.shop.street + ', ' + D.shop.city));
+    sub.appendChild(h('br'));
+    sub.appendChild(document.createTextNode(ui.daily[lang]));
+    var cta = $('hero-cta');
+    clear(cta);
+    cta.appendChild(routeButton(lang));
+    cta.appendChild(h('a', { class: 'more', href: D.shop.phoneLink }, [ui.call[lang] + ' ›']));
 
-    var jump = $('jump');
+    // the five colours: the sentence is split at its colon into a headline and a second line
+    var statement = $('statement');
+    clear(statement);
+    statement.appendChild(h('ul', { class: 'five', lang: 'zh-Hans' }, D.fiveColours.map(function (c) {
+      return h('li', null, [h('i', { style: 'background:' + c.colour }), c.zh]);
+    })));
+    var five = /^(.*?)\s*[:：]\s*(.+)$/.exec(ui.fiveColours[lang]);
+    statement.appendChild(h('p', { class: 'big' }, [five ? five[1] : ui.fiveColours[lang]]));
+    if (five) { statement.appendChild(h('p', { class: 'big-sub' }, [five[2].charAt(0).toUpperCase() + five[2].slice(1)])); }
+
+    var tiles = $('tiles');
+    clear(tiles);
+    tiles.setAttribute('aria-label', ui.jump[lang]);
+    var jump = $('jump-in');
     clear(jump);
-    jump.setAttribute('aria-label', ui.jump[lang]);
-    D.sections.map(function (s) { return { id: s.id, title: s.title }; })
-      .concat([{ id: 'visit', title: ui.visit }])
-      .forEach(function (entry) {
-        var btn = h('button', { type: 'button', 'data-target': entry.id }, [entry.title[lang]]);
-        btn.addEventListener('click', function () {
-          var target = $(entry.id);
-          if (target) { target.scrollIntoView({ block: 'start' }); }
-        });
-        jump.appendChild(btn);
-      });
-
+    $('jump').setAttribute('aria-label', ui.jump[lang]);
     var menu = $('menu');
     clear(menu);
-    D.sections.forEach(function (section) { menu.appendChild(sectionNode(section, lang)); });
+    D.sections.forEach(function (section, i) {
+      tiles.appendChild(h('a', { class: i === 0 ? 'tile dark' : 'tile', href: '#' + section.id }, [
+        h('small', { lang: HTML_LANG[other] }, [section.title[other]]),
+        h('b', { class: lang === 'zh' ? 'cjk' : null }, [section.title[lang]])
+      ]));
+      jump.appendChild(h('a', { href: '#' + section.id, 'data-target': section.id }, [section.title[lang]]));
+      menu.appendChild(sectionNode(section, lang));
+    });
+    jump.appendChild(h('a', { href: '#visit', 'data-target': 'visit' }, [ui.visit[lang]]));
 
+    // the spicy mark needs no explanation: it says "spicy" in the visitor's language
     var legend = $('legend');
     clear(legend);
     legend.appendChild(h('span', null, [h('span', { class: 'tag vegan' }, ['VEGAN']), ui.legendVegan[lang]]));
     legend.appendChild(h('span', null, [h('span', { class: 'tag veg' }, ['VEG']), ui.legendVeg[lang]]));
-    legend.appendChild(h('span', null, [h('span', { class: 'tag hot' }, ['辣']), ui.legendHot[lang]]));
 
     var visit = $('visit');
     clear(visit);
-    visit.appendChild(sectionHead(ui.visit, lang, 'small'));
-    visit.appendChild(h('dl', { class: 'info' }, [
-      h('dt', null, [ui.address[lang]]),
-      h('dd', null, [D.shop.street, h('br'), D.shop.city]),
-      h('dt', null, [ui.hours[lang]]),
-      h('dd', null, [ui.daily[lang]]),
-      h('dt', null, [ui.phone[lang]]),
-      h('dd', null, [h('a', { href: D.shop.phoneLink }, [D.shop.phoneText])])
+    visit.appendChild(h('p', { class: 'eyebrow' }, [ui.visit[lang]]));
+    visit.appendChild(h('h2', null, [D.shop.street, h('br'), D.shop.city]));
+    visit.appendChild(h('p', { class: 'visit-hours' }, [ui.daily[lang]]));
+    visit.appendChild(h('p', { class: 'cta' }, [
+      routeButton(lang),
+      h('a', { class: 'pill ghost', href: D.shop.phoneLink }, [D.shop.phoneText])
     ]));
-    visit.appendChild(h('div', { class: 'actions' }, [routeButton(lang, false)]));
+    visit.appendChild(h('p', { class: 'foot' }, [ui.foot[lang]]));
 
-    $('foot').textContent = ui.foot[lang];
     markCurrent();
   }
 
-  // Show on the chips which section is on screen right now.
+  // Show in the row of section names which section is on screen right now.
   var currentId = null;
   var barHeight = 0;
   function markCurrent() {
-    var jump = $('jump');
-    // the chip row can be one or two lines tall: sections stop just below it when a chip is pressed
-    if (jump.offsetHeight !== barHeight) {
-      barHeight = jump.offsetHeight;
+    var bar = $('jump');
+    var strip = $('jump-in');
+    // the row can be one or two lines tall: sections stop just below it when a name is pressed
+    if (bar.offsetHeight !== barHeight) {
+      barHeight = bar.offsetHeight;
       document.documentElement.style.setProperty('--jump-h', barHeight + 'px');
     }
-    var line = jump.getBoundingClientRect().bottom + 24;
+    // the row sticks under the top bar; a section counts once its top has passed just below that place
+    var line = document.querySelector('.nav').offsetHeight + barHeight + 24;
     var found = null;
-    Array.prototype.forEach.call(document.querySelectorAll('.section, .visit'), function (sec) {
+    Array.prototype.forEach.call(document.querySelectorAll('.sec, .visit'), function (sec) {
       if (sec.getBoundingClientRect().top <= line) { found = sec.id; }
     });
     // at the very end of the page the last section may be too short to reach the line
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { found = 'visit'; }
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { found = 'visit'; }
     var changed = found !== currentId;
     currentId = found;
-    Array.prototype.forEach.call(jump.querySelectorAll('button'), function (btn) {
-      var on = btn.getAttribute('data-target') === found;
-      if (on) { btn.setAttribute('aria-current', 'true'); } else { btn.removeAttribute('aria-current'); }
+    Array.prototype.forEach.call(strip.querySelectorAll('a'), function (link) {
+      var on = link.getAttribute('data-target') === found;
+      if (on) { link.setAttribute('aria-current', 'true'); } else { link.removeAttribute('aria-current'); }
       if (on && changed) {
-        // keep the active chip in view inside the chip row, without moving the page
-        var left = btn.offsetLeft - (jump.clientWidth - btn.offsetWidth) / 2;
-        jump.scrollLeft = Math.max(0, left);
+        // keep the active name in view inside the row, without moving the page
+        var left = link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2;
+        strip.scrollLeft = Math.max(0, left);
       }
     });
   }
@@ -305,7 +317,23 @@
         window.history.replaceState(null, '', url.toString());
       }
     } catch (e) { /* older browsers: the address stays as it was */ }
+    // names are longer in some languages, so every row changes height: remember the first dish on screen
+    // and put it back at the same place, so the visitor does not lose their spot
+    var line = document.querySelector('.nav').offsetHeight + barHeight;
+    var marks = document.querySelectorAll('.row, .visit');
+    var keep = -1;
+    var was = 0;
+    for (var i = 0; i < marks.length; i++) {
+      var box = marks[i].getBoundingClientRect();
+      if (box.bottom > line) { keep = i; was = box.top; break; }
+    }
+    currentId = null;
     render(lang);
+    if (keep >= 0 && window.scrollY > 0 && was < window.innerHeight) {
+      var now = document.querySelectorAll('.row, .visit')[keep].getBoundingClientRect().top;
+      window.scrollBy({ top: now - was, behavior: 'instant' });
+      markCurrent();
+    }
   }
 
   $('lang').addEventListener('click', function (event) {

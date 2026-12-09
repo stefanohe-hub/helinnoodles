@@ -123,7 +123,7 @@ window.HELIN = {
           title: { zh: '手工小吃', en: 'Handmade snacks', nl: 'Huisgemaakte snacks', fr: 'Snacks faits maison' },
           items: [
             { id: 'rou-jia-mo', price: '8,80', photo: null,
-              name: { zh: '招牌牛肉夹馍', en: 'Signature Beef Rou Jia Mo', nl: 'Rou Jia Mo van het huis', fr: 'Rou Jia Mo maison' },
+              name: { zh: '招牌牛肉夹馍', en: 'Signature Beef Rou Jia Mo', nl: 'Rou Jia Mo met rundvlees, van het huis', fr: 'Rou Jia Mo au bœuf, spécialité maison' },
               desc: { en: 'Braised beef in flatbread', nl: 'Gestoofd rundvlees in een plat broodje', fr: 'Bœuf braisé dans un petit pain plat' } },
             { id: 'wonton-soup', price: '8,80', photo: null, pcs: 5,
               name: { zh: '鸡肉馄饨汤', en: 'Chicken Wonton Soup', nl: 'Wontonsoep met kip', fr: 'Soupe de wontons au poulet' } },
@@ -153,7 +153,7 @@ window.HELIN = {
             { id: 'cucumber', price: '6,80', photo: null,
               name: { zh: '凉拌黄瓜', en: 'Cucumber Salad', nl: 'Komkommersalade', fr: 'Salade de concombre' } },
             { id: 'wood-ear', price: '6,80', photo: null,
-              name: { zh: '凉拌木耳', en: 'Wood Ear Mushroom Salad', nl: 'Salade van zwarte boomoorzwam', fr: 'Salade de champignons noirs' } },
+              name: { zh: '凉拌木耳', en: 'Wood Ear Mushroom Salad', nl: 'Salade van zwarte paddenstoelen (mu-err)', fr: 'Salade de champignons noirs' } },
             { id: 'potato', price: '6,80', photo: null,
               name: { zh: '凉拌土豆丝', en: 'Shredded Potato Salad', nl: 'Salade van fijngesneden aardappel', fr: 'Salade de pommes de terre émincées' } },
             { id: 'seaweed', price: '6,80', photo: null,

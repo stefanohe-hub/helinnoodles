@@ -61,7 +61,7 @@
       var open = h('button', { type: 'button', class: 'photo has-img', 'aria-label': altText }, [
         h('img', { src: item.photo, alt: altText, loading: 'lazy' })
       ]);
-      open.addEventListener('click', function () { showPhoto(item.photoLarge || item.photo, altText); });
+      open.addEventListener('click', function () { showPhoto(item.photoLarge || item.photo, altText, item.photo); });
       return open;
     }
     return h('div', { class: 'photo' }, [
@@ -71,7 +71,9 @@
   }
 
   // Large view of a dish photo. Closes on tap, on the close button or with Escape.
-  function showPhoto(src, caption) {
+  // The small list picture shows at once; the large one replaces it when it has loaded.
+  var opener = null;
+  function showPhoto(src, caption, thumb) {
     var box = $('viewer');
     if (!box) {
       box = h('div', { id: 'viewer', class: 'viewer', role: 'dialog', 'aria-modal': 'true', hidden: '' }, [
@@ -84,7 +86,14 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hidePhoto(); } });
     }
     var img = box.querySelector('img');
-    img.src = src;
+    opener = document.activeElement;
+    img.setAttribute('data-want', src);
+    img.src = thumb || src;
+    if (thumb && thumb !== src) {
+      var big = new Image();
+      big.onload = function () { if (!box.hidden && img.getAttribute('data-want') === src) { img.src = src; } };
+      big.src = src;
+    }
     img.alt = caption;
     box.querySelector('.viewer-cap').textContent = caption;
     box.hidden = false;
@@ -93,8 +102,11 @@
   }
   function hidePhoto() {
     var box = $('viewer');
-    if (box) { box.hidden = true; }
+    if (!box || box.hidden) { return; }
+    box.hidden = true;
     document.documentElement.classList.remove('viewing');
+    if (opener && opener.focus) { opener.focus(); }
+    opener = null;
   }
 
   function dishNode(item, lang) {

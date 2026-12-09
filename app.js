@@ -31,6 +31,9 @@
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
 
   function startLang() {
+    // a link can choose the language: …/?lang=nl (handy for a QR code or a shared link)
+    var asked = /[?&]lang=([a-z]{2})/i.exec(window.location.search || '');
+    if (asked && LANGS.indexOf(asked[1].toLowerCase()) >= 0) { return asked[1].toLowerCase(); }
     try {
       var saved = window.localStorage.getItem(STORE_KEY);
       if (LANGS.indexOf(saved) >= 0) { return saved; }
@@ -55,14 +58,43 @@
   function photoNode(item, altText, lang) {
     if (item.photo === false) { return null; }
     if (item.photo) {
-      return h('div', { class: 'photo has-img' }, [
+      var open = h('button', { type: 'button', class: 'photo has-img', 'aria-label': altText }, [
         h('img', { src: item.photo, alt: altText, loading: 'lazy' })
       ]);
+      open.addEventListener('click', function () { showPhoto(item.photo, altText); });
+      return open;
     }
     return h('div', { class: 'photo' }, [
       h('img', { class: 'mark', src: 'img/he.png', alt: '' }),
       h('span', null, [D.ui.photoSoon[lang]])
     ]);
+  }
+
+  // Large view of a dish photo. Closes on tap, on the close button or with Escape.
+  function showPhoto(src, caption) {
+    var box = $('viewer');
+    if (!box) {
+      box = h('div', { id: 'viewer', class: 'viewer', role: 'dialog', 'aria-modal': 'true', hidden: '' }, [
+        h('button', { type: 'button', class: 'viewer-close', 'aria-label': 'Close' }, ['×']),
+        h('img', { alt: '' }),
+        h('p', { class: 'viewer-cap' })
+      ]);
+      box.addEventListener('click', hidePhoto);
+      document.body.appendChild(box);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hidePhoto(); } });
+    }
+    var img = box.querySelector('img');
+    img.src = src;
+    img.alt = caption;
+    box.querySelector('.viewer-cap').textContent = caption;
+    box.hidden = false;
+    document.documentElement.classList.add('viewing');
+    box.querySelector('.viewer-close').focus();
+  }
+  function hidePhoto() {
+    var box = $('viewer');
+    if (box) { box.hidden = true; }
+    document.documentElement.classList.remove('viewing');
   }
 
   function dishNode(item, lang) {
@@ -147,6 +179,7 @@
   function render(lang) {
     var ui = D.ui;
     document.documentElement.lang = HTML_LANG[lang];
+    document.title = lang === 'zh' ? '禾临阁 HELIN NOODLES · ' + D.ui.tagline.zh : 'HELIN NOODLES 禾临阁 · ' + D.ui.tagline[lang];
 
     var draft = $('draft');
     if (D.draft) {
@@ -244,6 +277,14 @@
 
   function setLang(lang) {
     try { window.localStorage.setItem(STORE_KEY, lang); } catch (e) { /* storage not available */ }
+    // if the address chose a language, keep it in step with the button the visitor pressed
+    try {
+      if (/[?&]lang=/.test(window.location.search) && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (e) { /* older browsers: the address stays as it was */ }
     render(lang);
   }
 

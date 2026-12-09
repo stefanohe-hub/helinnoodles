@@ -233,7 +233,40 @@ img { max-width: 100%; }
 }
 .photo .mark { height: 22px; width: auto; opacity: 0.28; }
 .photo span { padding: 0 8px; }
-.photo.has-img { border: 0; }
+.photo.has-img { border: 0; padding: 0; cursor: zoom-in; font: inherit; }
+
+/* Large photo view */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 56px 16px 24px;
+  background: rgba(30, 29, 27, 0.92);
+  cursor: zoom-out;
+}
+.viewer[hidden] { display: none; }
+.viewer img { max-width: 100%; max-height: calc(100% - 48px); object-fit: contain; }
+.viewer-cap { margin: 0; color: var(--paper); font-size: 16px; font-weight: 600; text-align: center; }
+.viewer-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+html.viewing { overflow: hidden; }
 .photo.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .dish-body { min-width: 0; }

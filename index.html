@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>禾临阁 HELIN NOODLES</title>
+<meta name="claude:search" content="Website of the noodle restaurant 禾临阁 HELIN NOODLES in Antwerp. It lists the menu with prices in Chinese, English, Dutch and French, with a slot for a photo of each dish, plus address, opening hours, phone and a directions button. A restaurant menu page on cream paper with serif type, made for phones.">
+<meta name="description" content="禾临阁 HELIN NOODLES · 兰州牛肉面 · Suikerrui 30, Antwerpen">
+<!-- Draft: keep search engines away until the content is confirmed. Remove this line at launch. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="draft" id="draft" hidden></p>
+
+  <header class="top">
+    <h1 class="brand"><img src="img/logo-hor.png" alt="禾临阁" width="557" height="188"><span class="brand-en" lang="en">HELIN NOODLES</span></h1>
+    <div class="lang" id="lang" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="nl" lang="nl">NL</button>
+      <button type="button" data-lang="fr" lang="fr">FR</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="intro"></section>
+    <nav class="jump" id="jump"></nav>
+    <div id="menu"></div>
+    <section class="legend" id="legend"></section>
+    <section class="visit" id="visit"></section>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <noscript>
+    <p class="noscript">禾临阁 HELIN NOODLES · Suikerrui 30, 2000 Antwerpen · 10:00 – 22:00 · +32 485 49 57 60</p>
+  </noscript>
+</div>
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

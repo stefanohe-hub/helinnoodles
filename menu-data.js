@@ -59,11 +59,11 @@ window.HELIN = {
   ],
 
   fiveColours: [
-    { zh: '一清', colour: '#E3ECEC' },
-    { zh: '二白', colour: '#FFFFFF' },
-    { zh: '三红', colour: '#A63A26' },
-    { zh: '四绿', colour: '#5E7A3A' },
-    { zh: '五黄', colour: '#D9B35A' }
+    { zh: '一清', en: 'Clear', nl: 'Helder', fr: 'Clair', colour: '#E3ECEC' },
+    { zh: '二白', en: 'White', nl: 'Wit', fr: 'Blanc', colour: '#FFFFFF' },
+    { zh: '三红', en: 'Red', nl: 'Rood', fr: 'Rouge', colour: '#A63A26' },
+    { zh: '四绿', en: 'Green', nl: 'Groen', fr: 'Vert', colour: '#5E7A3A' },
+    { zh: '五黄', en: 'Golden', nl: 'Goudgeel', fr: 'Doré', colour: '#D9B35A' }
   ],
 
   sections: [

@@ -220,11 +220,13 @@
     cta.appendChild(routeButton(lang));
     cta.appendChild(h('a', { class: 'more', href: D.shop.phoneLink }, [ui.call[lang] + ' ›']));
 
-    // the five colours: the sentence is split at its colon into a headline and a second line
+    // the five colours: each Chinese word gets its translation beside it; the sentence is split at its colon into a headline and a second line
     var statement = $('statement');
     clear(statement);
-    statement.appendChild(h('ul', { class: 'five', lang: 'zh-Hans' }, D.fiveColours.map(function (c) {
-      return h('li', null, [h('i', { style: 'background:' + c.colour }), c.zh]);
+    statement.appendChild(h('ul', { class: lang === 'zh' ? 'five' : 'five tr5' }, D.fiveColours.map(function (c) {
+      var kids = [h('i', { style: 'background:' + c.colour }), h('span', { lang: 'zh-Hans' }, [c.zh])];
+      if (lang !== 'zh' && c[lang]) { kids.push(h('span', { class: 'tr' }, [c[lang]])); }
+      return h('li', null, kids);
     })));
     var five = /^(.*?)\s*[:：]\s*(.+)$/.exec(ui.fiveColours[lang]);
     statement.appendChild(h('p', { class: 'big' }, [five ? five[1] : ui.fiveColours[lang]]));

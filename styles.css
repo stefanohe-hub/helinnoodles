@@ -43,7 +43,7 @@ a { color: inherit; }
 .lang button[aria-pressed="true"] { color: var(--cream); font-weight: 700; }
 
 /* Opening screen */
-.hero { position: relative; overflow: hidden; text-align: center; color: var(--cream); margin-top: calc(-1 * var(--nav-h)); padding: calc(var(--nav-h) + 56px) 24px 0;
+.hero { position: relative; overflow: hidden; text-align: center; color: var(--cream); margin-top: calc(-1 * var(--nav-h)); padding: calc(var(--nav-h) + 44px) 24px 0;
   background: radial-gradient(120% 70% at 50% 16%, var(--cocoa-hi) 0%, var(--cocoa) 60%, var(--cocoa-lo) 100%); }
 .hero .eyebrow { color: var(--gold); }
 .hero-logo { margin: 24px auto 0; width: min(62vw, 280px); }
@@ -54,19 +54,25 @@ a { color: inherit; }
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: var(--cream); color: var(--cocoa); font-size: 15px; font-weight: 600; text-decoration: none; }
 .pill.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(241, 233, 218, 0.45); }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--gold); text-decoration: none; }
-.hero-art { margin: 36px auto -44px; width: 112px; }
+.hero-art { margin: 28px auto -30px; width: 76px; }
 .hero-art svg { display: block; width: 100%; height: auto; }
 
 /* The five colours of the bowl */
-.statement { padding: 64px 24px 0; text-align: center; }
+.statement { padding: 48px 24px 0; text-align: center; }
 .five { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-size: 13px; color: var(--muted); }
 .five li { display: flex; align-items: center; gap: 6px; }
+/* Other languages: dot, Chinese word and its translation stand in a column, five across */
+.five.tr5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; max-width: 400px; margin-left: auto; margin-right: auto; }
+.five.tr5 li { flex-direction: column; gap: 2px; line-height: 1.35; }
+.five.tr5 i { margin-bottom: 6px; }
+.five.tr5 span:first-of-type { color: var(--ink); }
+.five .tr { font-size: 12px; }
 .five i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(30, 29, 27, 0.28); }
 .big { margin: 0 auto; max-width: 21em; font-size: 22px; line-height: 1.4; font-weight: 600; text-wrap: balance; }
 .big-sub { margin: 10px auto 0; max-width: 30em; font-size: 16px; line-height: 1.55; color: var(--muted); text-wrap: balance; }
 
 /* Four big blocks, one per part of the menu */
-.tiles { max-width: 760px; margin: 0 auto; padding: 44px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles { max-width: 760px; margin: 0 auto; padding: 36px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 116px; padding: 18px 18px 20px; border-radius: 22px; background: var(--card); color: var(--ink); text-decoration: none; }
 .tile:nth-child(-n+2) { grid-column: 1 / -1; }
 .tile.dark { background: var(--cocoa); color: var(--cream); }
@@ -164,6 +170,9 @@ html.viewing { overflow: hidden; }
 @media (min-width: 720px) {
   .hero { padding-top: calc(var(--nav-h) + 84px); }
   .hero-logo { width: 340px; }
+  .hero-art { margin: 36px auto -44px; width: 112px; }
+  .statement { padding-top: 64px; }
+  .tiles { padding-top: 44px; }
   .big { font-size: 28px; }
   .big-sub { font-size: 18px; }
   .tiles { grid-template-columns: repeat(4, 1fr); }
@@ -176,6 +185,14 @@ html.viewing { overflow: hidden; }
   .row.no-photo { grid-template-columns: minmax(0, 1fr); }
   .photo { width: 92px; height: 92px; font-size: 12px; }
   .photo .mark { height: 24px; }
+}
+
+/* Wide screens: the dishes stand in two columns, so the list is half as long */
+@media (min-width: 1000px) {
+  .nav-in { max-width: 1100px; }
+  .tiles, .sec { max-width: 1100px; }
+  .list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+  .row:nth-child(2) { border-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

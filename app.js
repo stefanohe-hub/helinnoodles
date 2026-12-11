@@ -178,7 +178,11 @@
       kids.push(h('div', { class: 'types' }, [
         h('p', null, [D.ui.chooseNoodle[lang]]),
         h('ul', null, D.noodleTypes.map(function (n) {
-          return h('li', { lang: 'zh-Hans' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]);
+          var note = lang !== 'zh' && n.note && n.note[lang];
+          return h('li', { lang: 'zh-Hans', class: note ? 'has-note' : null }, [
+            h('span', { class: 'type-name' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]),
+            note ? h('span', { class: 'type-note', lang: HTML_LANG[lang] }, [note]) : null
+          ]);
         }))
       ]));
     }

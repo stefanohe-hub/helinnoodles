@@ -11,7 +11,7 @@ window.HELIN = {
   draft: true,
 
   ui: {
-    draft: { zh: '草稿预览：照片还没放，翻译和饮品价格待确认。', en: 'Draft preview: photos to come; translations and drink prices not yet confirmed.', nl: 'Voorlopige versie: foto’s volgen; vertalingen en drankprijzen zijn nog niet bevestigd.', fr: 'Version provisoire : photos à venir ; traductions et prix des boissons à confirmer.' },
+    draft: { zh: '草稿预览：照片还没放，甜品价格待定。', en: 'Draft preview: photos to come; dessert prices not yet set.', nl: 'Voorlopige versie: foto’s volgen; de dessertprijzen zijn nog niet bepaald.', fr: 'Version provisoire : photos à venir ; prix des desserts à confirmer.' },
     tagline: { zh: '兰州牛肉面', en: 'Lanzhou beef noodles', nl: 'Lanzhou-rundvleesnoedels', fr: 'Nouilles au bœuf de Lanzhou' },
     daily: { zh: '每天 10:00\u00A0–\u00A022:00', en: 'Open daily 10:00\u00A0–\u00A022:00', nl: 'Elke dag open 10:00\u00A0–\u00A022:00', fr: 'Ouvert tous les jours 10:00\u00A0–\u00A022:00' },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
@@ -51,11 +51,12 @@ window.HELIN = {
     mapLink: 'https://www.google.com/maps/dir/?api=1&destination=Suikerrui+30%2C+2000+Antwerpen'
   },
 
+  // note = a few words for guests who do not know the four shapes (not shown in Chinese)
   noodleTypes: [
-    { zh: '二细', pinyin: 'Er xi' },
-    { zh: '三细', pinyin: 'San xi' },
-    { zh: '韭叶', pinyin: 'Jiu ye' },
-    { zh: '宽', pinyin: 'Kuan' }
+    { zh: '二细', pinyin: 'Er xi', note: { en: 'round, thicker', nl: 'rond, dikker', fr: 'rondes, plus épaisses' } },
+    { zh: '三细', pinyin: 'San xi', note: { en: 'round, thin', nl: 'rond, dun', fr: 'rondes, fines' } },
+    { zh: '韭叶', pinyin: 'Jiu ye', note: { en: 'flat, narrow', nl: 'plat, smal', fr: 'plates, étroites' } },
+    { zh: '宽', pinyin: 'Kuan', note: { en: 'flat, wide', nl: 'plat, breed', fr: 'plates, larges' } }
   ],
 
   fiveColours: [
@@ -104,7 +105,7 @@ window.HELIN = {
           items: [
             { id: 'zhajiang', price: '16,80', photo: null,
               name: { zh: '炸酱面', en: 'Zhajiang Noodles', nl: 'Zhajiang-noedels', fr: 'Nouilles zhajiang' },
-              desc: { en: 'Savoury bean sauce', nl: 'Hartige bonensaus', fr: 'Sauce salée aux haricots fermentés' } },
+              desc: { zh: '牛肉炸酱', en: 'Savoury bean sauce with beef', nl: 'Hartige bonensaus met rundvlees', fr: 'Sauce salée aux haricots fermentés, au bœuf' } },
             { id: 'dry-beef', price: '16,80', photo: null,
               name: { zh: '干拌牛肉面', en: 'Dry-Tossed Beef Noodles', nl: 'Droge noedels met rundvlees', fr: 'Nouilles sèches au bœuf' } },
             { id: 'scallion-oil', price: '13,80', photo: null,
@@ -178,7 +179,9 @@ window.HELIN = {
             { id: 'extra-braised-beef', price: '6,80', photo: false,
               name: { zh: '加红烧牛肉', en: 'Extra Braised Beef', nl: 'Extra gestoofd rundvlees', fr: 'Supplément bœuf braisé' } },
             { id: 'extra-short-rib', price: '9,80', photo: false,
-              name: { zh: '加牛肋条', en: 'Extra Short Rib', nl: 'Extra runderrib', fr: 'Supplément plat de côtes' } }
+              name: { zh: '加牛肋条', en: 'Extra Short Rib', nl: 'Extra runderrib', fr: 'Supplément plat de côtes' } },
+            { id: 'beef-250', price: null, photo: false,
+              name: { zh: '牛肉 250 g', en: 'Beef, 250 g', nl: 'Rundvlees, 250 g', fr: 'Bœuf, 250 g' } }
           ]
         }
       ]
@@ -186,12 +189,11 @@ window.HELIN = {
     {
       id: 'drinks',
       title: { zh: '饮品', en: 'Drinks', nl: 'Dranken', fr: 'Boissons' },
-      pricesPending: true,
       groups: [
         {
           title: { zh: '冷饮', en: 'Cold drinks', nl: 'Koude dranken', fr: 'Boissons fraîches' },
           items: [
-            { id: 'soft-drinks', price: null, photo: false,
+            { id: 'soft-drinks', price: '2,50', photo: false,
               name: { zh: '汽水 · 矿泉水', en: 'Soft drinks & water', nl: 'Frisdrank & water', fr: 'Sodas & eaux' },
               // \u00A0 is a space that does not break: each brand name stays on one line
               desc: {
@@ -200,42 +202,42 @@ window.HELIN = {
                 nl: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat',
                 fr: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat'
               } },
-            { id: 'tsingtao', price: null, photo: false,
+            { id: 'tsingtao', price: '3,00', photo: false,
               name: { zh: '青岛啤酒', en: 'Tsingtao Beer', nl: 'Tsingtao-bier', fr: 'Bière Tsingtao' } },
-            { id: 'asahi', price: null, photo: false,
+            { id: 'asahi', price: '3,00', photo: false,
               name: { zh: '朝日啤酒', en: 'Asahi Beer', nl: 'Asahi-bier', fr: 'Bière Asahi' } }
           ]
         },
         {
           title: { zh: '热饮', en: 'Hot drinks', nl: 'Warme dranken', fr: 'Boissons chaudes' },
           items: [
-            { id: 'coffee', price: null, photo: false,
+            { id: 'coffee', price: '4,00', photo: false,
               name: { zh: '咖啡', en: 'Coffee', nl: 'Koffie', fr: 'Café' } },
-            { id: 'plain-tea', price: null, photo: false,
+            { id: 'plain-tea', price: '5,00', photo: false,
               name: { zh: '清茶', en: 'Plain Tea', nl: 'Thee natuur', fr: 'Thé nature' } },
-            { id: 'jasmine-tea', price: null, photo: false,
+            { id: 'jasmine-tea', price: '5,00', photo: false,
               name: { zh: '茉莉花茶', en: 'Jasmine Tea', nl: 'Jasmijnthee', fr: 'Thé au jasmin' } },
-            { id: 'chrysanthemum-tea', price: null, photo: false,
+            { id: 'chrysanthemum-tea', price: '5,00', photo: false,
               name: { zh: '菊花茶', en: 'Chrysanthemum Tea', nl: 'Chrysantenthee', fr: 'Thé au chrysanthème' } },
-            { id: 'ginger-tea', price: null, photo: false,
+            { id: 'ginger-tea', price: '4,00', photo: false,
               name: { zh: '姜茶', en: 'Fresh Ginger Tea', nl: 'Verse gemberthee', fr: 'Thé au gingembre frais' } }
           ]
         },
         {
           title: { zh: '手工饮品', en: 'House-made drinks', nl: 'Huisgemaakte dranken', fr: 'Boissons maison' },
           items: [
-            { id: 'lemon-tea', price: null, photo: null,
+            { id: 'lemon-tea', price: '6,00', photo: null,
               name: { zh: '手打柠檬茶', en: 'Hand-Pounded Lemon Tea', nl: 'Handgestampte citroenthee', fr: 'Thé au citron pilé à la main' } },
-            { id: 'yakult-fruit', price: null, photo: null,
+            { id: 'yakult-fruit', price: '6,00', photo: null,
               name: { zh: '养乐多果饮', en: 'Yakult Fruit Drink', nl: 'Yakult-fruitdrank', fr: 'Boisson fruitée au Yakult' },
               desc: { zh: '草莓 / 芒果 / 百香果', en: 'Strawberry / mango / passion fruit', nl: 'Aardbei / mango / passievrucht', fr: 'Fraise / mangue / fruit de la passion' } },
-            { id: 'blue-citrus', price: null, photo: null,
+            { id: 'blue-citrus', price: '6,00', photo: null,
               name: { zh: '蓝柑气泡水', en: 'Blue Citrus Sparkling Water', nl: 'Bruiswater met blauwe citrus', fr: 'Eau pétillante aux agrumes bleus' } },
-            { id: 'lychee-rose', price: null, photo: null,
+            { id: 'lychee-rose', price: '7,00', photo: null,
               name: { zh: '荔枝玫瑰冰茶', en: 'Lychee Rose Iced Tea', nl: 'IJsthee met lychee en roos', fr: 'Thé glacé litchi-rose' } },
-            { id: 'mango-pomelo-sago', price: null, photo: null,
+            { id: 'mango-pomelo-sago', price: '7,00', photo: null,
               name: { zh: '杨枝甘露', en: 'Mango Pomelo Sago', nl: 'Mango-pomelo-sago', fr: 'Sagou mangue-pomelo' } },
-            { id: 'three-colour-ice', price: null, photo: null,
+            { id: 'three-colour-ice', price: '7,00', photo: null,
               name: { zh: '三色冰', en: 'Three-Colour Ice Drink', nl: 'Driekleuren-ijsdrank', fr: 'Boisson glacée trois couleurs' } }
           ]
         }
@@ -250,10 +252,11 @@ window.HELIN = {
           items: [
             { id: 'tiramisu', price: null, photo: null,
               name: { zh: '提拉米苏', en: 'Tiramisu', nl: 'Tiramisu', fr: 'Tiramisu' } },
-            { id: 'coconut-mountain', price: null, photo: null, pendingName: true,
-              name: { zh: '椰子山' } },
+            { id: 'coconut-mountain', price: null, photo: null,
+              name: { zh: '椰子山', en: 'Coconut Pudding', nl: 'Kokospudding', fr: 'Pudding à la noix de coco' } },
             { id: 'duanduan', price: null, photo: null, pendingName: true,
-              name: { zh: 'duanduan' } }
+              name: { zh: 'duanduan' },
+              desc: { zh: '布丁', en: 'Pudding', nl: 'Pudding', fr: 'Pudding' } }
           ]
         }
       ]

@@ -99,7 +99,9 @@ a { color: inherit; }
 .types p { margin: 0; font-size: 13px; color: var(--muted); }
 .types ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .types li { padding: 8px 14px; border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 600; }
-.types li span { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.types li .type-name span { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.types li.has-note { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 16px; border-radius: 18px; }
+.types li .type-note { font-size: 12px; font-weight: 400; color: var(--muted); }
 
 .group { margin-top: 28px; }
 .group h3 { margin: 0 6px 10px; font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--muted); }

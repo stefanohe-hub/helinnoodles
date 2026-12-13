@@ -16,6 +16,7 @@ window.HELIN = {
     daily: { zh: '每天 10:00\u00A0–\u00A022:00', en: 'Open daily 10:00\u00A0–\u00A022:00', nl: 'Elke dag open 10:00\u00A0–\u00A022:00', fr: 'Ouvert tous les jours 10:00\u00A0–\u00A022:00' },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
     call: { zh: '打电话', en: 'Call us', nl: 'Bel ons', fr: 'Appeler' },
+    skip: { zh: '跳到菜单', en: 'Skip to the menu', nl: 'Naar de kaart', fr: 'Aller à la carte' },
     jump: { zh: '菜单分类', en: 'Menu sections', nl: 'Onderdelen van de kaart', fr: 'Rubriques de la carte' },
     photoSoon: { zh: '照片待放', en: 'Photo coming', nl: 'Foto volgt', fr: 'Photo à venir' },
     priceSoon: { zh: '价格待定', en: 'Prices to be announced', nl: 'Prijzen volgen', fr: 'Prix à venir' },

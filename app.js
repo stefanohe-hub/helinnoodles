@@ -62,7 +62,7 @@
     if (item.photo === false) { return null; }
     if (item.photo) {
       var open = h('button', { type: 'button', class: 'photo has-img', 'aria-label': altText }, [
-        h('img', { src: item.photo, alt: altText, loading: 'lazy' })
+        h('img', { src: item.photo, alt: altText, loading: 'lazy', decoding: 'async' })
       ]);
       open.addEventListener('click', function () { showPhoto(item.photoLarge || item.photo, altText, item.photo); });
       return open;
@@ -135,8 +135,11 @@
       h('div', { class: 'row-top' }, [h('h4', { class: 'name' }, nameKids), price])
     ];
 
-    if (lang !== 'zh' && !item.pendingName) {
-      body.push(h('p', { class: 'alt', lang: 'zh-Hans' }, [item.name.zh]));
+    // other languages: the Chinese name stands under the translated one.
+    // On phones the price moves down to that line (see .has-zh in styles.css), so a long name gets the whole width.
+    var hasZh = lang !== 'zh' && !item.pendingName;
+    if (hasZh) {
+      body.push(h('p', { class: 'alt alt-zh', lang: 'zh-Hans' }, [item.name.zh]));
     }
 
     var parts = [];
@@ -151,7 +154,7 @@
     }
 
     var photo = photoNode(item, primary, lang);
-    return h('li', { class: photo ? 'row' : 'row no-photo' }, [photo, h('div', { class: 'row-body' }, body)]);
+    return h('li', { class: photo ? 'row' : 'row no-photo' }, [photo, h('div', { class: hasZh ? 'row-body has-zh' : 'row-body' }, body)]);
   }
 
   function groupNode(group, lang) {
@@ -177,7 +180,8 @@
     if (section.showNoodleTypes) {
       kids.push(h('div', { class: 'types' }, [
         h('p', null, [D.ui.chooseNoodle[lang]]),
-        h('ul', null, D.noodleTypes.map(function (n) {
+        // with the short notes (not in Chinese) the four stand two by two on a phone
+        h('ul', { class: lang !== 'zh' ? 'noted' : null }, D.noodleTypes.map(function (n) {
           var note = lang !== 'zh' && n.note && n.note[lang];
           return h('li', { lang: 'zh-Hans', class: note ? 'has-note' : null }, [
             h('span', { class: 'type-name' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]),
@@ -207,6 +211,8 @@
     } else {
       draft.hidden = true;
     }
+
+    $('skip').textContent = ui.skip[lang];
 
     Array.prototype.forEach.call($('lang').querySelectorAll('button'), function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
@@ -346,6 +352,9 @@
     var btn = event.target.closest('button[data-lang]');
     if (btn) { setLang(btn.getAttribute('data-lang')); }
   });
+
+  // iPhones show the pressed look of a button only when the page listens for touches
+  document.addEventListener('touchstart', function () {}, { passive: true });
 
   render(startLang());
 })();

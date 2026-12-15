@@ -58,8 +58,19 @@
     return h('span', { class: 'price' }, ['€ ' + price]);
   }
 
-  function photoNode(item, altText, lang) {
+  // A dish opens its sheet when it has a photo place, a text about it, or confirmed allergens.
+  function canOpen(item) {
+    return item.photo !== false || !!item.info || Array.isArray(item.al);
+  }
+
+  function photoNode(item, altText, lang, opens) {
     if (item.photo === false) { return null; }
+    if (item.photo && opens) {
+      // the whole row is one button (see .row-open): the picture is part of it; the large view is inside the sheet
+      return h('div', { class: 'photo has-img' }, [
+        h('img', { src: item.photo, alt: '', loading: 'lazy', decoding: 'async' })
+      ]);
+    }
     if (item.photo) {
       var open = h('button', { type: 'button', class: 'photo has-img', 'aria-label': altText }, [
         h('img', { src: item.photo, alt: altText, loading: 'lazy', decoding: 'async' })
@@ -87,7 +98,6 @@
       ]);
       box.addEventListener('click', hidePhoto);
       document.body.appendChild(box);
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hidePhoto(); } });
     }
     box.querySelector('.viewer-close').setAttribute('aria-label', CLOSE_LABEL[document.documentElement.lang] || 'Close');
     var img = box.querySelector('img');
@@ -114,9 +124,171 @@
     opener = null;
   }
 
-  function rowNode(item, lang) {
+  // The sheet of one dish: photo, names, price, a few words about it and its allergens.
+  // On a phone it comes up from the bottom; on a wide screen it stands in the middle.
+  // It closes with the close button, a tap beside it, Escape or the phone's Back button.
+  var sheetOpener = null;
+  var sheetInHistory = false;
+  function sheetBox() {
+    var box = $('sheet');
+    if (box) { return box; }
+    box = h('div', { id: 'sheet', class: 'sheet', hidden: '' }, [
+      h('div', { class: 'sheet-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-name', tabindex: '-1' }, [
+        h('button', { type: 'button', class: 'sheet-close' }, ['×']),
+        h('div', { class: 'sheet-scroll' })
+      ])
+    ]);
+    box.addEventListener('click', function (e) { if (e.target === box) { closeSheet(); } });
+    box.querySelector('.sheet-close').addEventListener('click', function () { closeSheet(); });
+    // Tab stays inside the sheet
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') { return; }
+      var stops = box.querySelectorAll('button');
+      var first = stops[0];
+      var last = stops[stops.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === box.querySelector('.sheet-card'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.body.appendChild(box);
+    return box;
+  }
+
+  function allergenNodes(item, lang) {
+    var ui = D.ui;
+    var kids = [h('h3', { class: 'sheet-h' }, [ui.allergens[lang]])];
+    if (!Array.isArray(item.al)) {
+      // not confirmed by the kitchen yet: never show a guess
+      kids.push(h('p', { class: 'sheet-soon' }, [ui.allergensSoon[lang]]));
+      return kids;
+    }
+    if (item.al.length) {
+      kids.push(h('ul', { class: 'al' }, item.al.map(function (key) {
+        return h('li', null, [D.allergens[key] ? D.allergens[key][lang] : key]);
+      })));
+    } else {
+      kids.push(h('p', { class: 'sheet-none' }, [ui.allergensNone[lang]]));
+    }
+    kids.push(h('p', { class: 'sheet-note' }, [ui.allergensNote[lang]]));
+    return kids;
+  }
+
+  function openSheet(item, group, section, lang) {
+    var box = sheetBox();
+    var card = box.querySelector('.sheet-card');
+    var scroll = box.querySelector('.sheet-scroll');
     var primary = item.pendingName ? item.name.zh : item.name[lang];
+    var kids = [];
+    clear(scroll);
+
+    if (item.photo) {
+      var large = item.photoLarge || item.photo;
+      var img = h('img', { src: item.photo, alt: primary, decoding: 'async' });
+      if (large !== item.photo) {
+        var big = new Image();
+        big.onload = function () { if (img.isConnected) { img.src = large; } };
+        big.src = large;
+      }
+      var pic = h('button', { type: 'button', class: 'sheet-photo has-img', 'aria-label': primary }, [img]);
+      pic.addEventListener('click', function () { showPhoto(large, primary, item.photo); });
+      kids.push(pic);
+    } else if (item.photo !== false) {
+      kids.push(h('div', { class: 'sheet-photo' }, [
+        h('img', { class: 'mark', src: 'img/he.svg', alt: '' }),
+        h('span', null, [D.ui.photoSoon[lang]])
+      ]));
+    }
+    card.className = kids.length ? 'sheet-card' : 'sheet-card no-photo';
+
     var nameKids = [primary];
+    // the marks of the dish and those of its group (the hot-oil noodles carry their "spicy" on the group title)
+    (item.tags || []).concat(group.tags || []).forEach(function (tag) { nameKids.push(' ', tagNode(tag, lang)); });
+    if (item.pendingName) { nameKids.push(' ', h('span', { class: 'tag pending' }, [D.ui.pending[lang]])); }
+
+    var price = null;
+    if (item.price) {
+      price = priceNode(item.price);
+    } else if (!item.variants) {
+      price = h('span', { class: 'price none' }, [D.ui.priceSoon[lang]]);
+    }
+
+    var body = [
+      h('p', { class: 'eyebrow' }, [(group.title || section.title)[lang]]),
+      h('div', { class: 'sheet-top' }, [h('h2', { id: 'sheet-name', class: 'sheet-name' }, nameKids), price])
+    ];
+    if (lang !== 'zh' && !item.pendingName) {
+      body.push(h('p', { class: 'alt alt-zh', lang: 'zh-Hans' }, [item.name.zh]));
+    }
+    var parts = [];
+    if (item.desc && item.desc[lang]) { parts.push(item.desc[lang]); }
+    if (item.pcs) { parts.push(item.pcs + ' ' + D.ui.pcs[lang]); }
+    if (parts.length) { body.push(h('p', { class: 'alt' }, [parts.join(' · ')])); }
+    if (item.variants) {
+      body.push(h('ul', { class: 'variants' }, item.variants.map(function (v) {
+        return h('li', null, [h('span', null, [v.label[lang]]), priceNode(v.price)]);
+      })));
+    }
+    if (item.info && item.info[lang]) { body.push(h('p', { class: 'sheet-info' }, [item.info[lang]])); }
+    allergenNodes(item, lang).forEach(function (node) { body.push(node); });
+    kids.push(h('div', { class: 'sheet-body' }, body));
+    kids.forEach(function (node) { scroll.appendChild(node); });
+
+    box.querySelector('.sheet-close').setAttribute('aria-label', D.ui.close[lang]);
+    sheetOpener = document.activeElement;
+    box.hidden = false;
+    document.documentElement.classList.add('sheet-open');
+    scroll.scrollTop = 0;
+    card.focus();
+    // the phone's Back button closes the sheet and the visitor stays on the page
+    try {
+      window.history.pushState({ helinSheet: item.id }, '');
+      sheetInHistory = true;
+    } catch (e) { sheetInHistory = false; }
+  }
+
+  function closeSheet(fromHistory) {
+    var box = $('sheet');
+    if (!box || box.hidden) { return; }
+    box.hidden = true;
+    document.documentElement.classList.remove('sheet-open');
+    if (sheetOpener && sheetOpener.focus) { sheetOpener.focus({ preventScroll: true }); }
+    sheetOpener = null;
+    var goBack = sheetInHistory && !fromHistory;
+    sheetInHistory = false;
+    if (goBack) {
+      // take the sheet's step out of the history again. The step back arrives a moment later as a "popstate":
+      // it is counted here so that it cannot close a sheet the visitor opened in the meantime.
+      ownBack += 1;
+      window.history.back();
+      window.setTimeout(function () { ownBack = 0; }, 800);
+    }
+  }
+
+  var ownBack = 0;
+  window.addEventListener('popstate', function () {
+    if (ownBack > 0) { ownBack -= 1; return; }
+    hidePhoto();
+    closeSheet(true);
+  });
+  // Escape closes the layer on top: first the large photo, then the sheet
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') { return; }
+    var viewer = $('viewer');
+    if (viewer && !viewer.hidden) { hidePhoto(); return; }
+    closeSheet();
+  });
+
+  function rowNode(item, lang, group, section) {
+    var primary = item.pendingName ? item.name.zh : item.name[lang];
+    var opens = canOpen(item);
+    var nameKids = [primary];
+    if (opens) {
+      // the name is the button; its ::after covers the whole row, so a tap anywhere on the row opens the sheet
+      var openBtn = h('button', { type: 'button', class: 'row-open', 'aria-haspopup': 'dialog' }, [
+        primary, h('span', { class: 'sr' }, [' · ' + D.ui.more[lang]])
+      ]);
+      openBtn.addEventListener('click', function () { openSheet(item, group, section, lang); });
+      nameKids = [openBtn];
+    }
     (item.tags || []).forEach(function (tag) { nameKids.push(' ', tagNode(tag, lang)); });
     if (item.pendingName) { nameKids.push(' ', h('span', { class: 'tag pending' }, [D.ui.pending[lang]])); }
 
@@ -153,11 +325,15 @@
       })));
     }
 
-    var photo = photoNode(item, primary, lang);
-    return h('li', { class: photo ? 'row' : 'row no-photo' }, [photo, h('div', { class: hasZh ? 'row-body has-zh' : 'row-body' }, body)]);
+    var photo = photoNode(item, primary, lang, opens);
+    return h('li', { class: (photo ? 'row' : 'row no-photo') + (opens ? ' can-open' : '') }, [
+      photo,
+      h('div', { class: hasZh ? 'row-body has-zh' : 'row-body' }, body),
+      opens ? h('span', { class: 'chev', 'aria-hidden': 'true' }, ['›']) : null
+    ]);
   }
 
-  function groupNode(group, lang) {
+  function groupNode(group, lang, section) {
     var kids = [];
     if (group.title) {
       var headKids = [h('span', null, [group.title[lang]])];
@@ -165,7 +341,7 @@
       (group.tags || []).forEach(function (tag) { headKids.push(' ', tagNode(tag, lang)); });
       kids.push(h('h3', null, headKids));
     }
-    kids.push(h('ul', { class: 'list' }, group.items.map(function (item) { return rowNode(item, lang); })));
+    kids.push(h('ul', { class: 'list' }, group.items.map(function (item) { return rowNode(item, lang, group, section); })));
     return h('div', { class: 'group' }, kids);
   }
 
@@ -190,7 +366,7 @@
         }))
       ]));
     }
-    section.groups.forEach(function (group) { kids.push(groupNode(group, lang)); });
+    section.groups.forEach(function (group) { kids.push(groupNode(group, lang, section)); });
     return h('section', { class: 'sec', id: section.id }, kids);
   }
 

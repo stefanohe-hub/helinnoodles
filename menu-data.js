@@ -6,12 +6,17 @@
    photoLarge: 'photos/large/xxx.jpg' = bigger copy for the tap-to-enlarge view (optional)
    Both are written by ~/Documents/Helin/_tools/add_dish_photo.py <dish-id> <photo file>
    photo: false = this row never shows a photo slot
-   price: null  = price not decided yet */
+   price: null  = price not decided yet
+   info: { zh, en, nl, fr } = a sentence or two about the dish. A dish with info (or al) can be tapped: a sheet opens
+         with the photo, the names, the price, this text and the allergens.
+   al: ['gluten', 'soy'] = the allergens of the dish, by the keys of `allergens` below. Write them ONLY when the kitchen
+         has confirmed them from the real recipe and the labels. al: [] = confirmed: none of the 14.
+         No al = not confirmed yet: the sheet then says "being prepared, please ask our staff". */
 window.HELIN = {
   draft: true,
 
   ui: {
-    draft: { zh: '草稿预览：照片还没放，甜品价格待定。', en: 'Draft preview: photos to come; dessert prices not yet set.', nl: 'Voorlopige versie: foto’s volgen; de dessertprijzen zijn nog niet bepaald.', fr: 'Version provisoire : photos à venir ; prix des desserts à confirmer.' },
+    draft: { zh: '草稿预览：照片还没放，个别价格待定。', en: 'Draft preview: photos to come; a few prices not yet set.', nl: 'Voorlopige versie: foto’s volgen; enkele prijzen zijn nog niet bepaald.', fr: 'Version provisoire : photos à venir ; quelques prix à confirmer.' },
     tagline: { zh: '兰州牛肉面', en: 'Lanzhou beef noodles', nl: 'Lanzhou-rundvleesnoedels', fr: 'Nouilles au bœuf de Lanzhou' },
     daily: { zh: '每天 10:00\u00A0–\u00A022:00', en: 'Open daily 10:00\u00A0–\u00A022:00', nl: 'Elke dag open 10:00\u00A0–\u00A022:00', fr: 'Ouvert tous les jours 10:00\u00A0–\u00A022:00' },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
@@ -22,6 +27,27 @@ window.HELIN = {
     priceSoon: { zh: '价格待定', en: 'Prices to be announced', nl: 'Prijzen volgen', fr: 'Prix à venir' },
     pending: { zh: '待确认', en: 'to be confirmed', nl: 'nog te bevestigen', fr: 'à confirmer' },
     pcs: { zh: '个', en: 'pcs', nl: 'stuks', fr: 'pièces' },
+    more: { zh: '介绍和过敏原', en: 'Details & allergens', nl: 'Details & allergenen', fr: 'Détails & allergènes' },
+    allergens: { zh: '过敏原', en: 'Allergens', nl: 'Allergenen', fr: 'Allergènes' },
+    allergensSoon: {
+      zh: '这道菜的过敏原信息正在整理。有过敏请先告诉店员。',
+      en: 'The allergen list for this dish is being prepared. If you have an allergy, please tell our staff first.',
+      nl: 'De allergenenlijst van dit gerecht volgt nog. Heb je een allergie? Zeg het eerst aan ons personeel.',
+      fr: 'La liste des allergènes de ce plat est en préparation. En cas d’allergie, prévenez d’abord notre équipe.'
+    },
+    allergensNone: {
+      zh: '不含 14 种法定过敏原。',
+      en: 'Contains none of the 14 listed allergens.',
+      nl: 'Bevat geen van de 14 wettelijke allergenen.',
+      fr: 'Ne contient aucun des 14 allergènes réglementaires.'
+    },
+    allergensNote: {
+      zh: '厨房里同时处理多种食材，不能保证完全不含其他过敏原。有过敏请告诉我们。',
+      en: 'Our kitchen works with many ingredients, so traces of other allergens cannot be ruled out. Please tell us about any allergy.',
+      nl: 'In onze keuken worden veel ingrediënten verwerkt; sporen van andere allergenen zijn niet uit te sluiten. Meld ons elke allergie.',
+      fr: 'Notre cuisine travaille de nombreux ingrédients ; des traces d’autres allergènes ne peuvent être exclues. Signalez-nous toute allergie.'
+    },
+    close: { zh: '关闭', en: 'Close', nl: 'Sluiten', fr: 'Fermer' },
     chooseNoodle: { zh: '面型任选', en: 'Choose your noodle', nl: 'Kies je noedel', fr: 'Choisissez vos nouilles' },
     fiveColours: {
       zh: '一碗地道兰州牛肉面的五色：汤清、萝卜白、辣油红、香菜绿、面条黄。',
@@ -52,6 +78,24 @@ window.HELIN = {
     mapLink: 'https://www.google.com/maps/dir/?api=1&destination=Suikerrui+30%2C+2000+Antwerpen'
   },
 
+  // The 14 allergens that must be declared in the EU (Regulation 1169/2011, annex II). Dishes name them by key in `al`.
+  allergens: {
+    gluten: { zh: '麸质（小麦）', en: 'Gluten (wheat)', nl: 'Gluten (tarwe)', fr: 'Gluten (blé)' },
+    crustaceans: { zh: '甲壳类（虾）', en: 'Crustaceans', nl: 'Schaaldieren', fr: 'Crustacés' },
+    egg: { zh: '鸡蛋', en: 'Egg', nl: 'Ei', fr: 'Œuf' },
+    fish: { zh: '鱼', en: 'Fish', nl: 'Vis', fr: 'Poisson' },
+    peanut: { zh: '花生', en: 'Peanuts', nl: 'Pinda', fr: 'Arachide' },
+    soy: { zh: '大豆', en: 'Soy', nl: 'Soja', fr: 'Soja' },
+    milk: { zh: '牛奶', en: 'Milk', nl: 'Melk', fr: 'Lait' },
+    nuts: { zh: '坚果', en: 'Tree nuts', nl: 'Noten', fr: 'Fruits à coque' },
+    celery: { zh: '芹菜', en: 'Celery', nl: 'Selderij', fr: 'Céleri' },
+    mustard: { zh: '芥末', en: 'Mustard', nl: 'Mosterd', fr: 'Moutarde' },
+    sesame: { zh: '芝麻', en: 'Sesame', nl: 'Sesam', fr: 'Sésame' },
+    sulphites: { zh: '亚硫酸盐', en: 'Sulphites', nl: 'Sulfieten', fr: 'Sulfites' },
+    lupin: { zh: '羽扇豆', en: 'Lupin', nl: 'Lupine', fr: 'Lupin' },
+    molluscs: { zh: '软体动物（贝类）', en: 'Molluscs', nl: 'Weekdieren', fr: 'Mollusques' }
+  },
+
   // note = a few words for guests who do not know the four shapes (not shown in Chinese)
   noodleTypes: [
     { zh: '二细', pinyin: 'Er xi', note: { en: 'round, thicker', nl: 'rond, dikker', fr: 'rondes, plus épaisses' } },
@@ -78,15 +122,45 @@ window.HELIN = {
           title: { zh: '牛肉汤面', en: 'Beef noodle soup', nl: 'Noedelsoep met rundvlees', fr: 'Soupes de nouilles au bœuf' },
           items: [
             { id: 'classic-beef', price: '16,80', photo: null,
-              name: { zh: '经典牛肉面', en: 'Classic Lanzhou Beef Noodle Soup', nl: 'Klassieke Lanzhou-noedelsoep met rundvlees', fr: 'Soupe de nouilles au bœuf de Lanzhou, classique' } },
+              name: { zh: '经典牛肉面', en: 'Classic Lanzhou Beef Noodle Soup', nl: 'Klassieke Lanzhou-noedelsoep met rundvlees', fr: 'Soupe de nouilles au bœuf de Lanzhou, classique' },
+              info: {
+                zh: '清汤、白萝卜、辣油、香菜，配现拉的面和牛肉片。兰州牛肉面最传统的一碗。',
+                en: 'Clear beef broth, white radish, chilli oil and fresh herbs, with hand-pulled noodles and sliced beef. The traditional Lanzhou bowl.',
+                nl: 'Heldere runderbouillon, witte rammenas, chili-olie en verse kruiden, met handgetrokken noedels en plakjes rundvlees. De traditionele kom uit Lanzhou.',
+                fr: 'Bouillon de bœuf clair, radis blanc, huile pimentée et herbes fraîches, avec des nouilles tirées à la main et du bœuf émincé. Le bol traditionnel de Lanzhou.'
+              } },
             { id: 'braised-beef', price: '17,80', photo: null,
-              name: { zh: '红烧牛肉面', en: 'Braised Beef Noodle Soup', nl: 'Noedelsoep met gestoofd rundvlees', fr: 'Soupe de nouilles au bœuf braisé' } },
+              name: { zh: '红烧牛肉面', en: 'Braised Beef Noodle Soup', nl: 'Noedelsoep met gestoofd rundvlees', fr: 'Soupe de nouilles au bœuf braisé' },
+              info: {
+                zh: '大块红烧牛肉，炖得软烂，汤头更浓。',
+                en: 'Chunks of beef braised until tender, in a deeper, richer broth.',
+                nl: 'Stukken rundvlees, mals gestoofd, in een vollere, rijkere bouillon.',
+                fr: 'Morceaux de bœuf braisés jusqu’à être fondants, dans un bouillon plus corsé.'
+              } },
             { id: 'pickled-beef', price: '17,80', photo: null,
-              name: { zh: '酸菜牛肉面', en: 'Pickled Greens & Beef Noodle Soup', nl: 'Noedelsoep met rundvlees en ingemaakte groenten', fr: 'Soupe de nouilles au bœuf et légumes fermentés' } },
+              name: { zh: '酸菜牛肉面', en: 'Pickled Greens & Beef Noodle Soup', nl: 'Noedelsoep met rundvlees en ingemaakte groenten', fr: 'Soupe de nouilles au bœuf et légumes fermentés' },
+              info: {
+                zh: '牛肉汤面加酸菜，微酸开胃。',
+                en: 'Beef noodle soup with pickled greens, for a gentle sour note.',
+                nl: 'Noedelsoep met rundvlees en ingemaakte groenten, licht zuur van smaak.',
+                fr: 'Soupe de nouilles au bœuf avec des légumes fermentés, légèrement acidulée.'
+              } },
             { id: 'short-rib', price: '21,80', photo: null,
-              name: { zh: '牛肋条面', en: 'Beef Short Rib Noodle Soup', nl: 'Noedelsoep met gestoofde runderrib', fr: 'Soupe de nouilles au plat de côtes de bœuf' } },
+              name: { zh: '牛肋条面', en: 'Beef Short Rib Noodle Soup', nl: 'Noedelsoep met gestoofde runderrib', fr: 'Soupe de nouilles au plat de côtes de bœuf' },
+              info: {
+                zh: '慢炖的牛肋条，肉软、分量足，配汤面。',
+                en: 'Slow-cooked beef short rib, tender and generous, on noodles in broth.',
+                nl: 'Langzaam gegaarde runderrib, mals en royaal, op noedels in bouillon.',
+                fr: 'Plat de côtes de bœuf mijoté, fondant et généreux, sur des nouilles en bouillon.'
+              } },
             { id: 'tomato-egg', price: '15,80', photo: null, tags: ['veg'],
-              name: { zh: '西红柿鸡蛋面', en: 'Tomato & Egg Noodle Soup', nl: 'Noedelsoep met tomaat en ei', fr: 'Soupe de nouilles à la tomate et aux œufs' } }
+              name: { zh: '西红柿鸡蛋面', en: 'Tomato & Egg Noodle Soup', nl: 'Noedelsoep met tomaat en ei', fr: 'Soupe de nouilles à la tomate et aux œufs' },
+              info: {
+                zh: '西红柿和鸡蛋做的汤面，酸甜清爽。不含肉。',
+                en: 'Tomato and egg in a light, slightly sweet-and-sour soup. No meat.',
+                nl: 'Tomaat en ei in een lichte, zachtzure soep. Zonder vlees.',
+                fr: 'Tomate et œuf dans une soupe légère, un peu aigre-douce. Sans viande.'
+              } }
           ]
         },
         {
@@ -94,11 +168,29 @@ window.HELIN = {
           tags: ['hot'],
           items: [
             { id: 'short-rib-hot-oil', price: '21,80', photo: null,
-              name: { zh: '牛肋条油泼面', en: 'Beef Short Rib Hot Oil Noodles', nl: 'Hete-olienoedels met gestoofde runderrib', fr: 'Nouilles à l’huile chaude, plat de côtes de bœuf' } },
+              name: { zh: '牛肋条油泼面', en: 'Beef Short Rib Hot Oil Noodles', nl: 'Hete-olienoedels met gestoofde runderrib', fr: 'Nouilles à l’huile chaude, plat de côtes de bœuf' },
+              info: {
+                zh: '滚油泼在辣椒、蒜和葱上，拌匀了吃，不带汤。配慢炖牛肋条。',
+                en: 'Sizzling oil poured over chilli, garlic and scallion, then tossed with the noodles. No broth. Served with slow-cooked short rib.',
+                nl: 'Gloeiend hete olie over chili, knoflook en lente-ui, door de noedels gemengd. Zonder bouillon. Met langzaam gegaarde runderrib.',
+                fr: 'Huile brûlante versée sur le piment, l’ail et la ciboule, puis mêlée aux nouilles. Sans bouillon. Avec du plat de côtes mijoté.'
+              } },
             { id: 'braised-beef-hot-oil', price: '17,80', photo: null,
-              name: { zh: '红烧牛肉油泼面', en: 'Braised Beef Hot Oil Noodles', nl: 'Hete-olienoedels met gestoofd rundvlees', fr: 'Nouilles à l’huile chaude, bœuf braisé' } },
+              name: { zh: '红烧牛肉油泼面', en: 'Braised Beef Hot Oil Noodles', nl: 'Hete-olienoedels met gestoofd rundvlees', fr: 'Nouilles à l’huile chaude, bœuf braisé' },
+              info: {
+                zh: '滚油泼在辣椒、蒜和葱上，拌匀了吃，不带汤。配红烧牛肉。',
+                en: 'Sizzling oil poured over chilli, garlic and scallion, then tossed with the noodles. No broth. Served with braised beef.',
+                nl: 'Gloeiend hete olie over chili, knoflook en lente-ui, door de noedels gemengd. Zonder bouillon. Met gestoofd rundvlees.',
+                fr: 'Huile brûlante versée sur le piment, l’ail et la ciboule, puis mêlée aux nouilles. Sans bouillon. Avec du bœuf braisé.'
+              } },
             { id: 'plain-hot-oil', price: '14,80', photo: null, tags: ['vegan'],
-              name: { zh: '素油泼面', en: 'Plain Hot Oil Noodles', nl: 'Hete-olienoedels natuur', fr: 'Nouilles à l’huile chaude, nature' } }
+              name: { zh: '素油泼面', en: 'Plain Hot Oil Noodles', nl: 'Hete-olienoedels natuur', fr: 'Nouilles à l’huile chaude, nature' },
+              info: {
+                zh: '只有面、辣椒、蒜、葱和一勺滚油。不带汤，纯素。',
+                en: 'Just noodles, chilli, garlic, scallion and a ladle of sizzling oil. No broth. Vegan.',
+                nl: 'Alleen noedels, chili, knoflook, lente-ui en een lepel gloeiend hete olie. Zonder bouillon. Veganistisch.',
+                fr: 'Juste des nouilles, du piment, de l’ail, de la ciboule et une louche d’huile brûlante. Sans bouillon. Végane.'
+              } }
           ]
         },
         {
@@ -106,13 +198,37 @@ window.HELIN = {
           items: [
             { id: 'zhajiang', price: '16,80', photo: null,
               name: { zh: '炸酱面', en: 'Zhajiang Noodles', nl: 'Zhajiang-noedels', fr: 'Nouilles zhajiang' },
-              desc: { zh: '牛肉炸酱', en: 'Savoury bean sauce with beef', nl: 'Hartige bonensaus met rundvlees', fr: 'Sauce salée aux haricots fermentés, au bœuf' } },
+              desc: { zh: '牛肉炸酱', en: 'Savoury bean sauce with beef', nl: 'Hartige bonensaus met rundvlees', fr: 'Sauce salée aux haricots fermentés, au bœuf' },
+              info: {
+                zh: '牛肉炸酱拌面，酱香浓，不带汤。',
+                en: 'Noodles tossed in a savoury fermented-bean sauce with beef. No broth.',
+                nl: 'Noedels in een hartige saus van gefermenteerde bonen met rundvlees. Zonder bouillon.',
+                fr: 'Nouilles mêlées à une sauce salée aux haricots fermentés, au bœuf. Sans bouillon.'
+              } },
             { id: 'dry-beef', price: '16,80', photo: null,
-              name: { zh: '干拌牛肉面', en: 'Dry-Tossed Beef Noodles', nl: 'Droge noedels met rundvlees', fr: 'Nouilles sèches au bœuf' } },
+              name: { zh: '干拌牛肉面', en: 'Dry-Tossed Beef Noodles', nl: 'Droge noedels met rundvlees', fr: 'Nouilles sèches au bœuf' },
+              info: {
+                zh: '不带汤的牛肉面：面拌上调料，配牛肉片。',
+                en: 'The beef noodle bowl without the broth: noodles tossed in seasoning, with sliced beef.',
+                nl: 'De rundvleesnoedels zonder bouillon: noedels gemengd met kruiding, met plakjes rundvlees.',
+                fr: 'Les nouilles au bœuf sans le bouillon : nouilles assaisonnées et mêlées, avec du bœuf émincé.'
+              } },
             { id: 'scallion-oil', price: '13,80', photo: null,
-              name: { zh: '葱油拌面', en: 'Scallion Oil Noodles', nl: 'Noedels met lente-uiolie', fr: 'Nouilles à l’huile de ciboule' } },
+              name: { zh: '葱油拌面', en: 'Scallion Oil Noodles', nl: 'Noedels met lente-uiolie', fr: 'Nouilles à l’huile de ciboule' },
+              info: {
+                zh: '葱油拌面，简单，葱香足。不带汤。',
+                en: 'Noodles tossed in fragrant scallion oil. Simple and comforting. No broth.',
+                nl: 'Noedels in geurige lente-uiolie. Eenvoudig en hartverwarmend. Zonder bouillon.',
+                fr: 'Nouilles mêlées à une huile de ciboule parfumée. Simple et réconfortant. Sans bouillon.'
+              } },
             { id: 'peanut', price: '12,80', photo: null, tags: ['vegan'],
-              name: { zh: '花生酱拌面', en: 'Peanut Sauce Noodles', nl: 'Noedels met pindasaus', fr: 'Nouilles à la sauce cacahuète' } }
+              name: { zh: '花生酱拌面', en: 'Peanut Sauce Noodles', nl: 'Noedels met pindasaus', fr: 'Nouilles à la sauce cacahuète' },
+              info: {
+                zh: '花生酱拌面，香浓顺滑。不带汤，纯素。',
+                en: 'Noodles in a smooth, rich peanut sauce. No broth. Vegan.',
+                nl: 'Noedels in een zachte, volle pindasaus. Zonder bouillon. Veganistisch.',
+                fr: 'Nouilles dans une sauce cacahuète onctueuse. Sans bouillon. Végane.'
+              } }
           ]
         }
       ]
@@ -194,18 +310,28 @@ window.HELIN = {
         {
           title: { zh: '冷饮', en: 'Cold drinks', nl: 'Koude dranken', fr: 'Boissons fraîches' },
           items: [
-            { id: 'soft-drinks', price: '2,50', photo: false,
-              name: { zh: '汽水 · 矿泉水', en: 'Soft drinks & water', nl: 'Frisdrank & water', fr: 'Sodas & eaux' },
-              // \u00A0 is a space that does not break: each brand name stays on one line
-              desc: {
-                zh: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · 王老吉',
-                en: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat',
-                nl: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat',
-                fr: 'Spa\u00A0Blauw\u00A0/\u00A0Rood · Cola\u00A0/\u00A0Cola\u00A0Zero · Fanta · Lipton\u00A0Ice\u00A0Tea · Schweppes\u00A0Tonic · Wong\u00A0Lo\u00A0Kat'
-              } },
-            { id: 'tsingtao', price: '3,00', photo: false,
+            // one row per drink (user 2026-12-15: not all in one box). Same price for all until the owner says otherwise.
+            // Prices of 2026-12-15 (the owner accepted Claude's advice): soft drinks 3,50, beer 4,80.
+            { id: 'spa-blauw', price: '3,50', photo: false,
+              name: { zh: 'Spa 矿泉水 · 无气', en: 'Spa Blauw · still water', nl: 'Spa Blauw · plat water', fr: 'Spa Blauw · eau plate' } },
+            { id: 'spa-rood', price: '3,50', photo: false,
+              name: { zh: 'Spa 矿泉水 · 有气', en: 'Spa Rood · sparkling water', nl: 'Spa Rood · bruiswater', fr: 'Spa Rood · eau pétillante' } },
+            { id: 'cola', price: '3,50', photo: false,
+              name: { zh: '可乐', en: 'Cola', nl: 'Cola', fr: 'Cola' } },
+            { id: 'cola-zero', price: '3,50', photo: false,
+              name: { zh: '零度可乐', en: 'Cola Zero', nl: 'Cola Zero', fr: 'Cola Zero' } },
+            { id: 'fanta', price: '3,50', photo: false,
+              name: { zh: '芬达', en: 'Fanta', nl: 'Fanta', fr: 'Fanta' } },
+            { id: 'lipton-ice-tea', price: '3,50', photo: false,
+              name: { zh: '立顿冰茶', en: 'Lipton Ice Tea', nl: 'Lipton Ice Tea', fr: 'Lipton Ice Tea' } },
+            { id: 'schweppes-tonic', price: '3,50', photo: false,
+              name: { zh: 'Schweppes 汤力水', en: 'Schweppes Tonic', nl: 'Schweppes Tonic', fr: 'Schweppes Tonic' } },
+            { id: 'wong-lo-kat', price: '3,50', photo: false,
+              name: { zh: '王老吉', en: 'Wong Lo Kat', nl: 'Wong Lo Kat', fr: 'Wong Lo Kat' },
+              desc: { en: 'Chinese herbal tea', nl: 'Chinese kruidenthee', fr: 'Tisane chinoise' } },
+            { id: 'tsingtao', price: '4,80', photo: false,
               name: { zh: '青岛啤酒', en: 'Tsingtao Beer', nl: 'Tsingtao-bier', fr: 'Bière Tsingtao' } },
-            { id: 'asahi', price: '3,00', photo: false,
+            { id: 'asahi', price: '4,80', photo: false,
               name: { zh: '朝日啤酒', en: 'Asahi Beer', nl: 'Asahi-bier', fr: 'Bière Asahi' } }
           ]
         },
@@ -220,25 +346,29 @@ window.HELIN = {
               name: { zh: '茉莉花茶', en: 'Jasmine Tea', nl: 'Jasmijnthee', fr: 'Thé au jasmin' } },
             { id: 'chrysanthemum-tea', price: '5,00', photo: false,
               name: { zh: '菊花茶', en: 'Chrysanthemum Tea', nl: 'Chrysantenthee', fr: 'Thé au chrysanthème' } },
-            { id: 'ginger-tea', price: '4,00', photo: false,
+            { id: 'ginger-tea', price: '4,50', photo: false,
               name: { zh: '姜茶', en: 'Fresh Ginger Tea', nl: 'Verse gemberthee', fr: 'Thé au gingembre frais' } }
           ]
         },
         {
           title: { zh: '手工饮品', en: 'House-made drinks', nl: 'Huisgemaakte dranken', fr: 'Boissons maison' },
           items: [
-            { id: 'lemon-tea', price: '6,00', photo: null,
+            { id: 'lemon-tea', price: '5,50', photo: null,
               name: { zh: '手打柠檬茶', en: 'Hand-Pounded Lemon Tea', nl: 'Handgestampte citroenthee', fr: 'Thé au citron pilé à la main' } },
-            { id: 'yakult-fruit', price: '6,00', photo: null,
+            { id: 'yakult-fruit', price: '5,50', photo: null,
               name: { zh: '养乐多果饮', en: 'Yakult Fruit Drink', nl: 'Yakult-fruitdrank', fr: 'Boisson fruitée au Yakult' },
               desc: { zh: '草莓 / 芒果 / 百香果', en: 'Strawberry / mango / passion fruit', nl: 'Aardbei / mango / passievrucht', fr: 'Fraise / mangue / fruit de la passion' } },
-            { id: 'blue-citrus', price: '6,00', photo: null,
+            { id: 'blue-citrus', price: '4,90', photo: null,
               name: { zh: '蓝柑气泡水', en: 'Blue Citrus Sparkling Water', nl: 'Bruiswater met blauwe citrus', fr: 'Eau pétillante aux agrumes bleus' } },
-            { id: 'lychee-rose', price: '7,00', photo: null,
+            { id: 'green-grape-jasmine', price: '4,90', photo: null,
+              name: { zh: '青提茉莉花茶', en: 'Green Grape Jasmine Tea', nl: 'Jasmijnthee met groene druif', fr: 'Thé au jasmin et raisin vert' } },
+            { id: 'sakura-lemon', price: '4,90', photo: null,
+              name: { zh: '樱花柠檬', en: 'Cherry Blossom Lemon Soda', nl: 'Bruisende limonade met kersenbloesem en citroen', fr: 'Limonade pétillante fleur de cerisier et citron' } },
+            { id: 'lychee-rose', price: '5,50', photo: null,
               name: { zh: '荔枝玫瑰冰茶', en: 'Lychee Rose Iced Tea', nl: 'IJsthee met lychee en roos', fr: 'Thé glacé litchi-rose' } },
-            { id: 'mango-pomelo-sago', price: '7,00', photo: null,
+            { id: 'mango-pomelo-sago', price: '6,90', photo: null,
               name: { zh: '杨枝甘露', en: 'Mango Pomelo Sago', nl: 'Mango-pomelo-sago', fr: 'Sagou mangue-pomelo' } },
-            { id: 'three-colour-ice', price: '7,00', photo: null,
+            { id: 'three-colour-ice', price: '6,90', photo: null,
               name: { zh: '三色冰', en: 'Three-Colour Ice Drink', nl: 'Driekleuren-ijsdrank', fr: 'Boisson glacée trois couleurs' } }
           ]
         }
@@ -247,17 +377,14 @@ window.HELIN = {
     {
       id: 'desserts',
       title: { zh: '甜品', en: 'Desserts', nl: 'Desserts', fr: 'Desserts' },
-      pricesPending: true,
       groups: [
         {
           items: [
-            { id: 'tiramisu', price: null, photo: null,
+            { id: 'tiramisu', price: '6,90', photo: null,
               name: { zh: '提拉米苏', en: 'Tiramisu', nl: 'Tiramisu', fr: 'Tiramisu' } },
-            { id: 'coconut-mountain', price: null, photo: null,
-              name: { zh: '椰子山', en: 'Coconut Pudding', nl: 'Kokospudding', fr: 'Pudding à la noix de coco' } },
-            { id: 'duanduan', price: null, photo: null, pendingName: true,
-              name: { zh: 'duanduan' },
-              desc: { zh: '布丁', en: 'Pudding', nl: 'Pudding', fr: 'Pudding' } }
+            { id: 'coconut-mountain', price: '6,90', photo: null,
+              name: { zh: '椰子山', en: 'Coconut Pudding', nl: 'Kokospudding', fr: 'Pudding à la noix de coco' } }
+            // third dessert: the pudding 'duanduan' was taken off on 2026-12-15; the owner has not chosen its successor yet
           ]
         }
       ]

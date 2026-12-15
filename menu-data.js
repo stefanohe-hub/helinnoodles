@@ -336,19 +336,19 @@ window.HELIN = {
         {
           title: { zh: '茶 · 咖啡', en: 'Tea & coffee', nl: 'Thee & koffie', fr: 'Thé & café' },
           items: [
-            // 2026-12-15 (owner): 清茶 replaced by 龙井 and 普洱, same price. Taste words are Claude's, general for the tea type.
+            // 2026-12-15 (owner): 清茶 replaced by 龙井 and 普洱, same price; the four teas at 5,00 are sold by the pot. Taste words are Claude's, general for the tea type.
             { id: 'longjing-tea', price: '5,00', photo: false,
               name: { zh: '龙井茶', en: 'Longjing Green Tea', nl: 'Longjing groene thee', fr: 'Thé vert Longjing' },
-              desc: { en: 'Fresh, nutty', nl: 'Fris, nootachtig', fr: 'Frais, notes de noisette' } },
+              desc: { zh: '一壶', en: 'Pot · fresh, nutty', nl: 'Pot · fris, nootachtig', fr: 'Théière · frais, notes de noisette' } },
             { id: 'puer-tea', price: '5,00', photo: false,
               name: { zh: '普洱茶', en: 'Pu-erh Tea', nl: 'Pu-erh-thee', fr: 'Thé pu-erh' },
-              desc: { en: 'Dark, earthy', nl: 'Donker, aards', fr: 'Corsé, notes terreuses' } },
+              desc: { zh: '一壶', en: 'Pot · dark, earthy', nl: 'Pot · donker, aards', fr: 'Théière · corsé, notes terreuses' } },
             { id: 'jasmine-tea', price: '5,00', photo: false,
               name: { zh: '茉莉花茶', en: 'Jasmine Tea', nl: 'Jasmijnthee', fr: 'Thé au jasmin' },
-              desc: { en: 'Fragrant, floral', nl: 'Geurig, bloemig', fr: 'Parfumé, floral' } },
+              desc: { zh: '一壶', en: 'Pot · fragrant, floral', nl: 'Pot · geurig, bloemig', fr: 'Théière · parfumé, floral' } },
             { id: 'chrysanthemum-tea', price: '5,00', photo: false,
               name: { zh: '菊花茶', en: 'Chrysanthemum Tea', nl: 'Chrysantenthee', fr: 'Thé au chrysanthème' },
-              desc: { en: 'Light, mild', nl: 'Licht, zacht', fr: 'Léger, doux' } },
+              desc: { zh: '一壶', en: 'Pot · light, mild', nl: 'Pot · licht, zacht', fr: 'Théière · léger, doux' } },
             { id: 'ginger-tea', price: '4,50', photo: false,
               name: { zh: '姜茶', en: 'Fresh Ginger Tea', nl: 'Verse gemberthee', fr: 'Thé au gingembre frais' } },
             { id: 'coffee', price: '4,00', photo: false,

@@ -16,7 +16,7 @@ window.HELIN = {
   draft: true,
 
   ui: {
-    draft: { zh: '草稿预览：照片还没放，个别价格待定。', en: 'Draft preview: photos to come; a few prices not yet set.', nl: 'Voorlopige versie: foto’s volgen; enkele prijzen zijn nog niet bepaald.', fr: 'Version provisoire : photos à venir ; quelques prix à confirmer.' },
+    draft: { zh: '草稿预览：照片还没放。', en: 'Draft preview: photos to come.', nl: 'Voorlopige versie: foto’s volgen.', fr: 'Version provisoire : photos à venir.' },
     tagline: { zh: '兰州牛肉面', en: 'Lanzhou beef noodles', nl: 'Lanzhou-rundvleesnoedels', fr: 'Nouilles au bœuf de Lanzhou' },
     daily: { zh: '每天 10:00\u00A0–\u00A022:00', en: 'Open daily 10:00\u00A0–\u00A022:00', nl: 'Elke dag open 10:00\u00A0–\u00A022:00', fr: 'Ouvert tous les jours 10:00\u00A0–\u00A022:00' },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
@@ -291,14 +291,12 @@ window.HELIN = {
               name: { zh: '茶叶蛋', en: 'Tea Egg', nl: 'Thee-ei', fr: 'Œuf au thé' } },
             { id: 'extra-noodles', price: '3,50', photo: false,
               name: { zh: '加面', en: 'Extra Noodles', nl: 'Extra noedels', fr: 'Supplément nouilles' } },
-            { id: 'extra-beef', price: '5,80', photo: false,
+            { id: 'extra-beef', price: '5,00', photo: false,
               name: { zh: '加牛肉', en: 'Extra Beef', nl: 'Extra rundvlees', fr: 'Supplément bœuf' } },
             { id: 'extra-braised-beef', price: '6,80', photo: false,
               name: { zh: '加红烧牛肉', en: 'Extra Braised Beef', nl: 'Extra gestoofd rundvlees', fr: 'Supplément bœuf braisé' } },
             { id: 'extra-short-rib', price: '9,80', photo: false,
-              name: { zh: '加牛肋条', en: 'Extra Short Rib', nl: 'Extra runderrib', fr: 'Supplément plat de côtes' } },
-            { id: 'beef-250', price: null, photo: false,
-              name: { zh: '牛肉 250 g', en: 'Beef, 250 g', nl: 'Rundvlees, 250 g', fr: 'Bœuf, 250 g' } }
+              name: { zh: '加牛肋条', en: 'Extra Short Rib', nl: 'Extra runderrib', fr: 'Supplément plat de côtes' } }
           ]
         }
       ]
@@ -336,18 +334,25 @@ window.HELIN = {
           ]
         },
         {
-          title: { zh: '热饮', en: 'Hot drinks', nl: 'Warme dranken', fr: 'Boissons chaudes' },
+          title: { zh: '茶 · 咖啡', en: 'Tea & coffee', nl: 'Thee & koffie', fr: 'Thé & café' },
           items: [
-            { id: 'coffee', price: '4,00', photo: false,
-              name: { zh: '咖啡', en: 'Coffee', nl: 'Koffie', fr: 'Café' } },
-            { id: 'plain-tea', price: '5,00', photo: false,
-              name: { zh: '清茶', en: 'Plain Tea', nl: 'Thee natuur', fr: 'Thé nature' } },
+            // 2026-12-15 (owner): 清茶 replaced by 龙井 and 普洱, same price. Taste words are Claude's, general for the tea type.
+            { id: 'longjing-tea', price: '5,00', photo: false,
+              name: { zh: '龙井茶', en: 'Longjing Green Tea', nl: 'Longjing groene thee', fr: 'Thé vert Longjing' },
+              desc: { en: 'Fresh, nutty', nl: 'Fris, nootachtig', fr: 'Frais, notes de noisette' } },
+            { id: 'puer-tea', price: '5,00', photo: false,
+              name: { zh: '普洱茶', en: 'Pu-erh Tea', nl: 'Pu-erh-thee', fr: 'Thé pu-erh' },
+              desc: { en: 'Dark, earthy', nl: 'Donker, aards', fr: 'Corsé, notes terreuses' } },
             { id: 'jasmine-tea', price: '5,00', photo: false,
-              name: { zh: '茉莉花茶', en: 'Jasmine Tea', nl: 'Jasmijnthee', fr: 'Thé au jasmin' } },
+              name: { zh: '茉莉花茶', en: 'Jasmine Tea', nl: 'Jasmijnthee', fr: 'Thé au jasmin' },
+              desc: { en: 'Fragrant, floral', nl: 'Geurig, bloemig', fr: 'Parfumé, floral' } },
             { id: 'chrysanthemum-tea', price: '5,00', photo: false,
-              name: { zh: '菊花茶', en: 'Chrysanthemum Tea', nl: 'Chrysantenthee', fr: 'Thé au chrysanthème' } },
+              name: { zh: '菊花茶', en: 'Chrysanthemum Tea', nl: 'Chrysantenthee', fr: 'Thé au chrysanthème' },
+              desc: { en: 'Light, mild', nl: 'Licht, zacht', fr: 'Léger, doux' } },
             { id: 'ginger-tea', price: '4,50', photo: false,
-              name: { zh: '姜茶', en: 'Fresh Ginger Tea', nl: 'Verse gemberthee', fr: 'Thé au gingembre frais' } }
+              name: { zh: '姜茶', en: 'Fresh Ginger Tea', nl: 'Verse gemberthee', fr: 'Thé au gingembre frais' } },
+            { id: 'coffee', price: '4,00', photo: false,
+              name: { zh: '咖啡', en: 'Coffee', nl: 'Koffie', fr: 'Café' } }
           ]
         },
         {
@@ -383,8 +388,10 @@ window.HELIN = {
             { id: 'tiramisu', price: '6,90', photo: null,
               name: { zh: '提拉米苏', en: 'Tiramisu', nl: 'Tiramisu', fr: 'Tiramisu' } },
             { id: 'coconut-mountain', price: '6,90', photo: null,
-              name: { zh: '椰子山', en: 'Coconut Pudding', nl: 'Kokospudding', fr: 'Pudding à la noix de coco' } }
-            // third dessert: the pudding 'duanduan' was taken off on 2026-12-15; the owner has not chosen its successor yet
+              name: { zh: '椰子山', en: 'Coconut Pudding', nl: 'Kokospudding', fr: 'Pudding à la noix de coco' } },
+            // third dessert, chosen by the owner on 2026-12-15. Price = Claude's suggestion (about 5,50); foreign names are Claude's. Recipe not known yet: no allergens, no vegan mark.
+            { id: 'brown-sugar-jelly', price: '5,50', photo: null,
+              name: { zh: '红糖冰粉', en: 'Brown Sugar Ice Jelly', nl: 'Frisse gelei met bruine suiker', fr: 'Gelée fraîche au sucre brun' } }
           ]
         }
       ]

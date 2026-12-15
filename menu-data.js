@@ -243,25 +243,17 @@ window.HELIN = {
             { id: 'rou-jia-mo', price: '8,80', photo: null,
               name: { zh: '招牌牛肉夹馍', en: 'Signature Beef Rou Jia Mo', nl: 'Rou Jia Mo met rundvlees, van het huis', fr: 'Rou Jia Mo au bœuf, spécialité maison' },
               desc: { en: 'Braised beef in flatbread', nl: 'Gestoofd rundvlees in een plat broodje', fr: 'Bœuf braisé dans un petit pain plat' } },
-            { id: 'wonton-soup', price: '8,80', photo: null, pcs: 5,
-              name: { zh: '鸡肉馄饨汤', en: 'Chicken Wonton Soup', nl: 'Wontonsoep met kip', fr: 'Soupe de wontons au poulet' } },
-            { id: 'fried-wontons', photo: null, pcs: 5,
+            { id: 'fried-wontons', photo: null,
               variants: [
-                { label: { zh: '鸡', en: 'chicken', nl: 'kip', fr: 'poulet' }, price: '8,80' },
-                { label: { zh: '虾', en: 'shrimp', nl: 'garnaal', fr: 'crevette' }, price: '9,80' }
+                { label: { zh: '鸡', en: 'chicken', nl: 'kip', fr: 'poulet' }, price: '7,80' },
+                { label: { zh: '虾', en: 'shrimp', nl: 'garnaal', fr: 'crevette' }, price: '8,80' }
               ],
               name: { zh: '炸云吞', en: 'Crispy Fried Wontons', nl: 'Gefrituurde wontons', fr: 'Wontons frits' } },
-            { id: 'chilli-oil-wontons', price: '8,80', photo: null, pcs: 5, tags: ['hot'],
-              name: { zh: '红油抄手', en: 'Chicken Wontons in Chilli Oil', nl: 'Kipwontons in chili-olie', fr: 'Wontons au poulet à l’huile pimentée' } },
-            { id: 'shrimp-chaoshou', price: '9,80', photo: null, pcs: 5,
-              name: { zh: '虾滑抄手', en: 'Shrimp Chaoshou Wontons', nl: 'Chaoshou-wontons met garnaal', fr: 'Wontons chaoshou aux crevettes' } },
-            { id: 'shrimp-wontons', price: '9,80', photo: null, pcs: 5,
-              name: { zh: '虾滑馄饨', en: 'Shrimp Wontons', nl: 'Garnalenwontons', fr: 'Wontons aux crevettes' } },
-            { id: 'tempura-prawns', price: '8,80', photo: null, pcs: 4,
+            { id: 'tempura-prawns', price: '7,80', photo: null,
               name: { zh: '天妇罗虾', en: 'Tempura Prawns', nl: 'Tempuragarnalen', fr: 'Crevettes tempura' } },
-            { id: 'veg-dumplings', price: '7,80', photo: null, pcs: 6,
+            { id: 'veg-dumplings', price: '6,80', photo: null,
               name: { zh: '素饺子', en: 'Vegetable Dumplings', nl: 'Groentedumplings', fr: 'Raviolis aux légumes' } },
-            { id: 'spring-rolls', price: '7,80', photo: null, pcs: 2,
+            { id: 'spring-rolls', price: '6,80', photo: null,
               name: { zh: '鸡肉春卷', en: 'Chicken Spring Rolls', nl: 'Loempia’s met kip', fr: 'Rouleaux de printemps au poulet' } }
           ]
         },

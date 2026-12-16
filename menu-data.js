@@ -272,7 +272,7 @@ window.HELIN = {
               name: { zh: '咸水毛豆', en: 'Salted Edamame', nl: 'Gezouten edamame', fr: 'Edamame salés' } },
             { id: 'koushui-chicken', price: '8,80', photo: null, tags: ['hot'],
               name: { zh: '口水鸡', en: 'Mouth-Watering Chicken', nl: 'Koude kip in pikante saus', fr: 'Poulet froid à la sauce pimentée' } },
-            { id: 'cold-beef', price: '9,80', photo: null,
+            { id: 'cold-beef', price: '9,80', photo: null, tags: ['hot'],
               name: { zh: '凉拌牛肉', en: 'Cold Spiced Beef', nl: 'Koud gekruid rundvlees', fr: 'Bœuf froid aux épices' } }
           ]
         },

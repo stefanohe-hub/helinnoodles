@@ -341,8 +341,8 @@ window.HELIN = {
             { id: 'chrysanthemum-tea', price: '5,00', photo: false,
               name: { zh: '菊花茶', en: 'Chrysanthemum Tea', nl: 'Chrysantenthee', fr: 'Thé au chrysanthème' },
               desc: { zh: '一壶', en: 'Pot · light, mild', nl: 'Pot · licht, zacht', fr: 'Théière · léger, doux' } },
-            { id: 'ginger-tea', price: '4,50', photo: false,
-              name: { zh: '姜茶', en: 'Fresh Ginger Tea', nl: 'Verse gemberthee', fr: 'Thé au gingembre frais' } },
+            { id: 'red-date-tea', price: '4,50', photo: false,
+              name: { zh: '枣茶', en: 'Red Date Tea', nl: 'Thee van rode dadels (jujube)', fr: 'Thé aux dattes rouges (jujube)' } },
             { id: 'coffee', price: '4,00', photo: false,
               name: { zh: '咖啡', en: 'Coffee', nl: 'Koffie', fr: 'Café' } }
           ]

@@ -240,13 +240,13 @@ window.HELIN = {
         {
           title: { zh: '手工小吃', en: 'Handmade snacks', nl: 'Huisgemaakte snacks', fr: 'Snacks faits maison' },
           items: [
-            { id: 'rou-jia-mo', price: '8,80', photo: null,
+            { id: 'rou-jia-mo', price: '7,80', photo: null,
               name: { zh: '招牌牛肉夹馍', en: 'Signature Beef Rou Jia Mo', nl: 'Rou Jia Mo met rundvlees, van het huis', fr: 'Rou Jia Mo au bœuf, spécialité maison' },
               desc: { en: 'Braised beef in flatbread', nl: 'Gestoofd rundvlees in een plat broodje', fr: 'Bœuf braisé dans un petit pain plat' } },
             { id: 'fried-wontons', photo: null,
               variants: [
-                { label: { zh: '鸡', en: 'chicken', nl: 'kip', fr: 'poulet' }, price: '7,80' },
-                { label: { zh: '虾', en: 'shrimp', nl: 'garnaal', fr: 'crevette' }, price: '8,80' }
+                { label: { zh: '鸡', en: 'chicken', nl: 'kip', fr: 'poulet' }, price: '6,80' },
+                { label: { zh: '虾', en: 'shrimp', nl: 'garnaal', fr: 'crevette' }, price: '7,80' }
               ],
               name: { zh: '炸云吞', en: 'Crispy Fried Wontons', nl: 'Gefrituurde wontons', fr: 'Wontons frits' } },
             { id: 'tempura-prawns', price: '7,80', photo: null,

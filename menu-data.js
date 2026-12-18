@@ -18,7 +18,7 @@ window.HELIN = {
   ui: {
     draft: { zh: '草稿预览：照片还没放。', en: 'Draft preview: photos to come.', nl: 'Voorlopige versie: foto’s volgen.', fr: 'Version provisoire : photos à venir.' },
     tagline: { zh: '兰州牛肉面', en: 'Lanzhou beef noodles', nl: 'Lanzhou-rundvleesnoedels', fr: 'Nouilles au bœuf de Lanzhou' },
-    daily: { zh: '每天 10:00\u00A0–\u00A022:00', en: 'Open daily 10:00\u00A0–\u00A022:00', nl: 'Elke dag open 10:00\u00A0–\u00A022:00', fr: 'Ouvert tous les jours 10:00\u00A0–\u00A022:00' },
+    daily: { zh: '每天 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', en: 'Open daily 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', nl: 'Elke dag open 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', fr: 'Ouvert tous les jours 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00' },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
     call: { zh: '打电话', en: 'Call us', nl: 'Bel ons', fr: 'Appeler' },
     skip: { zh: '跳到菜单', en: 'Skip to the menu', nl: 'Naar de kaart', fr: 'Aller à la carte' },

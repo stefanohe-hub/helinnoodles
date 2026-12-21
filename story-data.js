@@ -177,10 +177,10 @@ window.HELIN_STORY = {
       title: { zh: '两个人，\n一家店。', en: 'Two people,\none shop.', nl: 'Twee mensen,\néén zaak.', fr: 'Deux personnes,\nune maison.' },
       body: [
         { p: {
-          zh: '我们是何伟亮和林仁枭。伟亮在意大利出生，在比利时家里的餐馆里做了十来年。仁枭来自福建。',
-          en: 'We are Stefano He and Renxiao Lin. Stefano was born in Italy and spent some ten years working in his family’s restaurants in Belgium. Renxiao comes from Fujian, in the south-east of China.',
-          nl: 'Wij zijn Stefano He en Renxiao Lin. Stefano is geboren in Italië en werkte zo’n tien jaar in de restaurants van zijn familie in België. Renxiao komt uit Fujian, in het zuidoosten van China.',
-          fr: 'Nous sommes Stefano He et Renxiao Lin. Stefano est né en Italie et a travaillé une dizaine d’années dans les restaurants de sa famille en Belgique. Renxiao vient du Fujian, dans le sud-est de la Chine.'
+          zh: '我们是何伟亮和林仁枭。',
+          en: 'We are Stefano He and Renxiao Lin.',
+          nl: 'Wij zijn Stefano He en Renxiao Lin.',
+          fr: 'Nous sommes Stefano He et Renxiao Lin.'
         } },
         { p: {
           zh: '这碗面，我们自己就爱吃，吃过一次就忘不了。可在安特卫普，我们找不到记忆里的那一碗。我们也想做一门要靠手艺的事，不只是开一家餐馆。',

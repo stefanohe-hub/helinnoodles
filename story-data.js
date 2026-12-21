@@ -11,13 +11,10 @@
      (People's Daily Overseas Edition 2024-12-05, Xinhua 2026-12-11).
    - The five colours 一清二白三红四绿五黄: wording and meaning as in the heritage entry.
    - Broth: our own, as the owner answered on 2026-12-21: beef, beef bones, more than ten spices, about six hours a day.
-     (Not for the site: where the seasoning comes from.)
    - Dough rests about half an hour; noodles are pulled to order (owner, 2026-12-21).
    - The name: 禾 = 何 (He) and 临 = 林 (Lin), the two family names (owner, 2026-12-21).
-   - The people: names and background may be public (owner, 2026-12-21): 何伟亮 / Stefano He, born in Italy, about ten years in the
-     family's restaurants in Belgium; 林仁枭 / Renxiao Lin, from Fujian; both learned at the 兴陇 (Xinglong) school in Lanzhou.
-     How long they trained is NOT written, by the owner's choice. Why Lanzhou beef noodles (owner, 2026-12-21, four reasons ticked):
-     they love it themselves, once eaten never forgotten, Antwerp did not have it, they wanted to work at a craft.
+   - The people: the two names only (owner, 2026-12-21). Both learned at the 兴陇 (Xinglong) school in Lanzhou.
+     Why Lanzhou beef noodles: the owner's own reasons (2026-12-21).
    - The house at number 30 was built in 1883: the owner says a document states it (2026-12-21); not seen by Claude.
    - The four noodle shapes and "二细 is thicker than 三细": confirmed by the owner (2026-12-07, 2026-12-11).
    - Suikerrui: between Ernest Van Dijckkaai (the Scheldt quay) and the Grote Markt; vaulted in 1661 and 1832

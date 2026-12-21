@@ -381,7 +381,11 @@
     document.title = lang === 'zh' ? '禾临阁 HELIN NOODLES · ' + ui.tagline.zh : 'HELIN NOODLES 禾临阁 · ' + ui.tagline[lang];
 
     var draft = $('draft');
-    if (D.draft) {
+    if (D.trial) {
+      // a trial that is not published: say so, always in the owner's language
+      draft.hidden = false;
+      draft.textContent = D.trial;
+    } else if (D.draft) {
       draft.hidden = false;
       draft.textContent = ui.draft[lang];
     } else {
@@ -403,8 +407,23 @@
     sub.appendChild(document.createTextNode(ui.daily[lang]));
     var cta = $('hero-cta');
     clear(cta);
-    cta.appendChild(routeButton(lang));
-    cta.appendChild(h('a', { class: 'more', href: D.shop.phoneLink }, [ui.call[lang] + ' ›']));
+    // the menu is the first thing a guest at the table wants; the way to the shop comes second
+    cta.appendChild(h('a', { class: 'pill', href: '#noodles' }, [ui.menuGo[lang]]));
+    cta.appendChild(h('a', { class: 'more', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [ui.route[lang] + ' ›']));
+
+    // the card that opens the story page
+    window.HELIN_NAV.render(lang, 'home');
+    var teaser = $('teaser');
+    clear(teaser);
+    teaser.appendChild(h('a', { class: 'teaser-card', href: 'story.html' + window.HELIN_NAV.query(lang) }, [
+      h('img', { src: 'img/story/wheat-shadow.jpg', alt: '', loading: 'lazy', decoding: 'async', width: '1200', height: '1600' }),
+      h('div', { class: 'teaser-text' }, [
+        h('p', { class: 'eyebrow' }, [ui.storyEyebrow[lang]]),
+        h('h2', { class: lang === 'zh' ? null : 'lat' }, [ui.storyTitle[lang]]),
+        h('p', { class: 'lead' }, [ui.storyLead[lang]]),
+        h('span', { class: 'teaser-go' }, [ui.storyGo[lang] + ' ›'])
+      ])
+    ]));
 
     // the five colours: each Chinese word gets its translation beside it; the sentence is split at its colon into a headline and a second line
     var statement = $('statement');

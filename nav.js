@@ -1,0 +1,72 @@
+/* 禾临阁 HELIN NOODLES — the top bar shared by the home page and the story page:
+   three links (story, menu, visit) and, on phones, one button that opens the four languages. */
+(function () {
+  'use strict';
+
+  var LABELS = {
+    story: { zh: '故事', en: 'Story', nl: 'Verhaal', fr: 'Histoire' },
+    menu: { zh: '菜单', en: 'Menu', nl: 'Kaart', fr: 'Carte' },
+    visit: { zh: '到店', en: 'Visit', nl: 'Bezoek', fr: 'Infos' },
+    aria: { zh: '网站导航', en: 'Site navigation', nl: 'Sitenavigatie', fr: 'Navigation du site' }
+  };
+  var SHORT = { zh: '中文', en: 'EN', nl: 'NL', fr: 'FR' };
+
+  function $(id) { return document.getElementById(id); }
+
+  // A link to the other page keeps the language when the address chose one (…/?lang=nl)
+  function query(lang) { return /[?&]lang=/.test(window.location.search || '') ? '?lang=' + lang : ''; }
+
+  function link(href, text, current) {
+    var a = document.createElement('a');
+    a.setAttribute('href', href);
+    if (current) { a.setAttribute('aria-current', 'page'); }
+    a.appendChild(document.createTextNode(text));
+    return a;
+  }
+
+  function closeLang() {
+    var box = $('lang-box');
+    if (!box) { return; }
+    box.removeAttribute('data-open');
+    $('lang-toggle').setAttribute('aria-expanded', 'false');
+  }
+
+  window.HELIN_NAV = {
+    labels: LABELS,
+    query: query,
+    // page: 'home' or 'story'
+    render: function (lang, page) {
+      var q = query(lang);
+      var home = page === 'home' ? '' : 'index.html' + q;
+      var links = $('nav-links');
+      if (links) {
+        while (links.firstChild) { links.removeChild(links.firstChild); }
+        links.setAttribute('aria-label', LABELS.aria[lang]);
+        links.appendChild(link(page === 'story' ? '#top' : 'story.html' + q, LABELS.story[lang], page === 'story'));
+        links.appendChild(link(home + '#noodles', LABELS.menu[lang], false));
+        links.appendChild(link(home + '#visit', LABELS.visit[lang], false));
+      }
+      var brand = document.querySelector('.nav-brand');
+      if (brand && page === 'story') { brand.setAttribute('href', 'index.html' + q); }
+      var toggle = $('lang-toggle');
+      if (toggle) { toggle.textContent = SHORT[lang]; }
+      closeLang();
+    }
+  };
+
+  var toggle = $('lang-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function (event) {
+      var box = $('lang-box');
+      var open = box.getAttribute('data-open') !== 'true';
+      if (open) { box.setAttribute('data-open', 'true'); } else { box.removeAttribute('data-open'); }
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      event.stopPropagation();
+    });
+    document.addEventListener('click', function (event) {
+      var box = $('lang-box');
+      if (box && box.getAttribute('data-open') === 'true' && !box.contains(event.target)) { closeLang(); }
+    });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { closeLang(); } });
+  }
+})();

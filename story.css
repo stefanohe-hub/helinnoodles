@@ -56,6 +56,19 @@
 .st-nums b { display: block; font: 400 38px/1 var(--display); font-variant-numeric: lining-nums; color: var(--cream); }
 .st-nums span { display: block; margin-top: 12px; font-size: 12.5px; line-height: 1.5; letter-spacing: 0.03em; color: var(--cream-dim); white-space: pre-line; }
 
+/* The seven chapters as seven signs: a contents line under the opening. Each sign leads to its chapter. */
+.st-index { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid rgba(241, 233, 218, 0.18); }
+.st-index a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 0 26px; color: var(--cream); text-decoration: none; transition: color 0.2s ease; }
+.st-index b { font: 400 25px/1 var(--song); color: var(--gold); transition: color 0.2s ease; }
+.st-index span { font-size: 11px; line-height: 1.3; letter-spacing: 0.12em; color: var(--cream-dim); white-space: nowrap; }
+.st-index .n { font-variant-numeric: tabular-nums; }
+.st-index.lat .t { display: none; }
+.st-index a:active b { color: var(--cream); }
+
+/* A thin line under the top bar that grows as the story is read */
+.read-bar { position: sticky; top: var(--nav-h); z-index: 19; height: 0; }
+.read-bar::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--read, 0)); }
+
 /* Chapters */
 .st { padding-bottom: 8px; }
 .ch { scroll-margin-top: var(--nav-h); }
@@ -146,6 +159,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .nav-links a:hover { color: var(--cream); }
+  .st-index a:hover b { color: var(--cream); }
+  .st-index a:hover span { color: var(--cream); }
   .teaser-card:hover .teaser-pic img { transform: scale(1.025); }
   .teaser-card:hover .teaser-go { text-decoration-color: var(--ink); }
   .src a:hover { text-decoration-color: var(--accent); }
@@ -162,6 +177,12 @@
   .st-nums li + li { padding-left: 28px; }
   .st-nums b { font-size: 54px; }
   .st-nums span { font-size: 14px; }
+  .st-index { max-width: 760px; }
+  .st-index a { align-items: flex-start; padding: 26px 0 40px; }
+  .st-index b { font-size: 30px; }
+  .st-index span { display: block; font-size: 12px; letter-spacing: 0.08em; white-space: normal; padding-right: 8px; }
+  .st-index.lat .n { display: none; }
+  .st-index.lat .t { display: block; }
   .teaser-text h2 { font-size: 44px; }
   .teaser-text h2.lat { font-size: 40px; }
   .teaser-text .lead { font-size: 17px; }

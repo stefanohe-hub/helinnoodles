@@ -157,6 +157,24 @@
     clear(nums);
     ui.nums.forEach(function (n) { nums.appendChild(h('li', null, [h('b', null, [n.n]), h('span', null, [n.t[lang]])])); });
 
+    // the seven chapters as seven signs, each a link to its chapter. Under a sign stands the chapter's number,
+    // the same number that stands above the chapter. Other languages show the chapter's short name instead on wide screens
+    // (in Chinese the sign already is the word: 面 · 面 would say the same thing twice).
+    var index = $('st-index');
+    clear(index);
+    index.className = lang === 'zh' ? 'st-index' : 'st-index lat';
+    index.setAttribute('aria-label', ui.indexLabel[lang]);
+    S.chapters.forEach(function (c) {
+      var parts = c.no[lang].split('·');
+      var num = parts[0].trim();
+      var name = parts[parts.length - 1].trim();
+      index.appendChild(h('a', { href: '#' + c.id, 'aria-label': c.no[lang] }, [
+        h('b', { lang: 'zh-Hans', 'aria-hidden': 'true' }, [c.sign]),
+        h('span', { class: 'n', 'aria-hidden': 'true' }, [num]),
+        lang === 'zh' ? null : h('span', { class: 't', 'aria-hidden': 'true' }, [name])
+      ]));
+    });
+
     var box = $('chapters');
     clear(box);
     S.chapters.forEach(function (c) { box.appendChild(chapter(c, lang)); });
@@ -180,9 +198,12 @@
     var end = $('st-end');
     clear(end);
     var q = window.HELIN_NAV.query(lang);
-    end.appendChild(h('p', { class: 'eyebrow' }, [(S.open ? ui.openEyebrow : ui.soonEyebrow)[lang]]));
-    end.appendChild(h('h2', { class: lat(lang) }, [(S.open ? ui.openTitle : ui.soonTitle)[lang]]));
-    end.appendChild(h('p', { class: 'visit-hours' }, [D.shop.street + ', ' + D.shop.city, h('br'), D.ui.daily[lang]]));
+    // one switch for both pages: `open` in menu-data.js (the one in story-data.js is only used if that one is missing)
+    var isOpen = typeof D.open === 'boolean' ? D.open : !!S.open;
+    end.appendChild(h('p', { class: 'eyebrow' }, [(isOpen ? ui.openEyebrow : ui.soonEyebrow)[lang]]));
+    end.appendChild(h('h2', { class: lat(lang) }, [(isOpen ? ui.openTitle : ui.soonTitle)[lang]]));
+    // before the opening day the hours are the planned ones, and the line says so
+    end.appendChild(h('p', { class: 'visit-hours' }, [D.shop.street + ', ' + D.shop.city, h('br'), (isOpen ? D.ui.daily : (D.ui.dailySoon || D.ui.daily))[lang]]));
     end.appendChild(h('p', { class: 'cta' }, [
       h('a', { class: 'pill', href: 'index.html' + q + '#noodles' }, [ui.toMenu[lang]]),
       h('a', { class: 'pill ghost', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [D.ui.route[lang]])
@@ -191,6 +212,7 @@
     if (ui.picNote) { end.appendChild(h('p', { class: 'pic-note' }, [ui.picNote[lang]])); }
 
     riseOnScroll();
+    readLine();
   }
 
   function setLang(lang) {
@@ -209,6 +231,25 @@
     var btn = event.target.closest('button[data-lang]');
     if (btn) { setLang(btn.getAttribute('data-lang')); }
   });
+
+  // The thin line under the top bar: how far the story has been read (from the first chapter to the end of the last)
+  var bar = $('read-bar');
+  var reading = false;
+  function readLine() {
+    reading = false;
+    var box = $('chapters');
+    if (!bar || !box) { return; }
+    var r = box.getBoundingClientRect();
+    var view = window.innerHeight || document.documentElement.clientHeight;
+    var done = (view * 0.5 - r.top) / Math.max(1, r.height);
+    bar.style.setProperty('--read', String(Math.max(0, Math.min(1, done))));
+  }
+  window.addEventListener('scroll', function () {
+    if (reading) { return; }
+    reading = true;
+    window.requestAnimationFrame(readLine);
+  }, { passive: true });
+  window.addEventListener('resize', readLine);
 
   document.addEventListener('touchstart', function () {}, { passive: true });
 

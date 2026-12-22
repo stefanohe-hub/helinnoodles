@@ -14,11 +14,32 @@
          No al = not confirmed yet: the sheet then says "being prepared, please ask our staff". */
 window.HELIN = {
   draft: true,
+  // trial: a text here marks this copy as a trial that is not published; it is shown as the last line of the page.
+  //        The published site has no such line (trial: null).
+  trial: null,
+  // open: false = before the opening day: the first screen and the visit block say when the shop opens.
+  // open: true  = the shop is open: they show the opening hours only. Change it on the opening day: this one switch also turns
+  //               the last block of the story page (and see the two notes in index.html and story.html about the hours).
+  open: false,
+  // emptyPhotoPlaces: false = a dish shows its photo once it has one. A group shows the photo column as soon as one of its dishes has a photo.
+  // emptyPhotoPlaces: true  = every dish without a photo shows an empty place with the 禾 mark (the look until 2026-12-22).
+  emptyPhotoPlaces: false,
 
   ui: {
     draft: { zh: '草稿预览：照片还没放。', en: 'Draft preview: photos to come.', nl: 'Voorlopige versie: foto’s volgen.', fr: 'Version provisoire : photos à venir.' },
     tagline: { zh: '兰州牛肉面', en: 'Lanzhou beef noodles', nl: 'Lanzhou-rundvleesnoedels', fr: 'Nouilles au bœuf de Lanzhou' },
     daily: { zh: '每天 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', en: 'Open daily 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', nl: 'Elke dag open 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', fr: 'Ouvert tous les jours 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00' },
+    // before the opening day the hours are the planned ones: the visit block and the end of the story page say "once open"
+    dailySoon: { zh: '开业后每天 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', en: 'From opening: daily 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', nl: 'Vanaf de opening: elke dag 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00', fr: 'Dès l’ouverture : tous les jours 11:00–\u206015:00\u00A0·\u00A017:00–\u206022:00' },
+    // before the opening day (same words as on the story page)
+    soon: { zh: '2027 年五月份开业', en: 'Opening in May 2027', nl: 'Opening in mei 2027', fr: 'Ouverture en mai 2027' },
+    pulled: { zh: '现点现拉', en: 'Pulled to order', nl: 'Getrokken op bestelling', fr: 'Étirées à la commande' },
+    heroAlt: {
+      zh: '木桌上的一碗兰州牛肉面：清汤、白萝卜、辣油、香菜和面',
+      en: 'A bowl of Lanzhou beef noodles on a wooden table: clear broth, white radish, chilli oil, herbs and noodles',
+      nl: 'Een kom Lanzhou-rundvleesnoedels op een houten tafel: heldere bouillon, witte rammenas, chili-olie, kruiden en noedels',
+      fr: 'Un bol de nouilles au bœuf de Lanzhou sur une table en bois : bouillon clair, radis blanc, huile pimentée, herbes et nouilles'
+    },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
     menuGo: { zh: '看菜单', en: 'See the menu', nl: 'Bekijk de kaart', fr: 'Voir la carte' },
     storyEyebrow: { zh: '我们的故事', en: 'Our story', nl: 'Ons verhaal', fr: 'Notre histoire' },
@@ -62,7 +83,7 @@ window.HELIN = {
     close: { zh: '关闭', en: 'Close', nl: 'Sluiten', fr: 'Fermer' },
     chooseNoodle: { zh: '面型任选', en: 'Choose your noodle', nl: 'Kies je noedel', fr: 'Choisissez vos nouilles' },
     fiveColours: {
-      zh: '一碗地道兰州牛肉面的五色：汤清、萝卜白、辣油红、香菜绿、面条黄。',
+      zh: '一碗地道兰州牛肉面的五色：汤清、萝卜白、辣油红、香菜蒜苗绿、面条黄。',
       en: 'The five colours of a true Lanzhou bowl: clear broth, white radish, red chilli oil, green herbs and golden noodles.',
       nl: 'De vijf kleuren van een echte Lanzhou-kom: heldere bouillon, witte rammenas, rode chili-olie, groene kruiden en goudgele noedels.',
       fr: 'Les cinq couleurs d’un vrai bol de Lanzhou : bouillon clair, radis blanc, huile pimentée rouge, herbes vertes et nouilles dorées.'

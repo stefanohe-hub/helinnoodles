@@ -44,10 +44,11 @@ window.HELIN_STORY = {
       fr: '禾 (hé), c’est la céréale encore sur pied. Du grain vient la farine, de la farine viennent les nouilles. C’est le premier caractère de notre nom. Cette page part de ce caractère, passe par Lanzhou, au bord du fleuve Jaune, et arrive dans une vieille rue d’Anvers.'
     },
     nums: [
-      { n: '4000', t: { zh: '年前后，\n已知最早的面', en: 'years: the oldest noodles known', nl: 'jaar: de oudste bekende noedels', fr: 'ans : les plus anciennes nouilles connues' } },
+      { n: '4000', t: { zh: '年前，\n已知最早的面条', en: 'years: the oldest noodles known', nl: 'jaar: de oudste bekende noedels', fr: 'ans : les plus anciennes nouilles connues' } },
       { n: '100+', t: { zh: '年，\n兰州牛肉面', en: 'years of Lanzhou beef noodles', nl: 'jaar Lanzhou-rundvleesnoedels', fr: 'ans de nouilles au bœuf de Lanzhou' } },
       { n: '6', t: { zh: '小时，\n熬一锅汤', en: 'hours for the broth', nl: 'uur voor de bouillon', fr: 'heures pour le bouillon' } }
     ],
+    indexLabel: { zh: '七章', en: 'The seven chapters', nl: 'De zeven hoofdstukken', fr: 'Les sept chapitres' },
     toMenu: { zh: '看菜单', en: 'See the menu', nl: 'Bekijk de kaart', fr: 'Voir la carte' },
     sourcesTitle: { zh: '出处', en: 'Sources', nl: 'Bronnen', fr: 'Sources' },
     sourcesNote: {
@@ -65,7 +66,7 @@ window.HELIN_STORY = {
     },
     // before the opening day
     soonEyebrow: { zh: '2027 年五月份开业', en: 'Opening in May 2027', nl: 'Opening in mei 2027', fr: 'Ouverture en mai 2027' },
-    soonTitle: { zh: '麦子还在长。\n我们也是。', en: 'The wheat is still growing.\nSo are we.', nl: 'Het graan groeit nog.\nWij ook.', fr: 'Le blé pousse encore.\nNous aussi.' },
+    soonTitle: { zh: '麦子还在长。\n我们也是。', en: 'The wheat is still growing.\nSo are we.', nl: 'De tarwe groeit nog.\nWij ook.', fr: 'Le blé pousse encore.\nNous aussi.' },
     // once the shop is open
     openEyebrow: { zh: '来吃面', en: 'Come and eat', nl: 'Kom eten', fr: 'Venez manger' },
     openTitle: { zh: '面好了。', en: 'Your noodles are ready.', nl: 'Je noedels staan klaar.', fr: 'Vos nouilles sont prêtes.' }
@@ -184,16 +185,16 @@ window.HELIN_STORY = {
           fr: 'La même notice cite les meilleurs produits pour ce bol : le blé du plateau de Lœss, et le bœuf du Gannan et du Qinghai. Cultivateurs et éleveurs se retrouvent ici dans un même bol.'
         } },
         { p: {
-          zh: '这门手艺有一百多年了。按近代地方志的记载，它由回族师傅马保子始创。1915 年，他挑着担子，沿街卖现煮的「热锅子面」；1919 年，他在兰州的东城壕开了第一家面馆。',
-          en: 'The craft is more than a hundred years old. According to local chronicles it was begun by Ma Baozi, a Hui cook. In 1915 he walked the streets with a carrying pole, selling “hot-pot noodles” boiled on the spot. In 1919 he opened his first noodle shop, at Dongchenghao in Lanzhou.',
-          nl: 'Het ambacht is meer dan honderd jaar oud. Volgens plaatselijke kronieken is het begonnen bij Ma Baozi, een Hui-kok. In 1915 trok hij met een draagstok door de straten en verkocht hij ‘hete-potnoedels’, ter plekke gekookt. In 1919 opende hij zijn eerste noedelzaak, aan de Dongchenghao in Lanzhou.',
-          fr: 'Ce savoir-faire a plus de cent ans. Selon les chroniques locales, il a été créé par Ma Baozi, un cuisinier hui. En 1915, il parcourait les rues, une palanche sur l’épaule, et vendait des « nouilles de la marmite chaude », cuites sur place. En 1919, il a ouvert sa première échoppe, à Dongchenghao, à Lanzhou.'
+          zh: '这门手艺有一百多年了。条目里又写：据近代地方志的记载，它由回族师傅马保子始创。1915 年，他挑着担子，沿街卖现煮的「热锅子面」；1919 年，他在兰州的东城壕开了第一家面馆。',
+          en: 'The craft is more than a hundred years old. The entry adds that, according to local chronicles of the modern era, it was begun by Ma Baozi, a Hui cook. In 1915 he walked the streets with a carrying pole, selling “hot-pot noodles” boiled on the spot. In 1919 he opened his first noodle shop, at Dongchenghao in Lanzhou.',
+          nl: 'Het ambacht is meer dan honderd jaar oud. Het lemma zegt, op gezag van plaatselijke kronieken uit de moderne tijd, dat het begonnen is bij Ma Baozi, een Hui-kok. In 1915 trok hij met een draagstok door de straten en verkocht hij ‘hete-potnoedels’, ter plekke gekookt. In 1919 opende hij zijn eerste noedelzaak, aan de Dongchenghao in Lanzhou.',
+          fr: 'Ce savoir-faire a plus de cent ans. La notice ajoute que, d’après les chroniques locales de l’époque moderne, il a été créé par Ma Baozi, un cuisinier hui. En 1915, il parcourait les rues, une palanche sur l’épaule, et vendait des « nouilles de la marmite chaude », cuites sur place. En 1919, il a ouvert sa première échoppe, à Dongchenghao, à Lanzhou.'
         } },
         { p: {
-          zh: '1925 年，他的儿子马杰三接手。马杰三在一个「清」字上下功夫，把手艺一点点改好，换来了一句夸奖：',
-          en: 'In 1925 his son Ma Jiesan took over. He put his effort into one word, “clear”, and kept improving the craft, until it earned this praise:',
-          nl: 'In 1925 nam zijn zoon Ma Jiesan de zaak over. Hij legde zich toe op één woord, ‘helder’, en bleef het ambacht verbeteren, tot het deze lof kreeg:',
-          fr: 'En 1925, son fils Ma Jiesan a pris la suite. Il s’est attaché à un seul mot, « clair », et n’a cessé d’améliorer le métier, jusqu’à lui valoir cet éloge :'
+          zh: '1925 年，他的儿子马杰三接手。马杰三在一个「清」字上下功夫：汤要清。他把手艺一点点改好，换来了一句夸奖：',
+          en: 'In 1925 his son Ma Jiesan took over. He put his effort into one word, “clear”: the broth had to be clear. He kept improving the craft, until it earned this praise:',
+          nl: 'In 1925 nam zijn zoon Ma Jiesan de zaak over. Hij legde zich toe op één woord, ‘helder’: de bouillon moest helder zijn. Hij bleef het ambacht verbeteren, tot het deze lof kreeg:',
+          fr: 'En 1925, son fils Ma Jiesan a pris la suite. Il s’est attaché à un seul mot, « clair » : le bouillon devait être clair. Il n’a cessé d’améliorer le métier, jusqu’à lui valoir cet éloge :'
         } },
         { quote: {
           text: '闻香下马，知味停车。',
@@ -204,10 +205,10 @@ window.HELIN_STORY = {
             fr: 'À son parfum, on descend de cheval. Qui en connaît le goût arrête sa voiture.'
           },
           src: {
-            zh: '同上，条目所记的美誉',
-            en: 'The same entry, which records this praise',
-            nl: 'Hetzelfde lemma, dat deze lof optekent',
-            fr: 'La même notice, qui rapporte cet éloge'
+            zh: '中国非物质文化遗产网 · 兰州牛肉面制作技艺（条目所记的美誉）',
+            en: 'China Intangible Cultural Heritage Network · entry on the craft of Lanzhou beef noodles, which records this praise',
+            nl: 'China Intangible Cultural Heritage Network · lemma over het ambacht van de Lanzhou-rundvleesnoedels, dat deze lof optekent',
+            fr: 'China Intangible Cultural Heritage Network · notice sur le savoir-faire des nouilles au bœuf de Lanzhou, qui rapporte cet éloge'
           }
         } },
         { p: {
@@ -260,10 +261,10 @@ window.HELIN_STORY = {
           }
         } },
         { p: {
-          zh: '所以一碗面端上来，先看这五样。',
-          en: 'So when a bowl arrives, these five are what you look at first.',
-          nl: 'Komt er een kom op tafel, dan kijk je dus eerst naar deze vijf.',
-          fr: 'Quand un bol arrive, ce sont donc ces cinq choses que l’on regarde d’abord.'
+          zh: '所以一碗面端上来，看的就是这五种颜色。',
+          en: 'So when a bowl arrives, these five colours are what you look for.',
+          nl: 'Komt er een kom op tafel, dan kijk je dus naar deze vijf kleuren.',
+          fr: 'Quand un bol arrive, ce sont donc ces cinq couleurs que l’on regarde.'
         } }
       ]
     },
@@ -305,10 +306,10 @@ window.HELIN_STORY = {
           { b: '宽', i: 'kuān', t: { zh: '扁的，宽', en: 'flat, wide', nl: 'plat, breed', fr: 'plates, larges' } }
         ] },
         { p: {
-          zh: '「韭叶」，是说面像韭菜叶那样又扁又窄。这个比法很老：一千四百多年前，北魏的贾思勰在《齐民要术》里写一种叫「水引」的面，用的就是这三个字。',
+          zh: '「韭叶」，是说面像韭菜叶那样又扁又窄。这个比法很老：一千四百多年前，北魏的贾思勰在《齐民要术》里写一种叫「水引」的面，用的就是这个比法。',
           en: 'Jiuye means “chive leaf”: a noodle as flat and narrow as a leaf of Chinese chives. The comparison is very old. More than 1,400 years ago, under the Northern Wei dynasty, Jia Sixie described a noodle called shuiyin in his book Qimin Yaoshu, and used the same image.',
           nl: 'Jiuye betekent ‘bieslookblad’: een noedel zo plat en smal als een blad van Chinese bieslook. Die vergelijking is heel oud. Meer dan 1.400 jaar geleden, onder de Noordelijke Wei-dynastie, beschreef Jia Sixie in zijn boek Qimin Yaoshu een noedel die shuiyin heette, met hetzelfde beeld.',
-          fr: 'Jiuye veut dire « feuille de ciboule » : une nouille aussi plate et étroite qu’une feuille de ciboule de Chine. La comparaison est très ancienne. Il y a plus de 1 400 ans, sous les Wei du Nord, Jia Sixie décrivait dans son livre, le Qimin Yaoshu, une nouille appelée shuiyin, avec la même image.'
+          fr: 'Jiuye veut dire « feuille de ciboulette » : une nouille aussi plate et étroite qu’une feuille de ciboulette chinoise. La comparaison est très ancienne. Il y a plus de 1 400 ans, sous les Wei du Nord, Jia Sixie décrivait dans son livre, le Qimin Yaoshu, une nouille appelée shuiyin, avec la même image.'
         } },
         { quote: {
           text: '水引：挼如箸大，一尺一斷，盤中盛水浸，宜以手臨鐺上，挼令薄如韭葉，逐沸煮。',
@@ -316,7 +317,7 @@ window.HELIN_STORY = {
             zh: '水引：搓到筷子那么粗，一尺一段，放在盘里用水浸着；站到锅边，用手捋到像韭菜叶一样薄，趁水滚着下锅煮。',
             en: 'Shuiyin: rub the dough to the thickness of a chopstick and cut it into lengths of one foot. Soak them in a dish of water. Then, by hand, over the pot, work each one until it is as thin as a chive leaf, and boil it in the rolling water.',
             nl: 'Shuiyin: rol het deeg zo dik als een eetstokje en snijd het in stukken van één voet. Laat ze weken in een schaal water. Werk ze dan met de hand, boven de pot, tot ze zo dun zijn als een bieslookblad, en kook ze in het borrelende water.',
-            fr: 'Shuiyin : rouler la pâte à la grosseur d’une baguette et la couper en longueurs d’un pied. Les faire tremper dans un plat d’eau. Puis, à la main, au-dessus de la marmite, les travailler jusqu’à ce qu’elles soient aussi fines qu’une feuille de ciboule, et les cuire dans l’eau bouillante.'
+            fr: 'Shuiyin : rouler la pâte à la grosseur d’une baguette et la couper en longueurs d’un pied. Les faire tremper dans un plat d’eau. Puis, à la main, au-dessus de la marmite, les travailler jusqu’à ce qu’elles soient aussi fines qu’une feuille de ciboulette, et les cuire dans l’eau bouillante.'
           },
           src: {
             zh: '《齐民要术》卷九 · 饼法 · 北魏 贾思勰',
@@ -434,10 +435,10 @@ window.HELIN_STORY = {
           fr: 'Au début, dit-il, il ne voyait que le bœuf entier ; après trois ans, il ne voyait plus de bœuf entier. Un bon cuisinier change de couteau chaque année. Le sien servait depuis dix-neuf ans, avait dépecé des milliers de bœufs, et son tranchant semblait tout juste sorti de la meule.'
         } },
         { p: {
-          zh: '拉面也是这样的手艺。同一团面，到了熟手的手里，十秒钟左右就是一碗：粗细均匀，一根不断。初学的人很难做到。',
-          en: 'Pulling noodles is a craft of the same kind. In practised hands, one piece of dough becomes a bowl of noodles in about ten seconds: every strand even, not one broken. A beginner can hardly do it.',
-          nl: 'Noedels trekken is zo’n ambacht. In geoefende handen wordt één stuk deeg in een tiental seconden een kom noedels: elke draad even dik, geen enkele gebroken. Een beginner krijgt dat nauwelijks voor elkaar.',
-          fr: 'Étirer des nouilles est un métier de cette sorte. Dans des mains exercées, un pâton devient un bol de nouilles en une dizaine de secondes : des brins réguliers, pas un seul de cassé. Un débutant y arrive à peine.'
+          zh: '拉面也是这样的手艺。同一团面，到了熟手的手里，十秒钟左右就是一碗：粗细均匀，一根不断。这是练出来的。',
+          en: 'Pulling noodles is a craft of the same kind. In practised hands, one piece of dough becomes a bowl of noodles in about ten seconds: every strand even, not one broken. That only comes with practice.',
+          nl: 'Noedels trekken is zo’n ambacht. In geoefende handen wordt één stuk deeg in een tiental seconden een kom noedels: elke draad even dik, geen enkele gebroken. Dat komt alleen met oefenen.',
+          fr: 'Étirer des nouilles est un métier de cette sorte. Dans des mains exercées, un pâton devient un bol de nouilles en une dizaine de secondes : des brins réguliers, pas un seul de cassé. Cela ne vient qu’avec la pratique.'
         } },
         { p: {
           zh: '筷子要两根，才成一双。这家店也是两个人：何伟亮，林仁枭。',
@@ -499,16 +500,16 @@ window.HELIN_STORY = {
           fr: 'L’eau est passée dessous ; les noms sont restés dessus. Suiker, zout, boter (sucre, sel, beurre) : la rue avait jadis trois tronçons et trois noms, tous des choses qui se mangent. Le nom « Suikerrui » apparaît entre 1530 et 1543 ; depuis 1893, toute la rue le porte.'
         } },
         { p: {
-          zh: '盖住的水道今天还在。它的入口「Ruihuis」在 21 号，就在街对面。',
-          en: 'The covered waterway is still there. Its entrance, the Ruihuis, is at number 21, across the street.',
-          nl: 'De overwelfde rui is er nog altijd. De ingang, het Ruihuis, ligt op nummer 21, aan de overkant.',
-          fr: 'Le cours d’eau voûté est toujours là. Son entrée, le Ruihuis, est au numéro 21, en face.'
+          zh: '盖住的水道今天还在。它的入口「Ruihuis」在 21 号。',
+          en: 'The covered waterway is still there. Its entrance, the Ruihuis, is at number 21.',
+          nl: 'De overwelfde rui is er nog altijd. De ingang, het Ruihuis, ligt op nummer 21.',
+          fr: 'Le cours d’eau voûté est toujours là. Son entrée, le Ruihuis, est au numéro 21.'
         } },
         { p: {
-          zh: '我们在 30 号。这栋房子在佛兰德的遗产名录里有自己的一页：1847 年，承包商兼建筑师 Jean Baptiste Winders 为 Smets 先生设计了它，把两栋十六、十七世纪的老山墙房子，改成一栋新古典式的住宅。那两栋老房子盖起来的时候，门前的水还没有盖上。',
-          en: 'We are at number 30. The house has a page of its own in the Flemish heritage inventory: in 1847 the contractor and architect Jean Baptiste Winders designed it for a Mr Smets, turning two old gabled houses of the 16th or 17th century into one neoclassical town house. When those two houses were built, the water at their door was still open to the sky.',
-          nl: 'Wij zitten op nummer 30. Het huis heeft een eigen pagina in de Inventaris van het Onroerend Erfgoed: in 1847 ontwierp aannemer-architect Jean Baptiste Winders het voor de heer Smets, door twee oude diephuizen met topgevel uit de 16de of 17de eeuw om te bouwen tot één neoclassicistisch burgerhuis. Toen die twee huizen gebouwd werden, lag het water voor hun deur nog open.',
-          fr: 'Nous sommes au numéro 30. La maison a sa propre page dans l’inventaire flamand du patrimoine : en 1847, l’entrepreneur-architecte Jean Baptiste Winders la dessina pour un M. Smets, en réunissant deux vieilles maisons à pignon du XVIe ou du XVIIe siècle en une seule maison bourgeoise néoclassique. Quand ces deux maisons furent bâties, l’eau devant leur porte était encore à ciel ouvert.'
+          zh: '我们在 30 号，就在街对面。这栋房子在佛兰德的遗产名录里有自己的一页：1847 年，承包商兼建筑师 Jean Baptiste Winders 为 Smets 先生设计了它，把两栋十六世纪下半叶或十七世纪上半叶的老山墙房子，改成一栋新古典式的住宅。那两栋老房子盖起来的时候，门前的水还没有盖上。',
+          en: 'We are at number 30, across the street. The house has a page of its own in the Flemish heritage inventory: in 1847 the contractor and architect Jean Baptiste Winders designed it for a Mr Smets, turning two old gabled houses from the second half of the 16th or the first half of the 17th century into one neoclassical town house. When those two houses were built, the water at their door was still open to the sky.',
+          nl: 'Wij zitten op nummer 30, aan de overkant. Het huis heeft een eigen pagina in de Inventaris van het Onroerend Erfgoed: in 1847 ontwierp aannemer-architect Jean Baptiste Winders het voor de heer Smets, door twee oude diephuizen met topgevel uit de tweede helft van de 16de of de eerste helft van de 17de eeuw om te bouwen tot één neoclassicistisch burgerhuis. Toen die twee huizen gebouwd werden, lag het water voor hun deur nog open.',
+          fr: 'Nous sommes au numéro 30, en face. La maison a sa propre page dans l’inventaire flamand du patrimoine : en 1847, l’entrepreneur-architecte Jean Baptiste Winders la dessina pour un M. Smets, en réunissant deux vieilles maisons à pignon de la seconde moitié du XVIe ou de la première moitié du XVIIe siècle en une seule maison bourgeoise néoclassique. Quand ces deux maisons furent bâties, l’eau devant leur porte était encore à ciel ouvert.'
         } },
         { p: {
           zh: '店名的后两个字：临，是靠近；阁，是有楼的小屋。唐代的王勃写江边的滕王阁，有一句，正好有这两个字：',
@@ -538,7 +539,7 @@ window.HELIN_STORY = {
           fr: 'Le nôtre n’est pas si haut. Ce qu’il borde, c’est une rivière recouverte.'
         } },
         { p: {
-          zh: '禾，临，阁。一株谷子，来到水边，有了一间屋。',
+          zh: '禾，临，阁。一株庄稼，来到水边，有了一间屋。',
           en: '禾, 临, 阁. A stalk of grain came to the water’s edge and found a house.',
           nl: '禾, 临, 阁. Een halm graan kwam aan het water en vond een huis.',
           fr: '禾, 临, 阁. Un épi est arrivé au bord de l’eau et y a trouvé une maison.'

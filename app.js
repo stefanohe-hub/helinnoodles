@@ -58,13 +58,31 @@
     return h('span', { class: 'price' }, ['€ ' + price]);
   }
 
-  // A dish opens its sheet when it has a photo place, a text about it, or confirmed allergens.
+  // A dish opens its sheet when it has a photo, a text about it, or confirmed allergens
+  // (and, while empty photo places are shown, whenever it has a photo place).
   function canOpen(item) {
-    return item.photo !== false || !!item.info || Array.isArray(item.al);
+    return !!item.photo || !!item.info || Array.isArray(item.al) || (D.emptyPhotoPlaces && item.photo !== false);
   }
 
-  function photoNode(item, altText, lang, opens) {
-    if (item.photo === false) { return null; }
+  // The first sentence of a text: the line that stands under a dish name in the list.
+  function firstSentence(text) {
+    // a Chinese full stop ends the sentence at once; a Latin one only before a space or at the end (so "16.80" stays whole)
+    var m = /^(.+?(?:[。！？]|[.!?](?=\s|$)))/.exec(text);
+    return m ? m[1] : text;
+  }
+
+  // Does this dish show a photo place in the list? Its own photo always shows. An empty place (the 禾 mark) shows
+  // when the site is set to show empty places, or when another dish of the same group already has its photo,
+  // so that the names of one group stay in one line.
+  function hasPlace(item, group) {
+    if (item.photo === false) { return false; }
+    if (item.photo) { return true; }
+    if (D.emptyPhotoPlaces) { return true; }
+    return !!(group && group.items.some(function (other) { return !!other.photo; }));
+  }
+
+  function photoNode(item, altText, lang, opens, group) {
+    if (!hasPlace(item, group)) { return null; }
     if (item.photo && opens) {
       // the whole row is one button (see .row-open): the picture is part of it; the large view is inside the sheet
       return h('div', { class: 'photo has-img' }, [
@@ -192,7 +210,7 @@
       var pic = h('button', { type: 'button', class: 'sheet-photo has-img', 'aria-label': primary }, [img]);
       pic.addEventListener('click', function () { showPhoto(large, primary, item.photo); });
       kids.push(pic);
-    } else if (item.photo !== false) {
+    } else if (item.photo !== false && D.emptyPhotoPlaces) {
       kids.push(h('div', { class: 'sheet-photo' }, [
         h('img', { class: 'mark', src: 'img/he.svg', alt: '' }),
         h('span', null, [D.ui.photoSoon[lang]])
@@ -305,7 +323,7 @@
     }
 
     var body = [
-      h('div', { class: 'row-top' }, [h('h4', { class: 'name' }, nameKids), price])
+      h('div', { class: 'row-top' }, [h('h4', { class: lang === 'zh' || item.pendingName ? 'name' : 'name lat' }, nameKids), price])
     ];
 
     // other languages: the Chinese name stands under the translated one.
@@ -315,10 +333,18 @@
       body.push(h('p', { class: 'alt alt-zh', lang: 'zh-Hans' }, [item.name.zh]));
     }
 
+    // one line about the dish, as on a printed menu: the first sentence of its text (the whole text stands in the sheet).
+    // A dish without such a text keeps its few words (desc).
+    // Two dishes of one group never show the same line: when their first sentences are equal, each shows its whole text.
+    var lead = item.info && item.info[lang] ? firstSentence(item.info[lang]) : null;
+    if (lead && group.items.some(function (other) {
+      return other !== item && other.info && other.info[lang] && firstSentence(other.info[lang]) === lead;
+    })) { lead = item.info[lang]; }
     var parts = [];
-    if (item.desc && item.desc[lang]) { parts.push(item.desc[lang]); }
+    if (!lead && item.desc && item.desc[lang]) { parts.push(item.desc[lang]); }
     if (item.pcs) { parts.push(item.pcs + ' ' + D.ui.pcs[lang]); }
     if (parts.length) { body.push(h('p', { class: 'alt' }, [parts.join(' · ')])); }
+    if (lead) { body.push(h('p', { class: 'lead-line' }, [lead])); }
 
     if (item.variants) {
       body.push(h('ul', { class: 'variants' }, item.variants.map(function (v) {
@@ -326,7 +352,7 @@
       })));
     }
 
-    var photo = photoNode(item, primary, lang, opens);
+    var photo = photoNode(item, primary, lang, opens, group);
     return h('li', { class: (photo ? 'row' : 'row no-photo') + (opens ? ' can-open' : '') }, [
       photo,
       h('div', { class: hasZh ? 'row-body has-zh' : 'row-body' }, body),
@@ -401,16 +427,35 @@
 
     // opening screen
     $('hero-eyebrow').textContent = ui.tagline[lang];
+    $('hero-pic').alt = ui.heroAlt[lang];
+    // two short lines: pulled to order and (before the opening day) when the shop opens; then the address.
+    // Once the shop is open the second line holds the opening hours.
     var sub = $('hero-sub');
     clear(sub);
-    sub.appendChild(document.createTextNode(D.shop.street + ', ' + D.shop.city));
-    sub.appendChild(h('br'));
-    sub.appendChild(document.createTextNode(ui.daily[lang]));
+    if (D.open) {
+      sub.appendChild(h('b', null, [ui.pulled[lang]]));
+      sub.appendChild(h('span', { class: 'dot', 'aria-hidden': 'true' }, ['·']));
+      sub.appendChild(document.createTextNode(D.shop.street + ', ' + D.shop.city));
+      sub.appendChild(h('br'));
+      sub.appendChild(document.createTextNode(ui.daily[lang]));
+    } else {
+      sub.appendChild(h('b', null, [ui.pulled[lang]]));
+      sub.appendChild(h('span', { class: 'dot', 'aria-hidden': 'true' }, ['·']));
+      sub.appendChild(h('b', null, [ui.soon[lang]]));
+      sub.appendChild(h('br'));
+      sub.appendChild(document.createTextNode(D.shop.street + ', ' + D.shop.city));
+    }
     var cta = $('hero-cta');
     clear(cta);
-    // the menu is the first thing a guest at the table wants; the way to the shop comes second
+    // the menu is the first thing a guest wants. Second: once the shop is open, the way to it;
+    // before the opening day nobody should be sent to a closed door, so the second link leads to the story
+    // (the map button stays in the visit block, right under the opening date).
     cta.appendChild(h('a', { class: 'pill', href: '#noodles' }, [ui.menuGo[lang]]));
-    cta.appendChild(h('a', { class: 'more', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [ui.route[lang]]));
+    if (D.open) {
+      cta.appendChild(h('a', { class: 'more', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [ui.route[lang]]));
+    } else {
+      cta.appendChild(h('a', { class: 'more', href: 'story.html' + window.HELIN_NAV.query(lang) }, [ui.storyEyebrow[lang]]));
+    }
 
     // the card that opens the story page
     window.HELIN_NAV.render(lang, 'home');
@@ -440,6 +485,11 @@
     statement.appendChild(h('p', { class: 'big' }, [five ? five[1] : ui.fiveColours[lang]]));
     if (five) { statement.appendChild(h('p', { class: 'big-sub' }, [five[2].charAt(0).toUpperCase() + five[2].slice(1)])); }
 
+    // the small line that says: here the menu begins
+    var menuHead = $('menu-head');
+    clear(menuHead);
+    menuHead.appendChild(h('p', { class: 'eyebrow' }, [window.HELIN_NAV.labels.menu[lang]]));
+
     var tiles = $('tiles');
     clear(tiles);
     tiles.setAttribute('aria-label', ui.jump[lang]);
@@ -456,7 +506,8 @@
       jump.appendChild(h('a', { href: '#' + section.id, 'data-target': section.id }, [section.title[lang]]));
       menu.appendChild(sectionNode(section, lang));
     });
-    jump.appendChild(h('a', { href: '#visit', 'data-target': 'visit' }, [ui.visit[lang]]));
+    // the same place has one name on the whole page: the word the top bar uses
+    jump.appendChild(h('a', { href: '#visit', 'data-target': 'visit' }, [window.HELIN_NAV.labels.visit[lang]]));
 
     // the spicy mark needs no explanation: it says "spicy" in the visitor's language
     var legend = $('legend');
@@ -466,9 +517,12 @@
 
     var visit = $('visit');
     clear(visit);
-    visit.appendChild(h('p', { class: 'eyebrow' }, [ui.visit[lang]]));
+    // before the opening day the small line above the address says when the shop opens
+    // (once open it carries the same word as the top bar and the row of section names)
+    visit.appendChild(h('p', { class: 'eyebrow' }, [D.open ? window.HELIN_NAV.labels.visit[lang] : ui.soon[lang]]));
     visit.appendChild(h('h2', null, [D.shop.street, h('br'), D.shop.city]));
-    visit.appendChild(h('p', { class: 'visit-hours' }, [ui.daily[lang]]));
+    // before the opening day the hours are the planned ones, and the line says so
+    visit.appendChild(h('p', { class: 'visit-hours' }, [(D.open ? ui.daily : ui.dailySoon)[lang]]));
     visit.appendChild(h('p', { class: 'cta' }, [
       routeButton(lang),
       h('a', { class: 'pill ghost', href: D.shop.phoneLink }, [D.shop.phoneText])
@@ -491,8 +545,13 @@
       barHeight = bar.offsetHeight;
       document.documentElement.style.setProperty('--jump-h', barHeight + 'px');
     }
+    // Just above the row stand the same four names as large lines (the tiles), so the row stays out of sight
+    // until it has reached its place under the top bar; from there on it travels along with the menu.
+    var navH = document.querySelector('.nav').offsetHeight;
+    var stuck = bar.getBoundingClientRect().top <= navH + 1;
+    if (stuck !== bar.classList.contains('stuck')) { bar.classList.toggle('stuck', stuck); }
     // the row sticks under the top bar; a section counts once its top has passed just below that place
-    var line = document.querySelector('.nav').offsetHeight + barHeight + 24;
+    var line = navH + barHeight + 24;
     var found = null;
     Array.prototype.forEach.call(document.querySelectorAll('.sec, .visit'), function (sec) {
       if (sec.getBoundingClientRect().top <= line) { found = sec.id; }
@@ -552,6 +611,14 @@
     var btn = event.target.closest('button[data-lang]');
     if (btn) { setLang(btn.getAttribute('data-lang')); }
   });
+
+  // The photograph of the opening screen fades in once it has loaded (or after a moment, whatever comes first)
+  (function () {
+    var hero = $('top');
+    var pic = $('hero-pic');
+    function show() { hero.classList.add('ready'); }
+    if (pic.complete && pic.naturalWidth) { show(); } else { pic.addEventListener('load', show); pic.addEventListener('error', show); window.setTimeout(show, 2500); }
+  })();
 
   // iPhones show the pressed look of a button only when the page listens for touches
   document.addEventListener('touchstart', function () {}, { passive: true });

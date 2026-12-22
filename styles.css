@@ -1,7 +1,8 @@
 /* 禾临阁 HELIN NOODLES — website styles.
-   Look since 2026-12-21 (evening): dark cocoa and cream as before, but set like a printed page.
-   Headlines in a Song / serif face at normal weight, straight edges, hairlines instead of cards,
-   one photograph that fills the opening screen. The order of the page has not changed. */
+   Look since 2026-12-21 (evening): dark cocoa and cream, set like a printed page.
+   Headlines in a Song / serif face at normal weight, straight edges, hairlines instead of cards.
+   Since 2026-12-22: the opening screen shows the bowl itself, the menu is set as a printed menu
+   (a dish shows a photo once it has one), and the page says when the shop opens. */
 
 :root {
   --paper: #EFE8DA;
@@ -23,8 +24,8 @@
   --hot: #8E2F25;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
   /* Headlines: a Latin serif first (it also sets the figures), then a Song face for the Chinese */
-  --display: "Helin Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Helin Song", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
-  --song: "Helin Song", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
+  --display: "Helin Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Helin Song", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
+  --song: "Helin Song", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --nav-h: 52px;
   color-scheme: light;
@@ -35,6 +36,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 a, button { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(201, 166, 107, 0.42); color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .eyebrow { margin: 0; font-size: 11px; line-height: 1.4; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
@@ -58,26 +60,43 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .lang button:active { color: var(--cream); }
 .lang button[aria-pressed="true"] { color: var(--cream); font-weight: 600; }
 
-/* Opening screen: one photograph, the name on its calm wall */
-.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 620px; min-height: min(92vh, 860px); min-height: min(92svh, 860px); margin-top: calc(-1 * var(--nav-h)); text-align: center; color: var(--cream); background: #19130F; }
-.hero-pic { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; }
-.hero::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; background: linear-gradient(180deg, rgba(25, 19, 15, 0.66) 0%, rgba(25, 19, 15, 0.34) 36%, rgba(25, 19, 15, 0) 58%, rgba(25, 19, 15, 0.62) 100%); }
-.hero-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; padding: calc(var(--nav-h) + 56px) 24px 26px; }
+/* Opening screen: the bowl on a dark wooden table. The name stands on the calm wood above it;
+   on phones the two buttons and the opening date stand under the bowl, on a plain dark ground. */
+.hero { --shot-scale: 1.22; position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 620px; min-height: max(620px, min(92vh, 880px)); min-height: max(620px, min(92svh, max(880px, 115vw))); margin-top: calc(-1 * var(--nav-h)); text-align: center; color: var(--cream); background: #17110D; }
+.hero-pic { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 132px); object-fit: cover; object-position: 100% 100%; transform-origin: 62% 76%; transform: scale(var(--shot-scale)); opacity: 0; }
+.hero.ready .hero-pic { opacity: 1; transition: opacity 0.9s ease; animation: hero-settle 2.2s var(--ease) both; }
+/* the top is darkened for the bar and the name; the lower edge of the photograph runs into the dark ground */
+.hero::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(23, 17, 13, 0.66) 0%, rgba(23, 17, 13, 0.30) 26%, rgba(23, 17, 13, 0) 46%), linear-gradient(0deg, #17110D 0, #17110D 132px, rgba(23, 17, 13, 0) 200px); }
+.hero-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.hero-top { display: flex; flex-direction: column; align-items: center; padding: calc(var(--nav-h) + 40px) 24px 0; padding-top: calc(var(--nav-h) + clamp(26px, 6svh, 54px)); }
+.hero-foot { width: 100%; padding: 0 24px 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
 .hero .eyebrow { color: var(--gold); }
 .hero-logo { margin: 22px 0 0; width: min(58vw, 248px); }
 .hero-logo svg { display: block; width: 100%; height: auto; }
 .hero-en { margin: 18px 0 0; padding-left: 0.46em; font-size: 11px; font-weight: 500; letter-spacing: 0.46em; }
 .cta { margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; align-items: center; }
+.hero .cta { margin: 0; }
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px 0 calc(28px + 0.12em); border-radius: 2px; background: var(--cream); color: var(--cocoa); font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease); }
 .pill:active { transform: scale(0.98); }
 .pill.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(241, 233, 218, 0.42); }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--cream); text-decoration: underline; text-decoration-color: rgba(201, 166, 107, 0.7); text-decoration-thickness: 1px; text-underline-offset: 7px; }
 .more:active, .nav-brand:active { opacity: 0.6; }
-.hero-sub { margin: auto 0 0; padding-top: 28px; font-size: 13px; line-height: 1.75; letter-spacing: 0.05em; color: rgba(241, 233, 218, 0.82); }
+/* two short lines: what is special and when it opens, then the address */
+.hero-sub { margin: 18px 0 0; font-size: 13px; line-height: 1.75; letter-spacing: 0.05em; color: rgba(241, 233, 218, 0.82); }
+.hero-sub b { font-weight: 400; color: var(--cream); }
+.hero-sub .dot { margin: 0 0.6em; color: var(--gold); }
+/* the words come up softly once, when the page opens */
+.hero-top > *, .hero-foot > * { animation: hero-rise 1s var(--ease) both; }
+.hero-top > :nth-child(2) { animation-delay: 0.08s; }
+.hero-top > :nth-child(3) { animation-delay: 0.16s; }
+.hero-foot > :nth-child(1) { animation-delay: 0.3s; }
+.hero-foot > :nth-child(2) { animation-delay: 0.38s; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-settle { from { transform: scale(calc(var(--shot-scale) * 1.045)); } to { transform: scale(var(--shot-scale)); } }
 
 /* The five colours of the bowl */
-.statement { padding: 88px 24px 0; text-align: center; }
-.five { list-style: none; margin: 0 0 30px; padding: 0; display: flex; justify-content: center; gap: 0 24px; font: 400 19px/1.3 var(--song); letter-spacing: 0.06em; color: var(--ink); }
+.statement { padding: 80px 24px 0; text-align: center; }
+.five { list-style: none; margin: 0 0 34px; padding: 0; display: flex; justify-content: center; gap: 0 22px; font: 400 21px/1.3 var(--song); letter-spacing: 0.06em; color: var(--ink); }
 .five li { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 /* Other languages: dot, Chinese word and its translation stand in a column, five across */
 .five.tr5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; max-width: 420px; margin-left: auto; margin-right: auto; }
@@ -85,11 +104,14 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .five.tr5 i { margin-bottom: 8px; }
 .five .tr { font: 12px/1.35 var(--sans); color: var(--muted); }
 .five i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(30, 29, 27, 0.3); }
-.big { margin: 0 auto; max-width: 20em; font: 500 23px/1.5 var(--display); letter-spacing: 0.02em; text-wrap: balance; }
+.big { margin: 0 auto; max-width: 20em; font: 500 24px/1.5 var(--display); letter-spacing: 0.02em; text-wrap: balance; }
 .big-sub { margin: 12px auto 0; max-width: 30em; font-size: 15px; line-height: 1.7; color: var(--muted); text-wrap: balance; }
 
-/* Four parts of the menu: lines of a contents page */
-.tiles { max-width: 760px; margin: 0 auto; padding: 56px 24px 0; display: grid; grid-template-columns: 1fr 1fr; }
+/* The menu begins: a small line with its name, then its four parts as the lines of a contents page */
+.menu-head { padding: 88px 24px 0; text-align: center; }
+.menu-head .eyebrow { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.menu-head .eyebrow::before, .menu-head .eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--accent); opacity: 0.5; }
+.tiles { max-width: 760px; margin: 0 auto; padding: 30px 24px 0; display: grid; grid-template-columns: 1fr 1fr; }
 .tile { display: flex; flex-direction: column; gap: 14px; padding: 20px 0 22px; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 .tile:nth-child(-n+2) { grid-column: 1 / -1; }
 .tile:nth-child(4) { padding-left: 20px; border-left: 1px solid var(--line); }
@@ -103,7 +125,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .tile:active b::after { color: var(--ink); }
 
 /* Row of section names that stays under the top bar */
-.jump { position: sticky; top: var(--nav-h); z-index: 10; margin-top: 72px; background: rgba(239, 232, 218, 0.92); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* The row of section names. Right above it the same names stand as large lines (the tiles), so the row stays out of sight
+   until it sticks under the top bar (app.js sets .stuck); it keeps its place in the page, so nothing jumps. */
+.jump { position: sticky; top: var(--nav-h); z-index: 10; margin-top: 0; background: rgba(239, 232, 218, 0.92); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+.jump.stuck { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
 .jump-in { max-width: 760px; margin: 0 auto; padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .jump-in::-webkit-scrollbar { display: none; }
 .jump a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 13px; font-size: 13.5px; letter-spacing: 0.06em; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.2s ease, box-shadow 0.2s ease; }
@@ -132,7 +157,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .group > .list:first-child { border-top: 1px solid var(--rule); }
 .row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
 .row:first-child { border-top: 0; }
-.row.no-photo { grid-template-columns: minmax(0, 1fr); padding: 17px 0; }
+.row.no-photo { grid-template-columns: minmax(0, 1fr); padding: 18px 0 19px; }
 /* A dish that opens its sheet: the name is a button whose ::after covers the row, and a small arrow stands at the end */
 .row.can-open { position: relative; grid-template-columns: 72px minmax(0, 1fr) auto; }
 .row.no-photo.can-open { grid-template-columns: minmax(0, 1fr) auto; }
@@ -140,10 +165,15 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .row-open::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--list-pad)); right: calc(-1 * var(--list-pad)); transition: background-color 0.2s ease; }
 .row-open:active::after { background: rgba(30, 29, 27, 0.05); }
 .chev { margin: 0 0 0 -6px; font-size: 18px; line-height: 1; color: var(--muted); opacity: 0.45; pointer-events: none; }
-.row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.name { margin: 0; min-width: 0; font-size: 17px; line-height: 1.35; font-weight: 500; letter-spacing: 0.01em; overflow-wrap: break-word; }
+.row.no-photo .chev { align-self: start; margin-top: 4px; }
+.row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.name { margin: 0; min-width: 0; font: 500 18.5px/1.4 var(--display); letter-spacing: 0.03em; overflow-wrap: break-word; }
+.name.lat { font-size: 18px; line-height: 1.32; letter-spacing: 0; }
 .alt { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.price { flex: none; font-size: 16px; line-height: 1.35; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.alt-zh { font-family: var(--song); font-size: 14px; letter-spacing: 0.04em; }
+/* one sentence about the dish, under its name; the whole text stands in the sheet */
+.lead-line { margin: 6px 0 0; max-width: 34em; font-size: 13.5px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.price { flex: none; font-size: 15.5px; line-height: 1.6; font-weight: 400; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .price.none { color: var(--muted); }
 .variants { list-style: none; margin: 6px 0 0; padding: 0; font-size: 15px; line-height: 1.55; }
 .variants li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -202,10 +232,14 @@ html.viewing, html.sheet-open { overflow: hidden; }
 .sheet-note { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
 
 /* Address, hours and phone */
-.visit { margin-top: 96px; padding: 80px 24px 40px; text-align: center; color: var(--cream); background: var(--cocoa); scroll-margin-top: var(--nav-h); }
+.visit { position: relative; overflow: hidden; margin-top: 96px; padding: 80px 24px 40px; text-align: center; color: var(--cream); background: var(--cocoa); scroll-margin-top: var(--nav-h); }
+/* the brush 禾 stands faintly behind the address, as it does behind the opening lines of the story */
+.visit::after { content: ''; position: absolute; right: -84px; top: 36px; width: 300px; height: 273px; background: url(img/he-cream.svg) center / contain no-repeat; opacity: 0.035; pointer-events: none; }
+.visit > * { position: relative; z-index: 1; }
 .visit .eyebrow { color: var(--gold); }
 .visit h2 { margin: 18px 0 0; font: 500 30px/1.35 var(--display); letter-spacing: 0.02em; }
 .visit-hours { margin: 16px 0 0; font-size: 15px; letter-spacing: 0.04em; color: var(--cream-dim); }
+.visit .cta { margin-top: 34px; }
 .foot { margin: 56px auto 0; max-width: 30em; padding-top: 22px; border-top: 1px solid rgba(241, 233, 218, 0.16); font-size: 12px; line-height: 1.6; color: rgba(241, 233, 218, 0.6); }
 .pic-note { margin: 12px auto 0; max-width: 30em; font-size: 12px; line-height: 1.6; color: rgba(241, 233, 218, 0.6); }
 
@@ -249,12 +283,13 @@ html.viewing, html.sheet-open { overflow: hidden; }
   .five { font-size: 22px; gap: 0 40px; }
   .big { font-size: 30px; }
   .big-sub { font-size: 17px; }
-  .tiles { padding-top: 72px; grid-template-columns: repeat(4, 1fr); }
+  .menu-head { padding-top: 128px; }
+  .tiles { padding-top: 36px; grid-template-columns: repeat(4, 1fr); }
   .tile, .tile:nth-child(4) { padding: 26px 24px 30px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--rule); }
   .tile:first-child { padding-left: 0; border-left: 0; }
   .tile:nth-child(-n+2) { grid-column: auto; }
   .tile { gap: 28px; }
-  .jump { margin-top: 96px; }
+  .jump { margin-top: 16px; }
   .sec { padding-top: 112px; }
   .sec-head h2 { font-size: 42px; }
   .sec-head h2.cjk { font-size: 50px; }
@@ -270,19 +305,24 @@ html.viewing, html.sheet-open { overflow: hidden; }
   .photo { width: 88px; height: 88px; }
   .photo .mark { height: 24px; }
   .visit { margin-top: 128px; padding-top: 112px; }
+  .visit::after { right: 6%; top: auto; bottom: -60px; width: 460px; height: 419px; }
   .visit h2 { font-size: 40px; }
 }
 
-/* Wide screens: the name stands on a plain dark half, the photograph fills the other half */
-@media (min-width: 900px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 640px; min-height: min(100vh, 820px); text-align: left; background: var(--cocoa); }
-  .hero::before { display: none; }
-  .hero-pic { position: relative; grid-column: 2; grid-row: 1; object-position: 50% 58%; }
-  .hero-in { grid-column: 1; grid-row: 1; align-items: flex-start; justify-content: center; padding: var(--nav-h) 48px 0 max(32px, calc((100vw - 1248px) / 2 + 32px)); }
-  .hero-logo { width: 380px; margin-top: 28px; }
+/* Wide screens: one scene from edge to edge. The bowl stands on the right, the name on the calm wood on the left. */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1), (min-width: 640px) and (min-aspect-ratio: 3/2) {
+  /* the photograph is never wider than 1.6 times the height of the screen, so the bowl keeps its size on very wide screens;
+     its left edge runs softly into the dark ground */
+  .hero { --shot-scale: 1; --hero-h: clamp(640px, 100vh, 1100px); min-height: var(--hero-h); text-align: left; }
+  .hero-pic { left: auto; right: 0; width: min(100%, calc(var(--hero-h) * 1.6)); height: 100%; object-position: 50% 92%; transform-origin: 72% 60%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
+  .hero::before { background: linear-gradient(90deg, rgba(23, 17, 13, 0.78) 0%, rgba(23, 17, 13, 0.52) 30%, rgba(23, 17, 13, 0) 56%), linear-gradient(180deg, rgba(23, 17, 13, 0.5) 0%, rgba(23, 17, 13, 0) 22%); }
+  .hero-in { justify-content: center; align-items: flex-start; padding: var(--nav-h) 48px 0 max(32px, calc((100vw - 1248px) / 2 + 32px)); }
+  .hero-top { align-items: flex-start; padding: 0; }
+  .hero-foot { width: auto; padding: 0; }
+  .hero-logo { width: clamp(340px, 30vw, 430px); margin-top: 28px; }
   .hero-en { margin-top: 24px; font-size: 12px; }
-  .hero .cta { margin-top: 44px; justify-content: flex-start; }
-  .hero-sub { margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(241, 233, 218, 0.18); font-size: 14px; }
+  .hero .cta { margin-top: 46px; justify-content: flex-start; }
+  .hero-sub { margin: 52px 0 0; padding-top: 22px; border-top: 1px solid rgba(241, 233, 218, 0.22); font-size: 14px; }
 }
 
 /* Wide screens: the dishes stand in two columns, so the list is half as long */
@@ -295,5 +335,7 @@ html.viewing, html.sheet-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero-top > *, .hero-foot > *, .hero.ready .hero-pic { animation: none; transition: none; }
   .pill, .tile b::after, .photo.has-img, .row-open::after { transition: none; }
+  .jump, .jump.stuck { transition: none; }
 }

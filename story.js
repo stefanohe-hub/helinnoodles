@@ -45,26 +45,40 @@
 
   function lat(lang) { return lang === 'zh' ? null : 'lat'; }
 
-  // One block of a chapter's text: a paragraph, a small note, a row of facts, a row of small pictures,
-  // or (in a trial only) a box with what still waits for the owner's answer.
+  // One block of a chapter's text: a paragraph, a small note, an original passage with its source, a small table,
+  // the steps of the craft, a row of small pictures, or (in a trial only) a box with what still waits for the owner's answer.
   function block(b, lang) {
-    if (b.p) { return h('p', null, [b.p[lang]]); }
+    // a Chinese paragraph that holds long foreign words (street names, people's names) is set ragged, not justified
+    if (b.p) { return h('p', { class: lang === 'zh' ? (/[A-Za-z]{6,}/.test(b.p.zh) ? 'rag' : null) : 'lat' }, [b.p[lang]]); }
     if (b.note) { return h('p', { class: 'note' }, [b.note[lang]]); }
+    if (b.quote) {
+      // the passage stands in its own language (most are classical Chinese); under it, what it says, then where it stands
+      var q = b.quote;
+      return h('figure', { class: 'quote' }, [
+        h('blockquote', { lang: q.lang || 'zh-Hans', class: q.lang && q.lang !== 'zh-Hans' ? 'lat' : null }, [q.text]),
+        q.gloss && q.gloss[lang] ? h('p', { class: 'quote-tr' }, [q.gloss[lang]]) : null,
+        h('figcaption', null, [q.src[lang]])
+      ]);
+    }
     if (b.facts) {
       return h('ul', { class: b.facts.length === 4 ? 'facts f4' : 'facts' }, b.facts.map(function (f) {
         return h('li', null, [
-          f.colour ? h('span', { class: 'dot', style: 'background:' + f.colour }) : null,
           h('b', { lang: 'zh-Hans' }, [f.b]),
           f.i ? h('i', null, [f.i]) : null,
           h('span', null, [f.t[lang]])
         ]);
       }));
     }
+    if (b.steps) {
+      return h('ol', { class: lang === 'zh' ? 'steps' : 'steps lat' }, b.steps.map(function (st) {
+        return h('li', null, [h('b', { lang: 'zh-Hans' }, [st.b]), h('span', null, [st.t[lang]])]);
+      }));
+    }
     if (b.strip) {
-      return h('ul', { class: 'strip' }, b.strip.map(function (s) {
+      return h('ul', { class: 'strip' }, b.strip.map(function (st) {
         return h('li', null, [
-          h('img', { src: s.src, alt: '', loading: 'lazy', decoding: 'async', width: '600', height: '600', style: s.pos ? 'object-position:' + s.pos : null }),
-          h('span', null, [s.t[lang]])
+          h('img', { src: st.src, alt: '', loading: 'lazy', decoding: 'async', width: '600', height: '600', style: st.pos ? 'object-position:' + st.pos : null }),
+          h('span', null, [st.t[lang]])
         ]);
       }));
     }
@@ -76,29 +90,49 @@
     return null;
   }
 
+  // One chapter: the photograph, then the chapter's sign (one character), its number and name, the headline and the text.
   function chapter(c, lang) {
-    var no = h('p', { class: 'ch-no' }, [h('b', { lang: 'zh-Hans', 'aria-hidden': 'true' }, [c.sign]), h('span', null, [c.no[lang]])]);
-    var title = h('h2', { class: lat(lang) }, [c.title[lang]]);
     var img = h('img', { src: c.pic, alt: c.alt[lang], loading: 'lazy', decoding: 'async', width: '1200', height: '1600', style: c.pos ? 'object-position:' + c.pos : null });
-    var blocks = c.body.map(function (b) { return block(b, lang); });
-    if (c.plain) {
-      // the picture carries its own words (the five colours beside the five dishes), so the headline stands below it
+    var kids = [img];
+    if (c.labels) {
+      // the picture carries its own words: the five colours beside the five dishes
       var five = window.HELIN.fiveColours;
-      var labels = h('ul', { class: 'ch-labels' }, c.labels.map(function (l, i) {
+      kids.push(h('ul', { class: 'ch-labels' }, c.labels.map(function (l, i) {
         return h('li', { style: 'top:' + l.y + '%' }, [
           h('b', { lang: 'zh-Hans' }, [five[i].zh]),
           h('span', null, [lang === 'zh' ? l.t.zh : five[i][lang] + ' · ' + l.t[lang]])
         ]);
-      }));
-      return h('section', { class: 'ch', id: c.id }, [
-        h('figure', { class: 'ch-pic' }, [img, labels]),
-        h('div', { class: 'ch-body' }, [h('div', { class: 'ch-plainhead' }, [no, title])].concat(blocks))
-      ]);
+      })));
     }
-    return h('section', { class: 'ch', id: c.id }, [
-      h('figure', { class: c.light ? 'ch-pic light' : 'ch-pic' }, [img, h('div', { class: 'ch-head' }, [no, title])]),
-      h('div', { class: 'ch-body' }, blocks)
+    var head = h('header', { class: 'ch-head' }, [
+      h('b', { class: 'ch-sign', lang: 'zh-Hans', 'aria-hidden': 'true' }, [c.sign]),
+      h('p', { class: lang === 'zh' ? 'ch-no' : 'ch-no lat' }, [c.no[lang]]),
+      h('h2', { class: lat(lang) }, [c.title[lang]])
     ]);
+    return h('section', { class: 'ch', id: c.id }, [
+      h('figure', { class: c.light ? 'ch-pic light' : 'ch-pic' }, kids),
+      h('div', { class: 'ch-text' }, [head, h('div', { class: 'ch-body' }, c.body.map(function (b) { return block(b, lang); }))])
+    ]);
+  }
+
+  // Pictures and text come up softly the first time they are reached. What is on screen at the start is left alone,
+  // and without IntersectionObserver (or when the visitor asked for less motion) nothing is hidden at all.
+  var watcher = null;
+  function riseOnScroll() {
+    if (watcher) { watcher.disconnect(); watcher = null; }
+    if (!('IntersectionObserver' in window)) { return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    var view = window.innerHeight || document.documentElement.clientHeight;
+    watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); watcher.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.ch-pic, .ch-text, .src'), function (node) {
+      if (node.getBoundingClientRect().top < view) { return; }
+      node.classList.add('rise');
+      watcher.observe(node);
+    });
   }
 
   function render(lang) {
@@ -127,6 +161,22 @@
     clear(box);
     S.chapters.forEach(function (c) { box.appendChild(chapter(c, lang)); });
 
+    // where every fact comes from
+    var src = $('sources');
+    clear(src);
+    if (S.sources && S.sources.length) {
+      src.hidden = false;
+      src.appendChild(h('h2', { class: lat(lang) }, [ui.sourcesTitle[lang]]));
+      src.appendChild(h('ol', null, S.sources.map(function (item) {
+        var kids = [item.t[lang] || item.t.en];
+        if (item.url) { kids.push(' ', h('a', { href: item.url, target: '_blank', rel: 'noopener' }, [item.site || item.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]])); }
+        return h('li', null, [h('span', null, kids)]);
+      })));
+      if (ui.sourcesNote) { src.appendChild(h('p', { class: 'src-note' }, [ui.sourcesNote[lang]])); }
+    } else {
+      src.hidden = true;
+    }
+
     var end = $('st-end');
     clear(end);
     var q = window.HELIN_NAV.query(lang);
@@ -139,6 +189,8 @@
     ]));
     end.appendChild(h('p', { class: 'foot' }, [h('a', { href: D.shop.phoneLink }, [D.shop.phoneText])]));
     if (ui.picNote) { end.appendChild(h('p', { class: 'pic-note' }, [ui.picNote[lang]])); }
+
+    riseOnScroll();
   }
 
   function setLang(lang) {

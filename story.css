@@ -1,154 +1,210 @@
-/* 禾临阁 HELIN NOODLES — the story: the page story.html and the story card on the home page.
-   Same colours and type as styles.css. One picture per chapter; the chapter's sign and headline stand on the calm wall of the picture. */
+/* 禾临阁 HELIN NOODLES — the story: the page story.html and the story block on the home page.
+   Same colours and type as styles.css. Each chapter: one photograph from edge to edge, then the text set like a page of a book:
+   the chapter's sign, a headline in a Song / serif face, paragraphs, an original passage with its source, small tables with hairlines. */
 
 /* Top bar: links to the story, the menu and the visit block */
-.nav-links { display: flex; align-items: center; gap: 2px; margin: 0 auto 0 14px; }
-.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; font-size: 14px; color: var(--cream-dim); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
+.nav-links { display: flex; align-items: center; gap: 2px; margin: 0 auto 0 16px; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 13px; letter-spacing: 0.1em; color: var(--cream-dim); text-decoration: none; white-space: nowrap; transition: color 0.2s ease; }
 .nav-links a:active, .nav-links a[aria-current="page"] { color: var(--cream); }
-.nav-links a[aria-current="page"] { font-weight: 600; }
+.nav-links a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--gold); }
 
 /* Phones: the four languages fold into one button that shows the language in use */
 .lang-box { position: relative; display: flex; align-items: center; }
-.lang-toggle { display: none; align-items: center; gap: 5px; min-width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; color: var(--cream); font: 600 13px/1 var(--sans); cursor: pointer; }
-.lang-toggle::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.7; }
+.lang-toggle { display: none; align-items: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; color: var(--cream); font: 500 12px/1 var(--sans); letter-spacing: 0.08em; cursor: pointer; }
+.lang-toggle::after { content: ''; width: 5px; height: 5px; margin-top: -3px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); opacity: 0.7; }
 @media (max-width: 719px) {
   .nav-brand span { display: none; }
   .nav-links { margin-left: 6px; }
   .lang-toggle { display: inline-flex; }
-  .lang-box .lang { display: none; position: absolute; right: 0; top: 46px; flex-direction: column; min-width: 132px; padding: 6px; border-radius: 14px; background: var(--cocoa-lo); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+  .lang-box .lang { display: none; position: absolute; right: 0; top: 48px; flex-direction: column; min-width: 132px; padding: 6px; border-radius: 4px; background: var(--cocoa-lo); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
   .lang-box[data-open="true"] .lang { display: flex; }
-  .lang-box .lang button { width: 100%; height: 44px; padding: 0 14px; border-radius: 9px; text-align: left; font-size: 15px; }
+  .lang-box .lang button { width: 100%; height: 44px; padding: 0 14px; border-radius: 2px; text-align: left; font-size: 14px; }
   .lang-box .lang button[aria-pressed="true"] { background: rgba(241, 233, 218, 0.10); }
 }
 @media (max-width: 359px) {
-  .nav-links a { padding: 0 6px; font-size: 13px; }
+  .nav-links a { padding: 0 6px; font-size: 12px; }
 }
 
-/* Home page: the card that opens the story */
-.teaser { max-width: 760px; margin: 0 auto; padding: 44px 16px 0; }
-.teaser-card { position: relative; display: block; overflow: hidden; border-radius: 22px; background: #E3D7C3; color: var(--ink); text-decoration: none; aspect-ratio: 3 / 4; }
-.teaser-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.teaser-text { position: absolute; inset: 0; padding: 30px 24px 0; }
-.teaser-text h2 { margin: 10px 0 0; max-width: 9em; font-size: 30px; line-height: 1.24; font-weight: 700; text-wrap: balance; }
-.teaser-text h2.lat { max-width: 11em; font-size: 27px; }
-.teaser-text .lead { margin: 12px 0 0; max-width: 19em; font-size: 15px; line-height: 1.6; color: #4A4238; white-space: pre-line; }
-.teaser-go { position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--cocoa); color: var(--cream); font-size: 15px; font-weight: 600; }
-.teaser-card:active .teaser-go { background: var(--cocoa-hi); }
+/* Headlines keep the line breaks written in the texts */
+.st-open h1, .teaser-text h2, .ch-head h2, .st-end h2 { white-space: pre-line; }
 
-/* Story page: opening */
-.st-open { position: relative; text-align: center; color: var(--cream); margin-top: calc(-1 * var(--nav-h)); padding: calc(var(--nav-h) + 56px) 24px 64px;
-  background: radial-gradient(120% 70% at 50% 16%, var(--cocoa-hi) 0%, var(--cocoa) 60%, var(--cocoa-lo) 100%); }
+/* Home page: the block that opens the story. Photograph first, words under it. */
+.teaser { padding: 72px 24px 0; }
+.teaser-card { display: block; color: var(--ink); text-decoration: none; }
+.teaser-pic { display: block; overflow: hidden; background: #E3D7C3; aspect-ratio: 5 / 4; }
+.teaser-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 62%; transition: transform 1.2s var(--ease); }
+.teaser-text { display: block; padding: 36px 0 0; text-align: center; }
+.teaser-text .eyebrow { display: block; }
+.teaser-text h2 { margin: 18px auto 0; max-width: 9em; font: 500 32px/1.42 var(--display); letter-spacing: 0.05em; text-wrap: balance; }
+.teaser-text h2.lat { max-width: 12em; font-size: 30px; line-height: 1.24; letter-spacing: 0; }
+.teaser-text .lead { display: block; margin: 16px auto 0; max-width: 21em; font-size: 15.5px; line-height: 1.85; color: var(--muted); white-space: pre-line; }
+.teaser-go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 14px; letter-spacing: 0.1em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+
+/* Story page: opening. Words only, on the dark ground; the brush 禾 stands faintly behind them. */
+.st-open { position: relative; overflow: hidden; margin-top: calc(-1 * var(--nav-h)); padding: calc(var(--nav-h) + 72px) 24px 0; color: var(--cream); background: var(--cocoa); }
+.st-open::after { content: ''; position: absolute; right: -72px; top: calc(var(--nav-h) + 12px); width: 320px; height: 291px; background: url(img/he-cream.svg) center / contain no-repeat; opacity: 0.05; pointer-events: none; }
+.st-open-in { position: relative; z-index: 1; max-width: 1152px; margin: 0 auto; }
 .st-open .eyebrow { color: var(--gold); }
-.st-open h1, .teaser-text h2, .ch-head h2, .ch-plainhead h2, .st-end h2 { white-space: pre-line; }
-.st-open h1 { margin: 18px auto 0; max-width: 9em; font-size: 38px; line-height: 1.22; font-weight: 700; text-wrap: balance; }
-.st-open h1.lat { max-width: 12em; font-size: 33px; }
-.st-open .lead { margin: 20px auto 0; max-width: 24em; font-size: 16px; line-height: 1.7; color: var(--cream-dim); text-wrap: pretty; }
-.st-ear { display: block; margin: 36px auto -64px; width: 58px; height: auto; }
+.st-open h1 { margin: 26px 0 0; max-width: 8em; font: 500 42px/1.36 var(--display); letter-spacing: 0.06em; }
+.st-open h1.lat { max-width: 11em; font-size: 38px; line-height: 1.16; letter-spacing: -0.005em; text-wrap: balance; }
+.st-open .lead { margin: 26px 0 0; max-width: 25em; font-size: 16px; line-height: 1.95; color: var(--cream-dim); }
+
+/* Three numbers under the opening lines */
+.st-nums { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(241, 233, 218, 0.18); }
+.st-nums li { padding: 22px 10px 30px 0; }
+.st-nums li + li { padding-left: 14px; border-left: 1px solid rgba(241, 233, 218, 0.18); }
+.st-nums b { display: block; font: 400 38px/1 var(--display); font-variant-numeric: lining-nums; color: var(--cream); }
+.st-nums span { display: block; margin-top: 12px; font-size: 12.5px; line-height: 1.5; letter-spacing: 0.03em; color: var(--cream-dim); white-space: pre-line; }
 
 /* Chapters */
 .st { padding-bottom: 8px; }
-.ch { max-width: 760px; margin: 0 auto; padding: 56px 16px 0; scroll-margin-top: var(--nav-h); }
-.ch-pic { position: relative; margin: 0; overflow: hidden; border-radius: 22px; background: #3A2E24; aspect-ratio: 3 / 4; color: var(--cream); }
-.ch-pic.light { background: #E3D7C3; color: var(--ink); }
-.ch-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ch-head { position: absolute; left: 0; right: 0; top: 0; padding: 26px 24px 0; }
-.ch-no { margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
-.ch-pic.light .ch-no { color: #5A431C; }
-.ch-no b { font: 400 44px/1 "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif; letter-spacing: 0; color: var(--cream); }
-.ch-pic.light .ch-no b { color: var(--ink); }
-.ch-head h2 { margin: 14px 0 0; max-width: 10em; font-size: 28px; line-height: 1.26; font-weight: 700; text-wrap: balance; }
-.ch-head h2.lat { max-width: 12em; font-size: 25px; }
-.ch-body { padding: 24px 8px 0; }
-.ch-body p { margin: 0 0 14px; max-width: 34em; font-size: 17px; line-height: 1.75; color: #33302B; }
-.ch-body p:last-child { margin-bottom: 0; }
-.ch-body .note { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.ch { scroll-margin-top: var(--nav-h); }
+.ch + .ch { margin-top: 96px; }
+.ch-pic { position: relative; margin: 0; overflow: hidden; background: #3A2E24; aspect-ratio: 4 / 5; color: var(--cream); }
+.ch-pic.light { background: #E3D7C3; }
+.ch-pic img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.ch-text { max-width: 640px; margin: 0 auto; padding: 44px 24px 0; }
+.ch-sign { display: block; font: 400 68px/1 var(--song); color: #A27F45; }
+.ch-no { margin: 22px 0 0; display: flex; align-items: center; gap: 14px; font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0.26em; color: var(--accent); }
+.ch-no::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.ch-no.lat { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
+.ch-head h2 { margin: 20px 0 0; font: 500 30px/1.45 var(--display); letter-spacing: 0.05em; text-wrap: balance; }
+.ch-head h2.lat { font-size: 31px; line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
+.ch-body { padding-top: 26px; }
+/* Chinese paragraphs fill the line on both sides, as in a printed book; the other languages keep a ragged right edge */
+.ch-body p { margin: 0 0 1.15em; font-size: 16.5px; line-height: 1.95; color: var(--text); text-align: justify; }
+.ch-body p.lat { font-size: 17px; line-height: 1.72; text-align: left; text-wrap: pretty; }
+/* a Chinese paragraph with long foreign words in it: justified lines would be pulled apart, so it is set ragged */
+.ch-body p.rag { text-align: left; }
+.ch-body > :last-child { margin-bottom: 0; }
+.ch-body .note { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
 
-/* Story page: three numbers under the opening lines */
-.st-nums { list-style: none; margin: 36px auto 0; padding: 0; max-width: 560px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.st-nums li { padding: 0 6px; }
-.st-nums li + li { border-left: 1px solid rgba(241, 233, 218, 0.16); }
-.st-nums b { display: block; font-size: 30px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cream); }
-.st-nums span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--cream-dim); text-wrap: balance; }
+/* An original passage: the old words as they were written, what they mean, and where they stand */
+.quote { margin: 34px 0 36px; padding: 2px 0 2px 22px; border-left: 1px solid var(--gold); }
+.quote blockquote { margin: 0; font: 400 21px/1.85 var(--song); letter-spacing: 0.06em; color: var(--ink); text-wrap: balance; white-space: pre-line; }
+.quote blockquote.lat { font: 400 21px/1.5 var(--display); letter-spacing: 0; }
+.quote .quote-tr { margin: 12px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+.quote figcaption { margin-top: 14px; font-size: 12.5px; line-height: 1.6; letter-spacing: 0.06em; color: var(--accent); }
 
-/* The five colours: each word stands beside its dish in the picture; the chapter's headline stands below the picture */
+/* The five colours: each word stands beside its dish in the picture */
 .ch-labels { list-style: none; margin: 0; padding: 0; }
-.ch-labels li { position: absolute; left: 50%; right: 12px; transform: translateY(-50%); }
-.ch-labels b { display: block; font: 400 26px/1.1 "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif; color: var(--cream); }
-.ch-labels span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--cream-dim); }
-.ch-plainhead { margin: 0 0 14px; }
-.ch-plainhead .ch-no { color: var(--accent); }
-.ch-plainhead .ch-no b { color: var(--ink); }
-.ch-plainhead h2 { margin: 12px 0 0; font-size: 26px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
-.ch-plainhead h2.lat { font-size: 24px; }
-.st-end h2.lat { max-width: 13em; font-size: 28px; }
-.st-end .foot a { text-decoration: none; }
-.st-end .pic-note { margin: 16px auto 0; max-width: 30em; font-size: 12.5px; line-height: 1.5; color: rgba(241, 233, 218, .6); }
+.ch-labels li { position: absolute; left: 50%; right: 16px; transform: translateY(-50%); }
+.ch-labels b { display: block; font: 400 27px/1.1 var(--song); letter-spacing: 0.06em; color: var(--cream); }
+.ch-labels span { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.4; letter-spacing: 0.04em; color: var(--cream-dim); }
 
-/* A row of facts inside a chapter: the three characters of the name, the five colours, the four noodle shapes */
-.facts { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+/* A small table inside a chapter: the three characters of the name, the four noodle shapes */
+.facts { list-style: none; margin: 8px 0 30px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--line); }
 .facts.f4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.facts li { padding: 14px 12px 13px; border-radius: 16px; background: var(--card); }
-.facts b { display: block; font: 400 26px/1.1 "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif; color: var(--ink); }
-.facts i { display: block; margin-top: 6px; font-style: normal; font-size: 12px; letter-spacing: 0.06em; color: var(--accent); }
-.facts span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
-.facts .dot { display: block; width: 10px; height: 10px; margin-bottom: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(30, 29, 27, 0.28); }
+.facts li { padding: 18px 10px 18px 0; }
+.facts li + li { padding-left: 14px; border-left: 1px solid var(--line); }
+.facts.f4 li:nth-child(odd) { padding-left: 0; border-left: 0; }
+.facts.f4 li:nth-child(n+3) { border-top: 1px solid var(--line); }
+.facts b { display: block; font: 400 34px/1.1 var(--song); color: var(--ink); }
+.facts.f4 b { font-size: 26px; letter-spacing: 0.06em; }
+.facts i { display: block; margin-top: 10px; font-style: normal; font-size: 12px; letter-spacing: 0.1em; color: var(--accent); }
+.facts span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
-/* Small pictures in a row: flour, resting dough, cut pieces, one strand */
-.strip { margin: 20px 0 22px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+/* Steps of the craft, one under the other: a number, the old name of the step, what happens */
+.steps { list-style: none; margin: 8px 0 30px; padding: 0; border-top: 1px solid var(--rule); counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 2.4em 4.6em minmax(0, 1fr); align-items: baseline; column-gap: 4px; padding: 15px 0; border-bottom: 1px solid var(--line); counter-increment: step; }
+.steps li::before { content: counter(step, decimal-leading-zero); font: 400 13px/1 var(--display); letter-spacing: 0.06em; color: var(--accent); }
+.steps b { font: 500 20px/1.3 var(--song); letter-spacing: 0.08em; color: var(--ink); }
+.steps span { font-size: 14.5px; line-height: 1.65; color: var(--text); }
+.steps.lat li { grid-template-columns: 2.4em 3.4em minmax(0, 1fr); }
+
+/* Small pictures in a row: flour, cut pieces, one strand, one bowl's worth */
+.strip { margin: 30px 0 32px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .strip li { margin: 0; }
-.strip img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 80%; border-radius: 14px; background: #3A2E24; }
-.strip span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.35; text-align: center; color: var(--muted); }
+.strip img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 80%; background: #3A2E24; }
+.strip span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; letter-spacing: 0.04em; color: var(--muted); }
 
 /* Trial only: what still waits for the owner's answer */
-.todo { margin: 6px 0 14px; max-width: 34em; padding: 12px 14px; border: 1.5px dashed #B48A52; border-radius: 14px; background: rgba(201, 166, 107, 0.10); font-size: 14px; line-height: 1.6; color: #5A431C; }
+.todo { margin: 6px 0 16px; padding: 12px 14px; border: 1px dashed #B48A52; background: rgba(201, 166, 107, 0.10); font-size: 14px; line-height: 1.65; color: #5A431C; }
 .todo b { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.08em; color: #7A561B; }
 
+/* Where every fact comes from */
+.src { max-width: 640px; margin: 112px auto 0; padding: 0 24px; }
+.src h2 { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--rule); font: 500 12px/1.4 var(--sans); letter-spacing: 0.26em; color: var(--accent); }
+.src h2.lat { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
+.src ol { margin: 0; padding: 0; list-style: none; counter-reset: src; }
+.src li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); counter-increment: src; overflow-wrap: anywhere; }
+.src li::before { content: counter(src); font: 400 13px/1.7 var(--display); color: var(--accent); }
+.src a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.src .src-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+
 /* Closing: come and eat */
-.st-end { margin-top: 64px; padding: 64px 24px 44px; text-align: center; color: var(--cream);
-  background: radial-gradient(120% 80% at 50% 0%, var(--cocoa-hi) 0%, var(--cocoa) 62%, var(--cocoa-lo) 100%); }
+.st-end { margin-top: 112px; padding: 88px 24px 40px; text-align: center; color: var(--cream); background: var(--cocoa); }
 .st-end .eyebrow { color: var(--gold); }
-.st-end h2 { margin: 14px auto 0; max-width: 10em; font-size: 34px; line-height: 1.22; font-weight: 700; text-wrap: balance; }
-.st-end .visit-hours { margin-top: 16px; line-height: 1.6; }
-.pill.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(241, 233, 218, 0.4); }
+.st-end h2 { margin: 20px auto 0; max-width: 10em; font: 500 34px/1.42 var(--display); letter-spacing: 0.06em; }
+.st-end h2.lat { max-width: 13em; font-size: 32px; line-height: 1.2; letter-spacing: 0; text-wrap: balance; }
+.st-end .visit-hours { margin-top: 20px; line-height: 1.8; }
+.st-end .foot a { text-decoration: none; }
+
+/* Pictures and text come up softly the first time they are reached (set by story.js; never for what is on screen at the start) */
+.rise { opacity: 0; transform: translateY(18px); }
+.rise.in { opacity: 1; transform: none; transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 
 @media (hover: hover) and (pointer: fine) {
   .nav-links a:hover { color: var(--cream); }
-  .teaser-card:hover .teaser-go { background: var(--cocoa-hi); }
+  .teaser-card:hover .teaser-pic img { transform: scale(1.025); }
+  .teaser-card:hover .teaser-go { text-decoration-color: var(--ink); }
+  .src a:hover { text-decoration-color: var(--accent); }
 }
 
 @media (min-width: 720px) {
-  .teaser { padding-top: 64px; }
-  .teaser-card { aspect-ratio: 16 / 9; }
-  .teaser-card img { object-position: 0% 60%; }
-  .teaser-text { left: 48%; padding: 56px 48px 0 0; }
-  .teaser-text h2 { font-size: 40px; }
-  .teaser-text h2.lat { font-size: 34px; }
-  .teaser-text .lead { font-size: 17px; }
-  .teaser-go { position: static; margin-top: 26px; }
-  .st-open { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 88px; }
-  .st-open h1 { font-size: 56px; }
-  .st-open h1.lat { font-size: 46px; }
-  .st-open .lead { font-size: 18px; }
-  .ch { padding-top: 88px; }
-  .ch-head { padding: 34px 32px 0; }
-  .ch-no b { font-size: 52px; }
-  .ch-head h2 { font-size: 32px; }
-  .ch-head h2.lat { font-size: 28px; }
-  .st-end h2 { font-size: 44px; }
-  .st-end h2.lat { font-size: 38px; }
-  .st-nums b { font-size: 40px; }
+  .st-open { padding-top: calc(var(--nav-h) + 120px); padding-left: 48px; padding-right: 48px; }
+  .st-open::after { right: 4%; top: calc(var(--nav-h) + 40px); width: 520px; height: 474px; }
+  .st-open h1 { font-size: 72px; line-height: 1.3; }
+  .st-open h1.lat { font-size: 64px; line-height: 1.08; }
+  .st-open .lead { font-size: 18px; margin-top: 34px; }
+  .st-nums { margin-top: 88px; max-width: 760px; }
+  .st-nums li { padding: 28px 16px 44px 0; }
+  .st-nums li + li { padding-left: 28px; }
+  .st-nums b { font-size: 54px; }
   .st-nums span { font-size: 14px; }
+  .teaser-text h2 { font-size: 44px; }
+  .teaser-text h2.lat { font-size: 40px; }
+  .teaser-text .lead { font-size: 17px; }
+  .ch-sign { font-size: 84px; }
+  .ch-head h2 { font-size: 36px; }
+  .ch-head h2.lat { font-size: 38px; }
   .ch-labels b { font-size: 30px; }
-  .ch-plainhead h2 { font-size: 30px; }
+  .facts.f4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts.f4 li:nth-child(odd) { padding-left: 14px; border-left: 1px solid var(--line); }
+  .facts.f4 li:first-child { padding-left: 0; border-left: 0; }
+  .facts.f4 li:nth-child(n+3) { border-top: 0; }
+  .st-end { padding-top: 120px; }
+  .st-end h2 { font-size: 48px; }
+  .st-end h2.lat { font-size: 42px; }
 }
 
-/* Wide screens: the picture on one side, the text beside it; sides alternate */
-@media (min-width: 900px) {
-  .ch { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: 72px; align-items: center; }
-  .ch:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+/* Wide screens: the photograph stays in place on one side while its text runs beside it; sides alternate */
+@media (min-width: 960px) {
+  .teaser { max-width: 1248px; margin: 0 auto; padding: 120px 48px 0; }
+  .teaser-card { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 88px; align-items: center; }
+  .teaser-pic { aspect-ratio: 4 / 3; }
+  .teaser-text { padding: 0; text-align: left; }
+  .teaser-text h2, .teaser-text h2.lat, .teaser-text .lead { margin-left: 0; }
+  .teaser-text h2 { margin-top: 24px; }
+  .teaser-go { margin-top: 26px; }
+  .st { padding-top: 136px; }
+  .ch { max-width: 1248px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 96px; align-items: start; }
+  .ch + .ch { margin-top: 176px; }
+  .ch:nth-of-type(even) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .ch:nth-of-type(even) .ch-pic { order: 2; }
-  .ch-body { padding: 0; }
-  .ch-body p { font-size: 18px; }
-  .facts.f4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .teaser { max-width: 1100px; }
+  .ch-pic { position: sticky; top: calc(var(--nav-h) + 40px); }
+  .ch-text { max-width: 560px; margin: 0; padding: 8px 0 0; }
+  .ch:nth-of-type(even) .ch-text { justify-self: end; }
+  .ch-body p { font-size: 17px; }
+  .ch-body p.lat { font-size: 18px; }
+  .quote blockquote { font-size: 23px; }
+  .src { max-width: 1152px; margin-top: 176px; padding: 0 48px; }
+  .src ol { column-count: 2; column-gap: 72px; }
+  .src li { break-inside: avoid; }
+  .st-end { margin-top: 136px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .rise.in { opacity: 1; transform: none; transition: none; }
+  .teaser-pic img { transition: none; }
 }

@@ -78,9 +78,10 @@
       open.addEventListener('click', function () { showPhoto(item.photoLarge || item.photo, altText, item.photo); });
       return open;
     }
+    // the place is kept for the photo; until then it shows the 禾 mark only (the words are for screen readers)
     return h('div', { class: 'photo' }, [
       h('img', { class: 'mark', src: 'img/he.svg', alt: '' }),
-      h('span', null, [D.ui.photoSoon[lang]])
+      h('span', { class: 'sr' }, [D.ui.photoSoon[lang]])
     ]);
   }
 
@@ -409,19 +410,21 @@
     clear(cta);
     // the menu is the first thing a guest at the table wants; the way to the shop comes second
     cta.appendChild(h('a', { class: 'pill', href: '#noodles' }, [ui.menuGo[lang]]));
-    cta.appendChild(h('a', { class: 'more', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [ui.route[lang] + ' ›']));
+    cta.appendChild(h('a', { class: 'more', href: D.shop.mapLink, target: '_blank', rel: 'noopener' }, [ui.route[lang]]));
 
     // the card that opens the story page
     window.HELIN_NAV.render(lang, 'home');
     var teaser = $('teaser');
     clear(teaser);
     teaser.appendChild(h('a', { class: 'teaser-card', href: 'story.html' + window.HELIN_NAV.query(lang) }, [
-      h('img', { src: 'img/story/wheat-shadow.jpg', alt: '', loading: 'lazy', decoding: 'async', width: '1200', height: '1600' }),
-      h('div', { class: 'teaser-text' }, [
-        h('p', { class: 'eyebrow' }, [ui.storyEyebrow[lang]]),
+      h('span', { class: 'teaser-pic' }, [
+        h('img', { src: 'img/story/wheat-shadow.jpg', alt: '', loading: 'lazy', decoding: 'async', width: '1200', height: '1600' })
+      ]),
+      h('span', { class: 'teaser-text' }, [
+        h('span', { class: 'eyebrow' }, [ui.storyEyebrow[lang]]),
         h('h2', { class: lang === 'zh' ? null : 'lat' }, [ui.storyTitle[lang]]),
-        h('p', { class: 'lead' }, [ui.storyLead[lang]]),
-        h('span', { class: 'teaser-go' }, [ui.storyGo[lang] + ' ›'])
+        h('span', { class: 'lead' }, [ui.storyLead[lang]]),
+        h('span', { class: 'teaser-go' }, [ui.storyGo[lang]])
       ])
     ]));
 
@@ -471,6 +474,8 @@
       h('a', { class: 'pill ghost', href: D.shop.phoneLink }, [D.shop.phoneText])
     ]));
     visit.appendChild(h('p', { class: 'foot' }, [ui.foot[lang]]));
+    // the photographs of the opening screen and the story block are AI-made: say so
+    if (ui.picNote) { visit.appendChild(h('p', { class: 'pic-note' }, [ui.picNote[lang]])); }
 
     markCurrent();
   }

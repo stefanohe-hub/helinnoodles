@@ -45,7 +45,7 @@ window.HELIN_STORY = {
     },
     nums: [
       { n: '4000', t: { zh: '年前，\n已知最早的面条', en: 'years: the oldest noodles known', nl: 'jaar: de oudste bekende noedels', fr: 'ans : les plus anciennes nouilles connues' } },
-      { n: '100+', t: { zh: '年，\n兰州牛肉面', en: 'years of Lanzhou beef noodles', nl: 'jaar Lanzhou-rundvleesnoedels', fr: 'ans de nouilles au bœuf de Lanzhou' } },
+      { n: '100+', t: { zh: '年，\n兰州牛肉面', en: 'years of Lanzhou beef noodles', nl: 'jaar Lanzhou-rundvlees\u00ADnoedels', fr: 'ans de nouilles au bœuf de Lanzhou' } },
       { n: '6', t: { zh: '小时，\n熬一锅汤', en: 'hours for the broth', nl: 'uur voor de bouillon', fr: 'heures pour le bouillon' } }
     ],
     indexLabel: { zh: '七章', en: 'The seven chapters', nl: 'De zeven hoofdstukken', fr: 'Les sept chapitres' },
@@ -288,10 +288,10 @@ window.HELIN_STORY = {
           { b: '拉面', t: { zh: '一个面剂，拉出来就是一碗面。', en: 'Lamian: one portion, pulled by hand, is one bowl of noodles.', nl: 'Lamian: één portie, met de hand getrokken, is één kom noedels.', fr: 'Lamian : un pâton, étiré à la main, donne un bol de nouilles.' } }
         ] },
         { strip: [
-          { src: 'img/story/flour.jpg', t: { zh: '面粉', en: 'Flour', nl: 'Bloem', fr: 'Farine' } },
-          { src: 'img/story/dough-pieces.jpg', t: { zh: '面剂', en: 'Portions', nl: 'Porties', fr: 'Pâtons' } },
-          { src: 'img/story/one-strand.jpg', pos: '50% 50%', t: { zh: '一根面', en: 'One strand', nl: 'Eén sliert', fr: 'Un brin' } },
-          { src: 'img/story/raw-noodles.jpg', pos: '50% 50%', t: { zh: '一碗的量', en: 'One bowl’s worth', nl: 'Genoeg voor één kom', fr: 'De quoi faire un bol' } }
+          { src: 'img/story/flour-400.jpg', t: { zh: '面粉', en: 'Flour', nl: 'Bloem', fr: 'Farine' } },
+          { src: 'img/story/dough-pieces-400.jpg', t: { zh: '面剂', en: 'Portions', nl: 'Porties', fr: 'Pâtons' } },
+          { src: 'img/story/one-strand-400.jpg', pos: '50% 50%', t: { zh: '一根面', en: 'One strand', nl: 'Eén sliert', fr: 'Un brin' } },
+          { src: 'img/story/raw-noodles-400.jpg', pos: '50% 50%', t: { zh: '一碗的量', en: 'One bowl’s worth', nl: 'Genoeg voor één kom', fr: 'De quoi faire un bol' } }
         ] },
         { p: {
           zh: '我们现点现拉：你点了，我们才拉。面型，条目里一共列了八种；我们做其中四种，点的时候告诉我们你要哪一种。',

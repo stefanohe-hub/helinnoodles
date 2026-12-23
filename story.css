@@ -32,7 +32,7 @@
 .teaser { padding: 72px 24px 0; }
 .teaser-card { display: block; color: var(--ink); text-decoration: none; }
 .teaser-pic { display: block; overflow: hidden; background: #E3D7C3; aspect-ratio: 5 / 4; }
-.teaser-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 62%; transition: transform 1.2s var(--ease); }
+.teaser-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 62%; transition: transform 1.2s var(--ease), opacity 0.8s ease; }
 .teaser-text { display: block; padding: 36px 0 0; text-align: center; }
 .teaser-text .eyebrow { display: block; }
 .teaser-text h2 { margin: 18px auto 0; max-width: 9em; font: 500 32px/1.42 var(--display); letter-spacing: 0.05em; text-wrap: balance; }
@@ -54,7 +54,17 @@
 .st-nums li { padding: 22px 10px 30px 0; }
 .st-nums li + li { padding-left: 14px; border-left: 1px solid rgba(241, 233, 218, 0.18); }
 .st-nums b { display: block; font: 400 38px/1 var(--display); font-variant-numeric: lining-nums; color: var(--cream); }
-.st-nums span { display: block; margin-top: 12px; font-size: 12.5px; line-height: 1.5; letter-spacing: 0.03em; color: var(--cream-dim); white-space: pre-line; }
+.st-nums span { display: block; margin-top: 12px; font-size: 12.5px; line-height: 1.5; letter-spacing: 0.03em; color: var(--cream-dim); white-space: pre-line; overflow-wrap: anywhere; }
+/* narrow phones: the three numbers keep clear of each other */
+@media (max-width: 374px) {
+  .st-nums li { padding-right: 6px; }
+  .st-nums li + li { padding-left: 10px; }
+  .st-nums b { font-size: 30px; }
+  .st-nums span { font-size: 12px; letter-spacing: 0.01em; }
+}
+@media (max-width: 339px) {
+  .st-nums b { font-size: 27px; }
+}
 
 /* The seven chapters as seven signs: a contents line under the opening. Each sign leads to its chapter. */
 .st-index { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid rgba(241, 233, 218, 0.18); }
@@ -91,12 +101,15 @@
 .ch-body p.rag { text-align: left; }
 .ch-body > :last-child { margin-bottom: 0; }
 .ch-body .note { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+html:not(:lang(zh)) .ch-body .note { text-align: left; text-wrap: pretty; }
 
 /* An original passage: the old words as they were written, what they mean, and where they stand */
 .quote { margin: 34px 0 36px; padding: 2px 0 2px 22px; border-left: 1px solid var(--gold); }
 .quote blockquote { margin: 0; font: 400 21px/1.85 var(--song); letter-spacing: 0.06em; color: var(--ink); text-wrap: balance; white-space: pre-line; }
 .quote blockquote.lat { font: 400 21px/1.5 var(--display); letter-spacing: 0; }
 .quote .quote-tr { margin: 12px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+/* In the Western languages the line under a quote is set ragged: justified, a narrow phone column pulls the words apart */
+.quote .quote-tr.tr-lat { text-align: left; text-wrap: pretty; }
 .quote figcaption { margin-top: 14px; font-size: 12.5px; line-height: 1.6; letter-spacing: 0.06em; color: var(--accent); }
 
 /* The five colours: each word stands beside its dish in the picture */

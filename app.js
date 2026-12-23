@@ -28,6 +28,14 @@
     return node;
   }
 
+  // A photograph comes in softly once it has arrived (or at once when it was already there, or could not be loaded).
+  function soft(img) {
+    function show() { img.classList.add('in'); }
+    img.classList.add('ph');
+    if (img.complete) { show(); } else { img.addEventListener('load', show); img.addEventListener('error', show); }
+    return img;
+  }
+
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
 
   function startLang() {
@@ -441,6 +449,7 @@
     } else {
       sub.appendChild(h('b', null, [ui.pulled[lang]]));
       sub.appendChild(h('span', { class: 'dot', 'aria-hidden': 'true' }, ['·']));
+      sub.appendChild(h('wbr'));
       sub.appendChild(h('b', null, [ui.soon[lang]]));
       sub.appendChild(h('br'));
       sub.appendChild(document.createTextNode(D.shop.street + ', ' + D.shop.city));
@@ -463,7 +472,10 @@
     clear(teaser);
     teaser.appendChild(h('a', { class: 'teaser-card', href: 'story.html' + window.HELIN_NAV.query(lang) }, [
       h('span', { class: 'teaser-pic' }, [
-        h('img', { src: 'img/story/wheat-shadow.jpg', alt: '', loading: 'lazy', decoding: 'async', width: '1200', height: '1600' })
+        h('picture', null, [
+          h('source', { type: 'image/avif', srcset: 'img/story/wheat-shadow-800.avif 800w, img/story/wheat-shadow-1200.avif 1200w', sizes: '(min-width: 960px) 580px, 100vw' }),
+          soft(h('img', { src: 'img/story/wheat-shadow.jpg', alt: '', loading: 'lazy', decoding: 'async', width: '1200', height: '1600' }))
+        ])
       ]),
       h('span', { class: 'teaser-text' }, [
         h('span', { class: 'eyebrow' }, [ui.storyEyebrow[lang]]),
@@ -600,6 +612,7 @@
     }
     currentId = null;
     render(lang);
+    fitHeroFoot();
     if (keep >= 0 && window.scrollY > 0 && was < window.innerHeight) {
       var now = document.querySelectorAll('.row, .visit')[keep].getBoundingClientRect().top;
       window.scrollBy({ top: now - was, behavior: 'instant' });
@@ -620,8 +633,30 @@
     if (pic.complete && pic.naturalWidth) { show(); } else { pic.addEventListener('load', show); pic.addEventListener('error', show); window.setTimeout(show, 2500); }
   })();
 
+  // Phones: the photograph ends where the block with the buttons begins. In a narrow window, or in a language with
+  // longer words, the buttons and the opening line take more lines; the block is measured so that it never climbs onto the bowl.
+  // (132 px is the height the layout is drawn for; on wide screens the text stands beside the bowl and these two values are not used.)
+  function fitHeroFoot() {
+    var hero = $('top');
+    var foot = hero.querySelector('.hero-foot');
+    if (!foot) { return; }
+    // the line under the buttons has two parts with a dot between them; when they do not fit side by side,
+    // each part takes its own line and the dot goes, instead of a break in the middle of a part
+    var sub = $('hero-sub');
+    var parts = sub.querySelectorAll('b');
+    sub.classList.remove('stack');
+    if (parts.length > 1 && parts[1].offsetTop > parts[0].offsetTop + 4) { sub.classList.add('stack'); }
+    // 138 px is the height of this block on an ordinary phone: there nothing changes
+    var more = Math.max(0, foot.offsetHeight - 138);
+    hero.style.setProperty('--foot-h', (132 + more) + 'px');
+    hero.style.setProperty('--foot-more', more + 'px');
+  }
+  window.addEventListener('resize', fitHeroFoot);
+  window.addEventListener('load', fitHeroFoot);
+
   // iPhones show the pressed look of a button only when the page listens for touches
   document.addEventListener('touchstart', function () {}, { passive: true });
 
   render(startLang());
+  fitHeroFoot();
 })();

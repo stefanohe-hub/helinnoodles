@@ -67,6 +67,13 @@
       var box = $('lang-box');
       if (box && box.getAttribute('data-open') === 'true' && !box.contains(event.target)) { closeLang(); }
     });
-    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { closeLang(); } });
+    // Escape closes the list; if the keyboard was inside it, it goes back to the button that opened it
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') { return; }
+      var box = $('lang-box');
+      var inside = box && box.getAttribute('data-open') === 'true' && box.contains(document.activeElement);
+      closeLang();
+      if (inside) { toggle.focus(); }
+    });
   }
 })();

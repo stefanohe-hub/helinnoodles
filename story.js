@@ -28,6 +28,24 @@
 
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
 
+  // English, Dutch and French text holds Chinese words here and there (禾, 一清二白…, book titles).
+  // Each run of Chinese is marked as Chinese: a screen reader then reads it in Chinese instead of skipping or spelling it,
+  // and a phone set to another language draws it with a Chinese typeface instead of a Japanese one.
+  var HAN = /[\u2E80-\u303F\u3400-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]+/g;
+  function mixed(text, lang) {
+    if (lang === 'zh' || !text) { return [text]; }
+    var parts = [];
+    var last = 0;
+    text.replace(HAN, function (run, at) {
+      if (at > last) { parts.push(text.slice(last, at)); }
+      parts.push(h('span', { lang: 'zh-Hans' }, [run]));
+      last = at + run.length;
+      return run;
+    });
+    if (last < text.length) { parts.push(text.slice(last)); }
+    return parts;
+  }
+
   function startLang() {
     var asked = /[?&]lang=([a-z]{2})/i.exec(window.location.search || '');
     if (asked && LANGS.indexOf(asked[1].toLowerCase()) >= 0) { return asked[1].toLowerCase(); }
@@ -49,15 +67,15 @@
   // the steps of the craft, a row of small pictures, or (in a trial only) a box with what still waits for the owner's answer.
   function block(b, lang) {
     // a Chinese paragraph that holds long foreign words (street names, people's names) is set ragged, not justified
-    if (b.p) { return h('p', { class: lang === 'zh' ? (/[A-Za-z]{6,}/.test(b.p.zh) ? 'rag' : null) : 'lat' }, [b.p[lang]]); }
-    if (b.note) { return h('p', { class: 'note' }, [b.note[lang]]); }
+    if (b.p) { return h('p', { class: lang === 'zh' ? (/[A-Za-z]{6,}/.test(b.p.zh) ? 'rag' : null) : 'lat' }, mixed(b.p[lang], lang)); }
+    if (b.note) { return h('p', { class: 'note' }, mixed(b.note[lang], lang)); }
     if (b.quote) {
       // the passage stands in its own language (most are classical Chinese); under it, what it says, then where it stands
       var q = b.quote;
       return h('figure', { class: 'quote' }, [
         h('blockquote', { lang: q.lang || 'zh-Hans', class: q.lang && q.lang !== 'zh-Hans' ? 'lat' : null }, [q.text]),
-        q.gloss && q.gloss[lang] ? h('p', { class: 'quote-tr' }, [q.gloss[lang]]) : null,
-        h('figcaption', null, [q.src[lang]])
+        q.gloss && q.gloss[lang] ? h('p', { class: lang === 'zh' ? 'quote-tr' : 'quote-tr tr-lat' }, mixed(q.gloss[lang], lang)) : null,
+        h('figcaption', null, mixed(q.src[lang], lang))
       ]);
     }
     if (b.facts) {
@@ -77,7 +95,10 @@
     if (b.strip) {
       return h('ul', { class: 'strip' }, b.strip.map(function (st) {
         return h('li', null, [
-          h('img', { src: st.src, alt: '', loading: 'lazy', decoding: 'async', width: '600', height: '600', style: st.pos ? 'object-position:' + st.pos : null }),
+          h('picture', null, [
+            h('source', { type: 'image/avif', srcset: st.src.replace(/\.jpg$/, '.avif') }),
+            soft(h('img', { src: st.src, alt: '', loading: 'lazy', decoding: 'async', width: '400', height: '400', style: st.pos ? 'object-position:' + st.pos : null }))
+          ]),
           h('span', null, [st.t[lang]])
         ]);
       }));
@@ -90,9 +111,27 @@
     return null;
   }
 
+  // A photograph: AVIF files first (about a fifth of the weight), the JPEG for browsers that cannot read them.
+  // widths: the AVIF sizes that exist next to the JPEG, as name-800.avif, name-1200.avif; sizes: how wide the picture is shown.
+  function photo(src, widths, sizes, attrs) {
+    var base = src.replace(/\.jpg$/, '');
+    var set = widths.map(function (w) { return base + '-' + w + '.avif ' + w + 'w'; }).join(', ');
+    attrs.src = src;
+    attrs.decoding = 'async';
+    return h('picture', null, [h('source', { type: 'image/avif', srcset: set, sizes: sizes }), soft(h('img', attrs))]);
+  }
+
+  // A photograph comes in softly once it has arrived (or at once when it was already there, or could not be loaded).
+  function soft(img) {
+    function show() { img.classList.add('in'); }
+    img.classList.add('ph');
+    if (img.complete) { show(); } else { img.addEventListener('load', show); img.addEventListener('error', show); }
+    return img;
+  }
+
   // One chapter: the photograph, then the chapter's sign (one character), its number and name, the headline and the text.
   function chapter(c, lang) {
-    var img = h('img', { src: c.pic, alt: c.alt[lang], loading: 'lazy', decoding: 'async', width: '1200', height: '1600', style: c.pos ? 'object-position:' + c.pos : null });
+    var img = photo(c.pic, [800, 1200], '(min-width: 960px) 480px, 100vw', { alt: c.alt[lang], loading: 'lazy', width: '1200', height: '1600', style: c.pos ? 'object-position:' + c.pos : null });
     var kids = [img];
     if (c.labels) {
       // the picture carries its own words: the five colours beside the five dishes
@@ -107,7 +146,7 @@
     var head = h('header', { class: 'ch-head' }, [
       h('b', { class: 'ch-sign', lang: 'zh-Hans', 'aria-hidden': 'true' }, [c.sign]),
       h('p', { class: lang === 'zh' ? 'ch-no' : 'ch-no lat' }, [c.no[lang]]),
-      h('h2', { class: lat(lang) }, [c.title[lang]])
+      h('h2', { class: lat(lang) }, mixed(c.title[lang], lang))
     ]);
     return h('section', { class: 'ch', id: c.id }, [
       h('figure', { class: c.light ? 'ch-pic light' : 'ch-pic' }, kids),
@@ -152,7 +191,9 @@
     var title = $('st-title');
     title.textContent = ui.title[lang];
     title.className = lat(lang) || '';
-    $('st-lead').textContent = ui.lead[lang];
+    var lead = $('st-lead');
+    clear(lead);
+    mixed(ui.lead[lang], lang).forEach(function (part) { lead.appendChild(typeof part === 'string' ? document.createTextNode(part) : part); });
     var nums = $('st-nums');
     clear(nums);
     ui.nums.forEach(function (n) { nums.appendChild(h('li', null, [h('b', null, [n.n]), h('span', null, [n.t[lang]])])); });
@@ -186,7 +227,7 @@
       src.hidden = false;
       src.appendChild(h('h2', { class: lat(lang) }, [ui.sourcesTitle[lang]]));
       src.appendChild(h('ol', null, S.sources.map(function (item) {
-        var kids = [item.t[lang] || item.t.en];
+        var kids = mixed(item.t[lang] || item.t.en, lang);
         if (item.url) { kids.push(' ', h('a', { href: item.url, target: '_blank', rel: 'noopener' }, [item.site || item.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]])); }
         return h('li', null, [h('span', null, kids)]);
       })));

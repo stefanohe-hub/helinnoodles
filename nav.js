@@ -54,6 +54,11 @@
     }
   };
 
+  // At the very top of a page the bar has no ground of its own (styles.css, .at-top): the opening screen has no seam under it
+  function atTop() { document.documentElement.classList[(window.pageYOffset || 0) < 8 ? 'add' : 'remove']('at-top'); }
+  atTop();
+  window.addEventListener('scroll', atTop, { passive: true });
+
   var toggle = $('lang-toggle');
   if (toggle) {
     toggle.addEventListener('click', function (event) {

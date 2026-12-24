@@ -40,7 +40,7 @@ window.HELIN = {
     storyTitle: { zh: '一碗面，\n从一株禾开始。', en: 'A bowl of noodles begins with a stalk of grain.', nl: 'Een kom noedels begint bij een halm graan.', fr: 'Un bol de nouilles commence par un épi.' },
     storyLead: { zh: '从《说文解字》里的一个字，到黄河边的兰州，\n再到安特卫普的一条老街。', en: 'From one character in a two-thousand-year-old dictionary, to Lanzhou on the Yellow River, to an old street in Antwerp.', nl: 'Van één teken uit een tweeduizend jaar oud woordenboek, naar Lanzhou aan de Gele Rivier, tot een oude straat in Antwerpen.', fr: 'D’un caractère tiré d’un dictionnaire vieux de deux mille ans, à Lanzhou, au bord du fleuve Jaune, jusqu’à une vieille rue d’Anvers.' },
     // the photograph of the story block (and those of the story page) are AI-made: say so. Set to null once real photographs replace them.
-    // (the ear of wheat on the opening screen is a line drawing of our own, made in code: 做法/wheat.py)
+    // (the ear of wheat on the opening screen is a line drawing of our own, made in code: 做法/wheat5.py)
     picNote: {
       zh: '首页和故事页的图片是 AI 生成的示意图，不是店里的实拍。',
       en: 'The images on this page and the story page are AI-generated illustrations, not photographs of our shop.',

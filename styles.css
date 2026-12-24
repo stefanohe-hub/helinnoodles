@@ -54,7 +54,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .draft[hidden] { display: none; }
 
 /* Top bar */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(34, 26, 20, 0.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--cream); }
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(34, 26, 20, 0.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--cream); transition: background-color 0.3s ease; }
+/* at the very top of a page the bar has no ground of its own, so the opening screen runs on behind it without a seam (nav.js sets .at-top) */
+.at-top .nav { background-color: rgba(34, 26, 20, 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .nav-in { max-width: 1248px; margin: 0 auto; height: var(--nav-h); padding: 0 10px 0 20px; display: flex; align-items: center; justify-content: space-between; }
 .nav-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; white-space: nowrap; }
 .nav-brand svg { height: 22px; width: auto; display: block; }
@@ -64,7 +66,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .lang button[aria-pressed="true"] { color: var(--cream); font-weight: 600; }
 
 /* Opening screen: the name alone on a dark, quiet ground, and under it one ear of wheat: 禾, the first sign of the name.
-   The ear is a line drawing of our own, the same one that stands on the Instagram post 「禾」 (做法/wheat.py), not a photograph.
+   The ear is a drawing of our own, not a photograph, made in code (做法/wheat5.py, style foil: grains and leaves in solid gold, the awns hairlines; chosen from three).
+   (The Instagram post 「禾」 shows the earlier, simpler drawing.)
    It rises from the lower edge, where the page's first sentence about the grain begins. */
 .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; min-height: 640px; min-height: max(640px, min(94vh, 900px)); min-height: max(640px, min(94svh, 900px)); margin-top: calc(-1 * var(--nav-h)); text-align: center; color: var(--cream); background: var(--cocoa-lo); }
 /* a little warmth behind the name, like light on a wall; the edges stay dark, so the bar above is not a band.

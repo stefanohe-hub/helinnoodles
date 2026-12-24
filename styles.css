@@ -63,41 +63,42 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .lang button:active { color: var(--cream); }
 .lang button[aria-pressed="true"] { color: var(--cream); font-weight: 600; }
 
-/* Opening screen: the bowl on a dark wooden table. The name stands on the calm wood above it;
-   on phones the two buttons and the opening date stand under the bowl, on a plain dark ground. */
-.hero { --shot-scale: 1.22; --foot-h: 132px; --foot-more: 0px; position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 620px; min-height: max(620px, min(92vh, 880px)); min-height: calc(max(620px, min(92svh, max(880px, 115vw))) + var(--foot-more)); margin-top: calc(-1 * var(--nav-h)); text-align: center; color: var(--cream); background: #17110D; }
-.hero-pic { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - var(--foot-h)); object-fit: cover; object-position: 100% 100%; transform-origin: 62% 76%; transform: scale(var(--shot-scale)); opacity: 0; }
-.hero.ready .hero-pic { opacity: 1; transition: opacity 0.9s ease; animation: hero-settle 2.2s var(--ease) both; }
-/* the top is darkened for the bar and the name; the lower edge of the photograph runs into the dark ground */
-.hero::before { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(23, 17, 13, 0.66) 0%, rgba(23, 17, 13, 0.30) 26%, rgba(23, 17, 13, 0) 46%), linear-gradient(0deg, #17110D 0, #17110D var(--foot-h), rgba(23, 17, 13, 0) calc(var(--foot-h) + 68px)); }
-.hero-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-.hero-top { display: flex; flex-direction: column; align-items: center; padding: calc(var(--nav-h) + 40px) 24px 0; padding-top: calc(var(--nav-h) + clamp(26px, 6svh, 54px)); }
-.hero-foot { width: 100%; padding: 0 24px 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
+/* Opening screen: the name alone on a dark, quiet ground, and under it one ear of wheat: 禾, the first sign of the name.
+   The ear is a line drawing of our own, the same one that stands on the Instagram post 「禾」 (做法/wheat.py), not a photograph.
+   It rises from the lower edge, where the page's first sentence about the grain begins. */
+.hero { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; min-height: 640px; min-height: max(640px, min(94vh, 900px)); min-height: max(640px, min(94svh, 900px)); margin-top: calc(-1 * var(--nav-h)); text-align: center; color: var(--cream); background: var(--cocoa-lo); }
+/* a little warmth behind the name, like light on a wall; the edges stay dark, so the bar above is not a band.
+   It ends above the wheat, whose grains and leaves are closed with the plain ground colour */
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 54%; pointer-events: none; background: radial-gradient(ellipse 64% 50% at 50% 50%, rgba(96, 74, 54, 0.42) 0%, rgba(96, 74, 54, 0) 100%); }
+.hero-in { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; padding: calc(var(--nav-h) + 44px) 24px 0; padding-top: calc(var(--nav-h) + clamp(34px, 7svh, 64px)); }
 .hero .eyebrow { color: var(--gold); }
-.hero-logo { margin: 22px 0 0; width: min(58vw, 248px); }
+.hero-logo { margin: 24px 0 0; width: min(62vw, 264px); }
 .hero-logo svg { display: block; width: 100%; height: auto; }
 .hero-en { margin: 18px 0 0; padding-left: 0.46em; font-size: 11px; font-weight: 500; letter-spacing: 0.46em; }
 .cta { margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; align-items: center; }
-.hero .cta { margin: 0; }
+.hero .cta { margin: 28px 0 0; }
 .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px 0 calc(28px + 0.12em); border-radius: 2px; background: var(--cream); color: var(--cocoa); font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease); }
 .pill:active { transform: scale(0.98); }
 .pill.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(241, 233, 218, 0.42); }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: 0.08em; color: var(--cream); text-decoration: underline; text-decoration-color: rgba(201, 166, 107, 0.7); text-decoration-thickness: 1px; text-underline-offset: 7px; }
 .more:active, .nav-brand:active { opacity: 0.6; }
-/* two short lines: what is special and when it opens, then the address */
-.hero-sub { margin: 18px 0 0; font-size: 13px; line-height: 1.75; letter-spacing: 0.05em; color: rgba(241, 233, 218, 0.82); }
+/* two short lines under the name: what is special and when it opens, then the address */
+.hero-sub { margin: 28px 0 0; font-size: 13px; line-height: 1.75; letter-spacing: 0.05em; color: rgba(241, 233, 218, 0.82); }
 .hero-sub b { font-weight: 400; color: var(--cream); white-space: nowrap; }
 .hero-sub.stack b { display: block; white-space: normal; }
 .hero-sub.stack .dot, .hero-sub.stack wbr, .hero-sub.stack br { display: none; }
 .hero-sub .dot { margin: 0 0.6em; color: var(--gold); }
-/* the words come up softly once, when the page opens */
-.hero-top > *, .hero-foot > * { animation: hero-rise 1s var(--ease) both; }
-.hero-top > :nth-child(2) { animation-delay: 0.08s; }
-.hero-top > :nth-child(3) { animation-delay: 0.16s; }
-.hero-foot > :nth-child(1) { animation-delay: 0.3s; }
-.hero-foot > :nth-child(2) { animation-delay: 0.38s; }
+/* the ear of wheat: pushed to the lower edge, never closer than 36 px to the buttons */
+.hero-wheat { position: relative; z-index: 1; display: block; flex: none; box-sizing: content-box; width: auto; height: 300px; height: clamp(250px, 40svh, 390px); margin: auto 0 0; padding-top: 36px; }
+/* the words come up softly once, when the page opens; then the wheat grows: it is uncovered from the ground up */
+.hero-in > * { animation: hero-rise 1s var(--ease) both; }
+.hero-in > :nth-child(2) { animation-delay: 0.08s; }
+.hero-in > :nth-child(3) { animation-delay: 0.16s; }
+.hero-in > :nth-child(4) { animation-delay: 0.26s; }
+.hero-in > :nth-child(5) { animation-delay: 0.34s; }
+.hero-wheat { animation: wheat-grow 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes hero-settle { from { transform: scale(calc(var(--shot-scale) * 1.045)); } to { transform: scale(var(--shot-scale)); } }
+@keyframes wheat-grow { from { -webkit-clip-path: inset(100% 0 0 0); clip-path: inset(100% 0 0 0); } to { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); } }
 
 /* The five colours of the bowl */
 .statement { padding: 80px 24px 0; text-align: center; }
@@ -315,20 +316,25 @@ html.viewing, html.sheet-open { overflow: hidden; }
   .visit h2 { font-size: 40px; }
 }
 
-/* Wide screens: one scene from edge to edge. The bowl stands on the right, the name on the calm wood on the left. */
+/* Wide screens: the same quiet stack, with more air; the wheat may run a little below the first screen */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1), (min-width: 640px) and (min-aspect-ratio: 3/2) {
-  /* the photograph is never wider than 1.6 times the height of the screen, so the bowl keeps its size on very wide screens;
-     its left edge runs softly into the dark ground */
-  .hero { --shot-scale: 1; --hero-h: clamp(640px, 100vh, 1100px); min-height: var(--hero-h); text-align: left; }
-  .hero-pic { left: auto; right: 0; width: min(100%, calc(var(--hero-h) * 1.6)); height: 100%; object-position: 50% 92%; transform-origin: 72% 60%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
-  .hero::before { background: linear-gradient(90deg, rgba(23, 17, 13, 0.78) 0%, rgba(23, 17, 13, 0.52) 30%, rgba(23, 17, 13, 0) 56%), linear-gradient(180deg, rgba(23, 17, 13, 0.5) 0%, rgba(23, 17, 13, 0) 22%); }
-  .hero-in { justify-content: center; align-items: flex-start; padding: var(--nav-h) 48px 0 max(32px, calc((100vw - 1248px) / 2 + 32px)); }
-  .hero-top { align-items: flex-start; padding: 0; }
-  .hero-foot { width: auto; padding: 0; }
-  .hero-logo { width: clamp(340px, 30vw, 430px); margin-top: 28px; }
+  .hero { min-height: clamp(660px, 100vh, 1100px); }
+  .hero-in { padding-top: calc(var(--nav-h) + clamp(36px, 6vh, 96px)); }
+  .hero-logo { width: clamp(320px, 27vw, 420px); margin-top: 28px; }
   .hero-en { margin-top: 24px; font-size: 12px; }
-  .hero .cta { margin-top: 46px; justify-content: flex-start; }
-  .hero-sub { margin: 52px 0 0; padding-top: 22px; border-top: 1px solid rgba(241, 233, 218, 0.22); font-size: 14px; }
+  .hero-sub { margin-top: 30px; font-size: 14px; }
+  .hero .cta { margin-top: 32px; }
+  .hero-wheat { height: clamp(270px, calc(100vh - 520px), 470px); padding-top: 44px; }
+}
+/* A phone held sideways: the screen is very low, so the name comes sooner and the wheat is smaller */
+@media (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .hero { min-height: 0; }
+  .hero-in { padding-top: calc(var(--nav-h) + 28px); }
+  .hero-logo { width: 248px; margin-top: 20px; }
+  .hero-en { margin-top: 18px; }
+  .hero-sub { margin-top: 22px; }
+  .hero .cta { margin-top: 24px; }
+  .hero-wheat { height: 190px; padding-top: 32px; }
 }
 
 /* Wide screens: the dishes stand in two columns, so the list is half as long */
@@ -342,7 +348,7 @@ html.viewing, html.sheet-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .ph { transition: none; }
   html { scroll-behavior: auto; }
-  .hero-top > *, .hero-foot > *, .hero.ready .hero-pic { animation: none; transition: none; }
+  .hero-in > *, .hero-wheat { animation: none; }
   .pill, .tile b::after, .photo.has-img, .row-open::after { transition: none; }
   .jump, .jump.stuck { transition: none; }
 }

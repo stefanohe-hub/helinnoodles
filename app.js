@@ -14,6 +14,9 @@
   function h(tag, attrs, children) {
     var node = document.createElement(tag);
     var key;
+    // a piece that is deliberately in one language (a Chinese name, an original passage) stays as it is
+    // when a visitor's browser translates the page
+    if (attrs && attrs.lang) { node.setAttribute('translate', 'no'); }
     if (attrs) {
       for (key in attrs) {
         if (Object.prototype.hasOwnProperty.call(attrs, key) && attrs[key] != null) {
@@ -435,7 +438,6 @@
 
     // opening screen
     $('hero-eyebrow').textContent = ui.tagline[lang];
-    $('hero-pic').alt = ui.heroAlt[lang];
     // two short lines: pulled to order and (before the opening day) when the shop opens; then the address.
     // Once the shop is open the second line holds the opening hours.
     var sub = $('hero-sub');
@@ -612,7 +614,7 @@
     }
     currentId = null;
     render(lang);
-    fitHeroFoot();
+    fitHeroLine();
     if (keep >= 0 && window.scrollY > 0 && was < window.innerHeight) {
       var now = document.querySelectorAll('.row, .visit')[keep].getBoundingClientRect().top;
       window.scrollBy({ top: now - was, behavior: 'instant' });
@@ -625,38 +627,21 @@
     if (btn) { setLang(btn.getAttribute('data-lang')); }
   });
 
-  // The photograph of the opening screen fades in once it has loaded (or after a moment, whatever comes first)
-  (function () {
-    var hero = $('top');
-    var pic = $('hero-pic');
-    function show() { hero.classList.add('ready'); }
-    if (pic.complete && pic.naturalWidth) { show(); } else { pic.addEventListener('load', show); pic.addEventListener('error', show); window.setTimeout(show, 2500); }
-  })();
-
-  // Phones: the photograph ends where the block with the buttons begins. In a narrow window, or in a language with
-  // longer words, the buttons and the opening line take more lines; the block is measured so that it never climbs onto the bowl.
-  // (132 px is the height the layout is drawn for; on wide screens the text stands beside the bowl and these two values are not used.)
-  function fitHeroFoot() {
-    var hero = $('top');
-    var foot = hero.querySelector('.hero-foot');
-    if (!foot) { return; }
-    // the line under the buttons has two parts with a dot between them; when they do not fit side by side,
-    // each part takes its own line and the dot goes, instead of a break in the middle of a part
+  // The line under the name has two parts with a dot between them. When they do not fit side by side
+  // (a narrow phone, a language with longer words), each part takes its own line and the dot goes,
+  // instead of a break in the middle of a part.
+  function fitHeroLine() {
     var sub = $('hero-sub');
     var parts = sub.querySelectorAll('b');
     sub.classList.remove('stack');
     if (parts.length > 1 && parts[1].offsetTop > parts[0].offsetTop + 4) { sub.classList.add('stack'); }
-    // 138 px is the height of this block on an ordinary phone: there nothing changes
-    var more = Math.max(0, foot.offsetHeight - 138);
-    hero.style.setProperty('--foot-h', (132 + more) + 'px');
-    hero.style.setProperty('--foot-more', more + 'px');
   }
-  window.addEventListener('resize', fitHeroFoot);
-  window.addEventListener('load', fitHeroFoot);
+  window.addEventListener('resize', fitHeroLine);
+  window.addEventListener('load', fitHeroLine);
 
   // iPhones show the pressed look of a button only when the page listens for touches
   document.addEventListener('touchstart', function () {}, { passive: true });
 
   render(startLang());
-  fitHeroFoot();
+  fitHeroLine();
 })();

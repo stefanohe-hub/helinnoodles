@@ -14,6 +14,9 @@
   function h(tag, attrs, children) {
     var node = document.createElement(tag);
     var key;
+    // a piece that is deliberately in one language (a Chinese name, an original passage) stays as it is
+    // when a visitor's browser translates the page
+    if (attrs && attrs.lang) { node.setAttribute('translate', 'no'); }
     if (attrs) {
       for (key in attrs) {
         if (Object.prototype.hasOwnProperty.call(attrs, key) && attrs[key] != null) { node.setAttribute(key, attrs[key]); }

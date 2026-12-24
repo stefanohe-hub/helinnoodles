@@ -34,23 +34,18 @@ window.HELIN = {
     // before the opening day (same words as on the story page)
     soon: { zh: '2027 年五月份开业', en: 'Opening in May 2027', nl: 'Opening in mei 2027', fr: 'Ouverture en mai 2027' },
     pulled: { zh: '现点现拉', en: 'Pulled to order', nl: 'Getrokken op bestelling', fr: 'Étirées à la commande' },
-    heroAlt: {
-      zh: '木桌上的一碗兰州牛肉面：清汤、白萝卜、辣油、香菜和面',
-      en: 'A bowl of Lanzhou beef noodles on a wooden table: clear broth, white radish, chilli oil, herbs and noodles',
-      nl: 'Een kom Lanzhou-rundvleesnoedels op een houten tafel: heldere bouillon, witte rammenas, chili-olie, kruiden en noedels',
-      fr: 'Un bol de nouilles au bœuf de Lanzhou sur une table en bois : bouillon clair, radis blanc, huile pimentée, herbes et nouilles'
-    },
     route: { zh: '导航到店', en: 'Directions', nl: 'Route', fr: 'Itinéraire' },
     menuGo: { zh: '看菜单', en: 'See the menu', nl: 'Bekijk de kaart', fr: 'Voir la carte' },
     storyEyebrow: { zh: '我们的故事', en: 'Our story', nl: 'Ons verhaal', fr: 'Notre histoire' },
     storyTitle: { zh: '一碗面，\n从一株禾开始。', en: 'A bowl of noodles begins with a stalk of grain.', nl: 'Een kom noedels begint bij een halm graan.', fr: 'Un bol de nouilles commence par un épi.' },
     storyLead: { zh: '从《说文解字》里的一个字，到黄河边的兰州，\n再到安特卫普的一条老街。', en: 'From one character in a two-thousand-year-old dictionary, to Lanzhou on the Yellow River, to an old street in Antwerp.', nl: 'Van één teken uit een tweeduizend jaar oud woordenboek, naar Lanzhou aan de Gele Rivier, tot een oude straat in Antwerpen.', fr: 'D’un caractère tiré d’un dictionnaire vieux de deux mille ans, à Lanzhou, au bord du fleuve Jaune, jusqu’à une vieille rue d’Anvers.' },
-    // the photographs of the opening screen and the story block are AI-made: say so. Set to null once real photographs replace them.
+    // the photograph of the story block (and those of the story page) are AI-made: say so. Set to null once real photographs replace them.
+    // (the ear of wheat on the opening screen is a line drawing of our own, made in code: 做法/wheat.py)
     picNote: {
       zh: '首页和故事页的图片是 AI 生成的示意图，不是店里的实拍。',
-      en: 'The images on the opening screen and the story page are AI-generated illustrations, not photographs of our shop.',
-      nl: 'De beelden bovenaan en op de verhaalpagina zijn illustraties, gemaakt met AI. Het zijn geen foto’s van onze zaak.',
-      fr: 'Les images de l’écran d’accueil et de la page histoire sont des illustrations générées par IA, et non des photos de notre restaurant.'
+      en: 'The images on this page and the story page are AI-generated illustrations, not photographs of our shop.',
+      nl: 'De beelden op deze pagina en op de verhaalpagina zijn illustraties, gemaakt met AI. Het zijn geen foto’s van onze zaak.',
+      fr: 'Les images de cette page et de la page histoire sont des illustrations générées par IA, et non des photos de notre restaurant.'
     },
     storyGo: { zh: '读我们的故事', en: 'Read our story', nl: 'Lees ons verhaal', fr: 'Lire notre histoire' },
     call: { zh: '打电话', en: 'Call us', nl: 'Bel ons', fr: 'Appeler' },

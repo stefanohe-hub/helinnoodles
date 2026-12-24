@@ -22,6 +22,10 @@
    - 《庄子·养生主》 (the cook and the ox) and 王勃《滕王阁序》 (飛閣流丹，下臨無地): read on zh.wikisource.org, 2026-12-22.
    - What each of the five colours stands for, and the step 溜条: the page 「一碗面」 of the Lanzhou city government
      (archived copy of 2026-02-10), read 2026-12-22.
+   - Added 2026-12-24 (the step from 禾 to wheat, chapter 一): 《诗经·豳风·七月》 and 朱熹's note on it (詩經集傳, 卷之三),
+     孔穎達's sub-commentary (毛詩正義, 卷八: 「麻與菽、麥則無禾稱」), all read on zh.wikisource.org, 2026-12-24;
+     wheat, rice and foxtail millet in one family (禾本科): iplant.cn, read 2026-12-24.
+     Careful: the old commentators say wheat was NOT called 禾. Never write that 禾 meant wheat in the old texts.
    - Our own way of working (resting the dough, the broth, the four shapes, pulling to order, the name, why we chose
      this craft, where we learned it): the owner's own answers, 2026-12-07 to 2026-12-21. */
 window.HELIN_STORY = {
@@ -101,16 +105,43 @@ window.HELIN_STORY = {
           }
         } },
         { p: {
-          zh: '许慎说的「禾」，是谷子，脱了壳就是小米。在更早的甲骨文里，这个字画的是一整株庄稼：上面是穗和叶，下面是茎和根，穗是垂着的。后来，田里长的粮食都叫禾。',
-          en: 'The 禾 that Xu Shen describes is foxtail millet. In the still older oracle-bone script, the character is a drawing of one whole plant: ear and leaves above, stalk and root below, with the ear hanging down. Later the word came to mean any grain growing in the field.',
-          nl: 'De 禾 die Xu Shen beschrijft, is trosgierst. In het nog oudere orakelbotschrift is het teken een tekening van één hele plant: aar en bladeren boven, halm en wortel onder, en de aar hangt naar beneden. Later ging het woord elk graan op het veld betekenen.',
-          fr: 'Le 禾 que décrit Xu Shen, c’est le millet des oiseaux. Dans l’écriture encore plus ancienne des os oraculaires, le caractère est le dessin d’une plante entière : l’épi et les feuilles en haut, la tige et la racine en bas, l’épi retombant. Plus tard, le mot a désigné toute céréale sur pied.'
+          zh: '许慎说的「禾」，是谷子，脱了壳就是小米。可是这个字，很早就不只指谷子了。《诗经》比许慎还早好几百年，里面有一首讲一年农事的诗，写到秋收：',
+          en: 'The 禾 that Xu Shen describes is foxtail millet. But the word had long meant more than that one grain. The Book of Songs is several centuries older than his dictionary; one of its poems follows the farming year, and this is its harvest:',
+          nl: 'De 禾 die Xu Shen beschrijft, is trosgierst. Maar het woord betekende al lang meer dan dat ene graan. Het Boek der Liederen is enkele eeuwen ouder dan zijn woordenboek; een van de gedichten volgt het boerenjaar, en dit is de oogst:',
+          fr: 'Le 禾 que décrit Xu Shen, c’est le millet des oiseaux. Mais le mot désignait depuis longtemps bien plus que cette seule céréale. Le Livre des Odes est de plusieurs siècles l’aîné de son dictionnaire ; l’un de ses poèmes suit l’année des paysans, et voici la moisson :'
+        } },
+        { quote: {
+          text: '九月築場圃，十月納禾稼。\n黍稷重穋，禾麻菽麥。',
+          gloss: {
+            zh: '九月，把菜圃夯成打谷场；十月，把庄稼收进来：黍和稷，晚熟的和早熟的，禾、麻、豆、麦。',
+            en: 'In the ninth month we pound the garden into a threshing floor; in the tenth we bring the harvest in: the two millets, the late grain and the early, 禾, hemp, beans and wheat.',
+            nl: 'In de negende maand stampen we de moestuin aan tot dorsvloer; in de tiende halen we de oogst binnen: de twee gierstsoorten, het late graan en het vroege, 禾, hennep, bonen en tarwe.',
+            fr: 'Au neuvième mois, on dame le potager pour en faire une aire de battage ; au dixième, on rentre la récolte : les deux millets, le grain tardif et le hâtif, 禾, le chanvre, les haricots et le blé.'
+          },
+          src: {
+            zh: '《诗经》国风 · 豳风 · 七月',
+            en: 'Book of Songs (Shijing), Airs of Bin, “The Seventh Month”',
+            nl: 'Boek der Liederen (Shijing), Liederen van Bin, ‘De zevende maand’',
+            fr: 'Livre des Odes (Shijing), Airs de Bin, « Le septième mois »'
+          }
         } },
         { p: {
-          zh: '清代的段玉裁给这个字作注，引了一句更早的话：',
-          en: 'Under the Qing dynasty, the scholar Duan Yucai wrote a commentary on this entry, and quoted a much older line:',
-          nl: 'Onder de Qing-dynastie schreef de geleerde Duan Yucai een commentaar bij dit lemma, en haalde daarin een veel oudere zin aan:',
-          fr: 'Sous les Qing, le lettré Duan Yucai a commenté cette entrée, en citant une phrase bien plus ancienne :'
+          zh: '「禾稼」，是从地里收回来的庄稼。南宋的朱熹给这句诗作注，说「禾」是谷物连着秸秆的总名。可是接着往下数，「禾」和「麥」是分开数的。唐代的孔颖达注到这里，写得明白：麻、豆、麦，「無禾稱」，不算禾。',
+          en: 'In the first line, 禾稼 is the crop brought in from the fields. Zhu Xi, the Song-dynasty scholar, glossed 禾 here as the general name for grain together with its straw. Yet in the list that follows, 禾 and 麥 (wheat) are counted apart, and the Tang commentator Kong Yingda says it plainly: hemp, beans and wheat “are not called 禾”.',
+          nl: 'In de eerste regel is 禾稼 de oogst die van het veld wordt binnengehaald. Zhu Xi, geleerde uit de Song-dynastie, legde 禾 hier uit als de algemene naam voor graan mét zijn stro. Maar in de opsomming die volgt, worden 禾 en 麥 (tarwe) apart geteld, en de Tang-commentator Kong Yingda zegt het ronduit: hennep, bonen en tarwe ‘heten geen 禾’.',
+          fr: 'Au premier vers, 禾稼, c’est la récolte que l’on rentre des champs. Zhu Xi, lettré des Song, a glosé 禾 comme le nom général de la céréale avec sa paille. Mais dans l’énumération qui suit, 禾 et 麥 (le blé) sont comptés à part, et le commentateur Kong Yingda, sous les Tang, le dit sans détour : le chanvre, les haricots et le blé « ne portent pas le nom de 禾 ».'
+        } },
+        { p: {
+          zh: '到了今天的植物学，谷子、水稻、小麦归进了同一科，这一科就叫「禾本科」。我们的面，用的是小麦。这个网站首页上的那一株，画的就是麦穗。',
+          en: 'Only modern botany puts foxtail millet, rice and wheat into one family, the grasses, which Chinese calls the 禾 family (禾本科). Our noodles are made of wheat. That is why the plant on the first screen of this site is an ear of wheat.',
+          nl: 'Pas de moderne plantkunde zet trosgierst, rijst en tarwe in één familie, de grassen; in het Chinees heet die de 禾-familie (禾本科). Onze noedels zijn van tarwe. Daarom is de plant op het eerste scherm van deze site een tarweaar.',
+          fr: 'Il faut attendre la botanique moderne pour que le millet des oiseaux, le riz et le blé soient rangés dans une même famille, les graminées, que le chinois appelle la famille du 禾 (禾本科). Nos nouilles sont faites de blé. Voilà pourquoi la plante du premier écran de ce site est un épi de blé.'
+        } },
+        { p: {
+          zh: '再看这个字的样子。在古老的甲骨文里，它画的是一整株庄稼：上面是穗和叶，下面是茎和根，穗是垂着的。清代的段玉裁给许慎的这一条作注，引了一句更早的话：',
+          en: 'Now the shape of the character. In the ancient oracle-bone script it is a drawing of one whole plant: ear and leaves above, stalk and root below, with the ear hanging down. Under the Qing dynasty, the scholar Duan Yucai wrote a commentary on Xu Shen’s entry, and quoted a much older line:',
+          nl: 'Nu de vorm van het teken. In het oeroude orakelbotschrift is het een tekening van één hele plant: aar en bladeren boven, halm en wortel onder, en de aar hangt naar beneden. Onder de Qing-dynastie schreef de geleerde Duan Yucai een commentaar bij het lemma van Xu Shen, en haalde daarin een veel oudere zin aan:',
+          fr: 'Voyons maintenant la forme du caractère. Dans la très ancienne écriture des os oraculaires, c’est le dessin d’une plante entière : l’épi et les feuilles en haut, la tige et la racine en bas, l’épi retombant. Sous les Qing, le lettré Duan Yucai a commenté l’entrée de Xu Shen, en citant une phrase bien plus ancienne :'
         } },
         { quote: {
           text: '禾穗垂而向根。君子不忘本也。',
@@ -159,10 +190,10 @@ window.HELIN_STORY = {
           fr: 'Elles n’étaient pas faites de blé, mais de deux millets : le millet des oiseaux et le millet commun. Le millet des oiseaux, c’est le 禾 de Xu Shen. Comment cette pâte est devenue des brins, les chercheurs en discutent encore aujourd’hui.'
         } },
         { p: {
-          zh: '喇家在黄河上游的岸边。同一条河往下流，从兰州城中间穿过。兰州牛肉面的手艺，列在中国国家级非物质文化遗产名录里；名录的条目，这样写这座城：',
-          en: 'Lajia lies on the bank of the upper Yellow River. The same river flows on, straight through the city of Lanzhou. The craft of Lanzhou beef noodles is on China’s national list of intangible cultural heritage, and this is how the entry on that list describes the city:',
-          nl: 'Lajia ligt aan de oever van de bovenloop van de Gele Rivier. Dezelfde rivier stroomt verder, dwars door de stad Lanzhou. Het ambacht van de Lanzhou-rundvleesnoedels staat op de Chinese nationale lijst van immaterieel cultureel erfgoed, en zo beschrijft het lemma op die lijst de stad:',
-          fr: 'Lajia se trouve sur la rive du cours supérieur du fleuve Jaune. Le même fleuve continue sa route et traverse la ville de Lanzhou. Le savoir-faire des nouilles au bœuf de Lanzhou figure sur la liste nationale chinoise du patrimoine culturel immatériel, et voici comment la notice de cette liste décrit la ville :'
+          zh: '那碗面和今天这碗面之间，隔着四千年，粮食也换了：那时是粟和黍，现在是小麦。连着它们的，是一条河。喇家在黄河上游的岸边；同一条河往下流，从兰州城中间穿过。兰州牛肉面的手艺，列在中国国家级非物质文化遗产名录里；名录的条目，这样写这座城：',
+          en: 'Four thousand years lie between that bowl and the one we serve, and the grain has changed: millet then, wheat now. What joins them is a river. Lajia lies on the bank of the upper Yellow River; the same river flows on, straight through the city of Lanzhou. The craft of Lanzhou beef noodles is on China’s national list of intangible cultural heritage, and this is how the entry on that list describes the city:',
+          nl: 'Tussen die kom en de kom van vandaag liggen vierduizend jaar, en het graan is veranderd: toen gierst, nu tarwe. Wat ze verbindt, is een rivier. Lajia ligt aan de oever van de bovenloop van de Gele Rivier; dezelfde rivier stroomt verder, dwars door de stad Lanzhou. Het ambacht van de Lanzhou-rundvleesnoedels staat op de Chinese nationale lijst van immaterieel cultureel erfgoed, en zo beschrijft het lemma op die lijst de stad:',
+          fr: 'Quatre mille ans séparent ce bol de celui d’aujourd’hui, et la céréale a changé : du millet alors, du blé maintenant. Ce qui les relie, c’est un fleuve. Lajia se trouve sur la rive du cours supérieur du fleuve Jaune ; le même fleuve continue sa route et traverse la ville de Lanzhou. Le savoir-faire des nouilles au bœuf de Lanzhou figure sur la liste nationale chinoise du patrimoine culturel immatériel, et voici comment la notice de cette liste décrit la ville :'
         } },
         { quote: {
           text: '兰州是黄河唯一穿城而过的省会城市，南岸是农耕文化，北岸是游牧文化。',
@@ -394,10 +425,10 @@ window.HELIN_STORY = {
           fr: 'On raconte que l’échoppe de Ma Baozi avait une règle : « un bol de bouillon à l’entrée ». À peine entré, le client recevait un bol de bouillon de bœuf bien chaud, offert. Ce n’est que si le bouillon était bon qu’il s’asseyait pour manger.'
         } },
         { p: {
-          zh: '所以面端上来，先别急着拌。先喝一口汤。',
-          en: 'So when your bowl arrives, do not stir it straight away. Take a sip of the broth first.',
-          nl: 'Komt je kom op tafel, roer er dan niet meteen in. Neem eerst een slok bouillon.',
-          fr: 'Quand votre bol arrive, ne mélangez donc pas tout de suite. Prenez d’abord une gorgée de bouillon.'
+          zh: '所以面端上来，先别急着把辣油拌开。先喝一口汤。',
+          en: 'So when your bowl arrives, do not stir the chilli oil in straight away. Take a sip of the broth first.',
+          nl: 'Komt je kom op tafel, roer de chili-olie er dan niet meteen door. Neem eerst een slok bouillon.',
+          fr: 'Quand votre bol arrive, n’y mêlez donc pas tout de suite l’huile pimentée. Prenez d’abord une gorgée de bouillon.'
         } }
       ]
     },
@@ -556,6 +587,14 @@ window.HELIN_STORY = {
       t: { zh: '段玉裁《说文解字注》「禾」条（清），其中引高诱注《淮南子》。', en: 'Duan Yucai, Shuowen Jiezi Zhu, entry 禾 (Qing dynasty), which quotes Gao You’s note on the Huainanzi.', nl: 'Duan Yucai, Shuowen Jiezi Zhu, lemma 禾 (Qing-dynastie), met de noot van Gao You bij de Huainanzi.', fr: 'Duan Yucai, Shuowen Jiezi Zhu, entrée 禾 (dynastie des Qing), qui cite la note de Gao You sur le Huainanzi.' } },
     { url: 'https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=禾', site: 'humanum.arts.cuhk.edu.hk',
       t: { zh: '香港中文大学《汉语多功能字库》：「禾」的字形和本义。', en: 'Chinese University of Hong Kong, Multi-function Chinese Character Database: the form and first meaning of 禾.', nl: 'Chinese University of Hong Kong, Multi-function Chinese Character Database: vorm en eerste betekenis van 禾.', fr: 'Université chinoise de Hong Kong, Multi-function Chinese Character Database : forme et sens premier de 禾.' } },
+    { url: 'https://zh.wikisource.org/wiki/詩經/七月', site: 'zh.wikisource.org',
+      t: { zh: '《诗经》国风 · 豳风《七月》。', en: 'Book of Songs (Shijing), Airs of Bin, “The Seventh Month” (Qiyue); in Chinese.', nl: 'Boek der Liederen (Shijing), Liederen van Bin, ‘De zevende maand’ (Qiyue); in het Chinees.', fr: 'Livre des Odes (Shijing), Airs de Bin, « Le septième mois » (Qiyue) ; en chinois.' } },
+    { url: 'https://zh.wikisource.org/wiki/詩經集傳_(維基文庫點校本)/卷之三', site: 'zh.wikisource.org',
+      t: { zh: '朱熹《诗集传》卷三，《七月》注（南宋）。', en: 'Zhu Xi, Shi Jizhuan (commentary on the Book of Songs), book 3, on “The Seventh Month” (Southern Song dynasty); in Chinese.', nl: 'Zhu Xi, Shi Jizhuan (commentaar bij het Boek der Liederen), boek 3, bij ‘De zevende maand’ (Zuidelijke Song-dynastie); in het Chinees.', fr: 'Zhu Xi, Shi Jizhuan (commentaire du Livre des Odes), livre 3, sur « Le septième mois » (dynastie des Song du Sud) ; en chinois.' } },
+    { url: 'https://zh.wikisource.org/wiki/毛詩正義/卷八', site: 'zh.wikisource.org',
+      t: { zh: '孔颖达《毛诗正义》卷八，《七月》疏（唐）。', en: 'Kong Yingda, Maoshi Zhengyi, book 8, sub-commentary on “The Seventh Month” (Tang dynasty); in Chinese.', nl: 'Kong Yingda, Maoshi Zhengyi, boek 8, subcommentaar bij ‘De zevende maand’ (Tang-dynastie); in het Chinees.', fr: 'Kong Yingda, Maoshi Zhengyi, livre 8, sous-commentaire du « Septième mois » (dynastie des Tang) ; en chinois.' } },
+    { url: 'https://www.iplant.cn/info/Triticum%20aestivum?t=z', site: 'iplant.cn',
+      t: { zh: 'iPlant 植物智 · 植物物种信息系统：小麦、稻、粱（谷子）同属禾本科。', en: 'iPlant, a plant species information system: wheat, rice and foxtail millet all in the family Poaceae (禾本科); in Chinese.', nl: 'iPlant, een informatiesysteem over plantensoorten: tarwe, rijst en trosgierst alle drie in de familie Poaceae (禾本科); in het Chinees.', fr: 'iPlant, système d’information sur les espèces végétales : le blé, le riz et le millet des oiseaux, tous dans la famille des Poacées (禾本科) ; en chinois.' } },
     { url: 'https://doi.org/10.1038/437967a', site: 'nature.com',
       t: { zh: 'Lu H. 等：Millet noodles in Late Neolithic China，《自然》（Nature）第 437 卷，967–968 页，2005 年。', en: 'Lu H. et al., “Millet noodles in Late Neolithic China”, Nature 437, 967–968 (2005).', nl: 'Lu H. e.a., ‘Millet noodles in Late Neolithic China’, Nature 437, 967–968 (2005).', fr: 'Lu H. et al., « Millet noodles in Late Neolithic China », Nature 437, 967–968 (2005).' } },
     { url: 'http://web.archive.org/web/20211126004150/http://kaogu.cssn.cn/zwb/xsdt/xsdt_3347/xsdt_3348/200512/t20051229_3908562.shtml', site: 'kaogu.cssn.cn',

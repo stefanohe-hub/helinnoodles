@@ -249,7 +249,8 @@
       body.push(h('p', { class: 'alt alt-zh', lang: 'zh-Hans' }, [item.name.zh]));
     }
     var parts = [];
-    if (item.desc && item.desc[lang]) { parts.push(item.desc[lang]); }
+    // the few words (desc) only when there is no text about the dish: the text says the same and more
+    if (item.desc && item.desc[lang] && !(item.info && item.info[lang])) { parts.push(item.desc[lang]); }
     if (item.pcs) { parts.push(item.pcs + ' ' + D.ui.pcs[lang]); }
     if (parts.length) { body.push(h('p', { class: 'alt' }, [parts.join(' · ')])); }
     if (item.variants) {
@@ -380,7 +381,8 @@
       kids.push(h('h3', null, headKids));
     }
     kids.push(h('ul', { class: 'list' }, group.items.map(function (item) { return rowNode(item, lang, group, section); })));
-    return h('div', { class: 'group' }, kids);
+    // a group with an id can be pointed to from elsewhere on the page (the extras, from under the noodles)
+    return h('div', { class: 'group', id: group.id || null }, kids);
   }
 
   function sectionNode(section, lang) {
@@ -394,9 +396,10 @@
     if (section.showNoodleTypes) {
       kids.push(h('div', { class: 'types' }, [
         h('p', null, [D.ui.chooseNoodle[lang]]),
-        // with the short notes (not in Chinese) the four stand two by two on a phone
+        // each shape with a few words about it. In Chinese these are two characters and the four stay in one row;
+        // in the other languages the notes are longer and the four stand two by two on a phone
         h('ul', { class: lang !== 'zh' ? 'noted' : null }, D.noodleTypes.map(function (n) {
-          var note = lang !== 'zh' && n.note && n.note[lang];
+          var note = n.note && n.note[lang];
           return h('li', { lang: 'zh-Hans', class: note ? 'has-note' : null }, [
             h('span', { class: 'type-name' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]),
             note ? h('span', { class: 'type-note', lang: HTML_LANG[lang] }, [note]) : null
@@ -405,6 +408,10 @@
       ]));
     }
     section.groups.forEach(function (group) { kids.push(groupNode(group, lang, section)); });
+    // one quiet line under the last group: where the things that go with these dishes stand (the extras)
+    if (section.more) {
+      kids.push(h('p', { class: 'sec-more' }, [h('a', { href: '#' + section.more.to }, [section.more.text[lang]])]));
+    }
     return h('section', { class: 'sec', id: section.id }, kids);
   }
 

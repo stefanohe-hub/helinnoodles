@@ -203,6 +203,11 @@ button.photo.has-img:active { opacity: 0.8; }
 
 .legend { max-width: 760px; margin: 36px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 13px; color: var(--muted); }
 .legend .tag { margin: 0 7px 0 0; }
+/* One quiet line under the last group of the noodles: where the extras are. The group it points to stops below the two bars. */
+.sec-more { margin: 22px 0 0; text-align: center; }
+.sec-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; line-height: 1.5; letter-spacing: 0.04em; color: var(--muted); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color 0.2s ease; }
+.sec-more a:active { color: var(--ink); }
+.group[id] { scroll-margin-top: calc(var(--nav-h) + var(--jump-h, 50px) + 28px); }
 
 /* Large photo view */
 .viewer { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 56px 16px 24px; background: rgba(26, 20, 15, 0.95); cursor: zoom-out; }
@@ -274,6 +279,11 @@ html.viewing, html.sheet-open { overflow: hidden; }
   .types ul.noted li:nth-child(odd) { border-left: 0; }
 }
 
+/* The narrowest phones: the four shapes in Chinese stay in one row (they fell into three and one) */
+@media (max-width: 359px) {
+  .types ul:not(.noted) li { padding: 0 12px; }
+}
+
 /* With a mouse there is no swiping: show every section name, on two lines if needed */
 @media (hover: hover) and (pointer: fine) {
   .jump-in { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
@@ -284,6 +294,7 @@ html.viewing, html.sheet-open { overflow: hidden; }
   .row-open:hover::after { background: rgba(30, 29, 27, 0.035); }
   .row.can-open:hover .chev { opacity: 0.9; }
   .more:hover { text-decoration-color: var(--gold); }
+  .sec-more a:hover { color: var(--ink); }
   .tile:hover b::after { transform: translateX(5px); color: var(--ink); }
 }
 

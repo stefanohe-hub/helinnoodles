@@ -6,12 +6,27 @@
   var LABELS = {
     story: { zh: '故事', en: 'Story', nl: 'Verhaal', fr: 'Histoire' },
     menu: { zh: '菜单', en: 'Menu', nl: 'Kaart', fr: 'Carte' },
-    visit: { zh: '到店', en: 'Visit', nl: 'Bezoek', fr: 'Infos' },
+    visit: { zh: '到店', en: 'Visit', nl: 'Praktisch', fr: 'Adresse' },
     aria: { zh: '网站导航', en: 'Site navigation', nl: 'Sitenavigatie', fr: 'Navigation du site' }
   };
   var SHORT = { zh: '中文', en: 'EN', nl: 'NL', fr: 'FR' };
 
   function $(id) { return document.getElementById(id); }
+
+  // French typography: a no-break space before : ; ? ! and inside « », and in 1 300,
+  // so that a line never starts with a colon or a closing quote, and a number is never cut in two.
+  // Done once, here, for every French string of the menu and the story, before a page is drawn.
+  function frenchSpaces(o) {
+    if (!o || typeof o !== 'object') { return; }
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (k === 'fr' && typeof v === 'string') {
+        o[k] = v.replace(/ ([:;?!»])/g, '\u00A0$1').replace(/« /g, '«\u00A0').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00A0$2');
+      } else if (v && typeof v === 'object') { frenchSpaces(v); }
+    });
+  }
+  frenchSpaces(window.HELIN);
+  frenchSpaces(window.HELIN_STORY);
 
   // A link to the other page keeps the language when the address chose one (…/?lang=nl)
   function query(lang) { return /[?&]lang=/.test(window.location.search || '') ? '?lang=' + lang : ''; }

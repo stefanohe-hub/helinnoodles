@@ -43,12 +43,12 @@ window.HELIN_STORY = {
     },
     lead: {
       zh: '禾，是长在田里的庄稼。有了它才有面粉，有了面粉才有面。我们店名的第一个字，就是它。这一页，从这个字讲到黄河边的兰州，再讲到安特卫普的一条老街。',
-      en: '禾 (hé) is grain standing in the field. Grain becomes flour, and flour becomes noodles. It is the first character of our name. This page goes from that character to Lanzhou on the Yellow River, and on to an old street in Antwerp.',
+      en: '禾 (hé) is grain standing in the field. Grain becomes flour, and flour becomes noodles. 禾 is the first character of our name. This page goes from that character to Lanzhou on the Yellow River, and on to an old street in Antwerp.',
       nl: '禾 (hé) is graan dat nog op het veld staat. Van graan komt bloem, van bloem komen noedels. Het is het eerste teken van onze naam. Deze pagina gaat van dat teken naar Lanzhou aan de Gele Rivier, en zo naar een oude straat in Antwerpen.',
       fr: '禾 (hé), c’est la céréale encore sur pied. Du grain vient la farine, de la farine viennent les nouilles. C’est le premier caractère de notre nom. Cette page part de ce caractère, passe par Lanzhou, au bord du fleuve Jaune, et arrive dans une vieille rue d’Anvers.'
     },
     nums: [
-      { n: '4000', t: { zh: '年前，\n已知最早的面条', en: 'years: the oldest noodles known', nl: 'jaar: de oudste bekende noedels', fr: 'ans : les plus anciennes nouilles connues' } },
+      { n: '4000', t: { zh: '年前，\n已知最早的面条', en: 'years old: the oldest known noodles', nl: 'jaar: de oudste bekende noedels', fr: 'ans : les plus anciennes nouilles connues' } },
       { n: '100+', t: { zh: '年，\n兰州牛肉面', en: 'years of Lanzhou beef noodles', nl: 'jaar Lanzhou-rundvlees\u00ADnoedels', fr: 'ans de nouilles au bœuf de Lanzhou' } },
       { n: '6', t: { zh: '小时，\n熬一锅汤', en: 'hours for the broth', nl: 'uur voor de bouillon', fr: 'heures pour le bouillon' } }
     ],
@@ -57,14 +57,14 @@ window.HELIN_STORY = {
     sourcesTitle: { zh: '出处', en: 'Sources', nl: 'Bronnen', fr: 'Sources' },
     sourcesNote: {
       zh: '我们自己的做法（饧面多久、汤熬多久、用什么料、做哪四种面型）是我们自己说的。古文的白话和各种语言的译文，是我们自己译的。以上资料查阅于 2026 年 12 月。',
-      en: 'Our own way of working (how long the dough rests, how long the broth simmers and what goes into it, our four shapes) is in our own words. The translations of the old texts are ours. Sources consulted in December 2026.',
-      nl: 'Onze eigen werkwijze (hoe lang het deeg rust, hoe lang de bouillon trekt en wat erin gaat, onze vier vormen) vertellen we zelf. De vertalingen van de oude teksten zijn van ons. Bronnen geraadpleegd in december 2026.',
-      fr: 'Notre propre façon de travailler (le repos de la pâte, la durée et la composition du bouillon, nos quatre formes), c’est nous qui la racontons. Les traductions des textes anciens sont les nôtres. Sources consultées en décembre 2026.'
+      en: 'Our own way of working (how long the dough rests, how long the broth simmers and what goes into it, our four shapes) is our own account. The translations of the old texts are ours. Sources consulted in December 2026.',
+      nl: 'Onze eigen werkwijze (hoe lang het deeg rust, hoe lang de bouillon trekt en wat erin gaat, onze vier vormen) beschrijven we zelf. De vertalingen van de oude teksten zijn van ons. Bronnen geraadpleegd in december 2026.',
+      fr: 'Notre propre façon de travailler (le temps de repos de la pâte, le temps de cuisson et la composition du bouillon, nos quatre formes), c’est nous qui la racontons. Les traductions des textes anciens sont les nôtres. Sources consultées en décembre 2026.'
     },
     // the pictures of this page are AI-made: say so. Take this line out (picNote: null) once real photographs replace them all.
     picNote: {
       zh: '本页图片是 AI 生成的示意图，不是店里的实拍。',
-      en: 'The images on this page are AI-generated illustrations, not photographs of our shop.',
+      en: 'The images on this page are AI-generated illustrations, not photographs of our restaurant.',
       nl: 'De beelden op deze pagina zijn illustraties, gemaakt met AI. Het zijn geen foto’s van onze zaak.',
       fr: 'Les images de cette page sont des illustrations générées par IA, et non des photos de notre restaurant.'
     },
@@ -81,7 +81,7 @@ window.HELIN_STORY = {
       id: 'name', sign: '禾', pic: 'img/story/wheat-linen.jpg', light: true,
       no: { zh: '一 · 名字', en: '01 · The name', nl: '01 · De naam', fr: '01 · Le nom' },
       alt: { zh: '亚麻布上的几支麦穗', en: 'Ears of wheat on a linen cloth', nl: 'Korenaren op een linnen doek', fr: 'Des épis de blé sur une toile de lin' },
-      title: { zh: '禾，嘉谷也。', en: '禾, “the good grain”.', nl: '禾, ‘het goede graan’.', fr: '禾, « la bonne céréale ».' },
+      title: { zh: '禾，嘉谷也。', en: '禾, “the good grain”.', nl: '禾, ‘het goede graan’.', fr: '禾, « le bon grain ».' },
       body: [
         { p: {
           zh: '我们店名的第一个字是「禾」。将近两千年前，东汉的许慎在《说文解字》里这样解释它：',
@@ -93,15 +93,15 @@ window.HELIN_STORY = {
           text: '禾，嘉穀也。二月始生，八月而孰，得時之中，故謂之禾。',
           gloss: {
             zh: '禾，是好谷子。二月发芽，八月成熟，正得了四时的中和，所以叫「禾」。',
-            en: 'He is the good grain. It sprouts in the second month and ripens in the eighth. It receives the balance of the seasons, and so it is called he.',
-            nl: 'He is het goede graan. Het ontkiemt in de tweede maand en rijpt in de achtste. Het krijgt het evenwicht van de seizoenen mee, en daarom heet het he.',
-            fr: 'He est la bonne céréale. Elle germe au deuxième mois et mûrit au huitième. Elle reçoit l’équilibre des saisons, et c’est pourquoi on l’appelle he.'
+            en: '禾 is the good grain. It sprouts in the second month and ripens in the eighth. It receives the balance of the seasons, and so it is called 禾.',
+            nl: '禾 is het goede graan. Het ontkiemt in de tweede maand en rijpt in de achtste. Het krijgt het evenwicht van de seizoenen mee, en daarom heet het 禾.',
+            fr: '禾 est le bon grain. Il germe au deuxième mois et mûrit au huitième. Il reçoit l’équilibre des saisons, et c’est pourquoi on l’appelle 禾.'
           },
           src: {
             zh: '《说文解字》卷七 · 禾部 · 东汉 许慎',
-            en: 'Shuowen Jiezi, chapter 7, section 禾 · Xu Shen, Eastern Han dynasty',
-            nl: 'Shuowen Jiezi, hoofdstuk 7, afdeling 禾 · Xu Shen, Oostelijke Han-dynastie',
-            fr: 'Shuowen Jiezi, chapitre 7, section 禾 · Xu Shen, dynastie des Han orientaux'
+            en: 'Shuowen Jiezi, book 7, section 禾 · Xu Shen, Eastern Han dynasty',
+            nl: 'Shuowen Jiezi, boek 7, afdeling 禾 · Xu Shen, Oostelijke Han-dynastie',
+            fr: 'Shuowen Jiezi, livre 7, section 禾 · Xu Shen, dynastie des Han orientaux'
           }
         } },
         { p: {
@@ -127,15 +127,15 @@ window.HELIN_STORY = {
         } },
         { p: {
           zh: '「禾稼」，是从地里收回来的庄稼。南宋的朱熹给这句诗作注，说「禾」是谷物连着秸秆的总名。可是接着往下数，「禾」和「麥」是分开数的。唐代的孔颖达注到这里，写得明白：麻、豆、麦，「無禾稱」，不算禾。',
-          en: 'In the first line, 禾稼 is the crop brought in from the fields. Zhu Xi, the Song-dynasty scholar, glossed 禾 here as the general name for grain together with its straw. Yet in the list that follows, 禾 and 麥 (wheat) are counted apart, and the Tang commentator Kong Yingda says it plainly: hemp, beans and wheat “are not called 禾”.',
-          nl: 'In de eerste regel is 禾稼 de oogst die van het veld wordt binnengehaald. Zhu Xi, geleerde uit de Song-dynastie, legde 禾 hier uit als de algemene naam voor graan mét zijn stro. Maar in de opsomming die volgt, worden 禾 en 麥 (tarwe) apart geteld, en de Tang-commentator Kong Yingda zegt het ronduit: hennep, bonen en tarwe ‘heten geen 禾’.',
-          fr: 'Au premier vers, 禾稼, c’est la récolte que l’on rentre des champs. Zhu Xi, lettré des Song, a glosé 禾 comme le nom général de la céréale avec sa paille. Mais dans l’énumération qui suit, 禾 et 麥 (le blé) sont comptés à part, et le commentateur Kong Yingda, sous les Tang, le dit sans détour : le chanvre, les haricots et le blé « ne portent pas le nom de 禾 ».'
+          en: 'In the first line, 禾稼 is the crop brought in from the fields. Zhu Xi, the Song-dynasty scholar, glossed 禾 here as the general name for grain together with its straw. Yet in the list that follows, 禾 and 麥 (wheat) are counted separately, and the Tang commentator Kong Yingda says it plainly: hemp, beans and wheat “are not called 禾”.',
+          nl: 'In de eerste regel is 禾稼 de oogst die van het veld wordt binnengehaald. Zhu Xi, geleerde uit de Song-dynastie, legde 禾 hier uit als de algemene naam voor graan mét zijn stro. Maar in de opsomming die volgt, worden 禾 en 麥 (tarwe) apart geteld, en de Tang-commentator Kong Yingda zegt het met zoveel woorden: hennep, bonen en tarwe ‘heten geen 禾’.',
+          fr: 'Au premier vers, 禾稼, c’est la récolte que l’on rentre des champs. Zhu Xi, lettré des Song, y voit le nom général des céréales avec leur paille. Mais dans l’énumération qui suit, 禾 et 麥 (le blé) sont comptés à part, et le commentateur Kong Yingda, sous les Tang, le dit sans détour : le chanvre, les haricots et le blé « ne portent pas le nom de 禾 ».'
         } },
         { p: {
           zh: '到了今天的植物学，谷子、水稻、小麦归进了同一科，这一科就叫「禾本科」。我们的面，用的是小麦。这个网站首页上的那一株，画的就是麦穗。',
-          en: 'Only modern botany puts foxtail millet, rice and wheat into one family, the grasses, which Chinese calls the 禾 family (禾本科). Our noodles are made of wheat. That is why the plant on the first screen of this site is an ear of wheat.',
-          nl: 'Pas de moderne plantkunde zet trosgierst, rijst en tarwe in één familie, de grassen; in het Chinees heet die de 禾-familie (禾本科). Onze noedels zijn van tarwe. Daarom is de plant op het eerste scherm van deze site een tarweaar.',
-          fr: 'Il faut attendre la botanique moderne pour que le millet des oiseaux, le riz et le blé soient rangés dans une même famille, les graminées, que le chinois appelle la famille du 禾 (禾本科). Nos nouilles sont faites de blé. Voilà pourquoi la plante du premier écran de ce site est un épi de blé.'
+          en: 'Only modern botany puts foxtail millet, rice and wheat into one family, the grasses, which Chinese calls the 禾 family (禾本科). Our noodles are made from wheat. That is why the drawing on our home page shows an ear of wheat.',
+          nl: 'Pas de moderne plantkunde zet trosgierst, rijst en tarwe in één familie, de grassen; in het Chinees heet die de 禾-familie (禾本科). Onze noedels zijn van tarwe. Daarom is de plant op de startpagina van deze site een tarweaar.',
+          fr: 'Il faut attendre la botanique moderne pour que le millet des oiseaux, le riz et le blé soient rangés dans une même famille, les graminées, que le chinois appelle la famille du 禾 (禾本科). Nos nouilles sont faites de blé. Voilà pourquoi la plante dessinée sur notre page d’accueil est un épi de blé.'
         } },
         { p: {
           zh: '再看这个字的样子。在古老的甲骨文里，它画的是一整株庄稼：上面是穗和叶，下面是茎和根，穗是垂着的。清代的段玉裁给许慎的这一条作注，引了一句更早的话：',
@@ -165,7 +165,7 @@ window.HELIN_STORY = {
         ] },
         { p: {
           zh: '「禾」和「何」同音，「临」和「林」同音。何、林，是我们两个人的姓。「阁」，就是这家店。',
-          en: '禾 sounds exactly like 何 (Hé), and 临 like 林 (Lín). He and Lin are our two family names. 阁, the house, is this shop.',
+          en: '禾 sounds exactly like 何 (Hé), and 临 like 林 (Lín): our two family names, He and Lin. 阁, the house, is this shop.',
           nl: '禾 klinkt precies als 何 (Hé), en 临 als 林 (Lín). He en Lin zijn onze twee familienamen. 阁, het huis, is deze zaak.',
           fr: '禾 se prononce exactement comme 何 (Hé), et 临 comme 林 (Lín). He et Lin sont nos deux noms de famille. 阁, la maison, c’est ce restaurant.'
         } }
@@ -173,79 +173,79 @@ window.HELIN_STORY = {
     },
     {
       id: 'lanzhou', sign: '兰', pic: 'img/story/bowl.jpg',
-      no: { zh: '二 · 来处', en: '02 · Where it comes from', nl: '02 · Waar het vandaan komt', fr: '02 · D’où il vient' },
+      no: { zh: '二 · 来处', en: '02 · Where it comes from', nl: '02 · Waar het vandaan komt', fr: '02 · L’origine' },
       alt: { zh: '木桌上一碗冒着热气的牛肉面', en: 'A steaming bowl of beef noodles on a wooden table', nl: 'Een dampende kom rundvleesnoedels op een houten tafel', fr: 'Un bol fumant de nouilles au bœuf sur une table en bois' },
-      title: { zh: '这碗面，\n来自黄河边的兰州。', en: 'This bowl comes from Lanzhou, on the Yellow River.', nl: 'Deze kom komt uit Lanzhou, aan de Gele Rivier.', fr: 'Ce bol vient de Lanzhou, au bord du fleuve Jaune.' },
+      title: { zh: '这碗面，\n来自黄河边的兰州。', en: 'This bowl comes from Lanzhou, on the Yellow River.', nl: 'Deze noedels komen uit Lanzhou, aan de Gele Rivier.', fr: 'Ce bol vient de Lanzhou, au bord du fleuve Jaune.' },
       body: [
         { p: {
           zh: '先说一只碗。2002 年，在青海民和的喇家遗址，考古学家在一间房子的地面上，发现一只倒扣着的红陶碗。揭开来，碗里是一团面条，卷曲着缠在一起。距今约四千年：这是目前所知最早的面条。',
-          en: 'First, one bowl. In 2002, at the Lajia site in Minhe, Qinghai, archaeologists found a red pottery bowl lying upside down on the floor of a house. When they lifted it, there was a coil of noodles inside. It is about four thousand years old: the oldest noodles known so far.',
-          nl: 'Eerst één kom. In 2002 vonden archeologen op de site van Lajia, in Minhe (Qinghai), een rode aardewerken kom die omgekeerd op de vloer van een huis lag. Toen ze hem optilden, zat er een kluwen noedels in. Die is ongeveer vierduizend jaar oud: de oudste noedels die we tot nu toe kennen.',
+          en: 'First, one bowl. In 2002, at the Lajia site in Minhe, Qinghai, archaeologists found a red pottery bowl lying upside down on the floor of a house. When they lifted it, there was a coil of noodles inside. They are about four thousand years old: the oldest noodles known so far.',
+          nl: 'Eerst één kom. In 2002 vonden archeologen op de site van Lajia, in Minhe (Qinghai), een rode aardewerken kom die omgekeerd op de vloer van een huis lag. Toen ze hem optilden, zat er een kluwen noedels in. Ze zijn ongeveer vierduizend jaar oud: de oudste noedels die we tot nu toe kennen.',
           fr: 'D’abord, un bol. En 2002, sur le site de Lajia, à Minhe (Qinghai), des archéologues ont trouvé un bol de terre cuite rouge retourné sur le sol d’une maison. En le soulevant, ils ont découvert à l’intérieur un écheveau de nouilles. Il a environ quatre mille ans : ce sont les plus anciennes nouilles connues à ce jour.'
         } },
         { p: {
           zh: '做面的不是小麦，是粟和黍。粟，就是许慎说的「禾」。至于它是怎么做成一根根面的，学者到今天还在讨论。',
-          en: 'They were not made of wheat but of two millets, foxtail and broomcorn. Foxtail millet is Xu Shen’s 禾. How that dough was turned into strands is something scholars still discuss today.',
-          nl: 'Ze waren niet van tarwe gemaakt, maar van twee soorten gierst: trosgierst en pluimgierst. Trosgierst is de 禾 van Xu Shen. Hoe dat deeg tot slierten werd gemaakt, daarover zijn de geleerden het vandaag nog niet eens.',
-          fr: 'Elles n’étaient pas faites de blé, mais de deux millets : le millet des oiseaux et le millet commun. Le millet des oiseaux, c’est le 禾 de Xu Shen. Comment cette pâte est devenue des brins, les chercheurs en discutent encore aujourd’hui.'
+          en: 'They were not made from wheat but from two millets, foxtail and broomcorn. Foxtail millet is Xu Shen’s 禾. How that dough was turned into strands is something scholars still debate.',
+          nl: 'Ze waren niet van tarwe gemaakt, maar van twee soorten gierst: trosgierst en pluimgierst. Trosgierst is de 禾 van Xu Shen. Hoe van dat deeg slierten werden gemaakt, daarover discussiëren de geleerden nog altijd.',
+          fr: 'Elles n’étaient pas faites de blé, mais de deux millets : le millet des oiseaux et le millet commun. Le millet des oiseaux, c’est le 禾 de Xu Shen. Comment cette pâte a été façonnée en brins, les chercheurs en discutent encore aujourd’hui.'
         } },
         { p: {
           zh: '那碗面和今天这碗面之间，隔着四千年，粮食也换了：那时是粟和黍，现在是小麦。连着它们的，是一条河。喇家在黄河上游的岸边；同一条河往下流，从兰州城中间穿过。兰州牛肉面的手艺，列在中国国家级非物质文化遗产名录里；名录的条目，这样写这座城：',
           en: 'Four thousand years lie between that bowl and the one we serve, and the grain has changed: millet then, wheat now. What joins them is a river. Lajia lies on the bank of the upper Yellow River; the same river flows on, straight through the city of Lanzhou. The craft of Lanzhou beef noodles is on China’s national list of intangible cultural heritage, and this is how the entry on that list describes the city:',
-          nl: 'Tussen die kom en de kom van vandaag liggen vierduizend jaar, en het graan is veranderd: toen gierst, nu tarwe. Wat ze verbindt, is een rivier. Lajia ligt aan de oever van de bovenloop van de Gele Rivier; dezelfde rivier stroomt verder, dwars door de stad Lanzhou. Het ambacht van de Lanzhou-rundvleesnoedels staat op de Chinese nationale lijst van immaterieel cultureel erfgoed, en zo beschrijft het lemma op die lijst de stad:',
+          nl: 'Tussen die kom en de kom van vandaag liggen vierduizend jaar, en het graan is veranderd: toen gierst, nu tarwe. Wat ze verbindt, is een rivier. Lajia ligt aan de oever van de bovenloop van de Gele Rivier; dezelfde rivier stroomt verder, dwars door de stad Lanzhou. Het ambacht van de Lanzhou-rundvleesnoedels staat op de Chinese nationale lijst van immaterieel cultureel erfgoed, en zo beschrijft de fiche op die lijst de stad:',
           fr: 'Quatre mille ans séparent ce bol de celui d’aujourd’hui, et la céréale a changé : du millet alors, du blé maintenant. Ce qui les relie, c’est un fleuve. Lajia se trouve sur la rive du cours supérieur du fleuve Jaune ; le même fleuve continue sa route et traverse la ville de Lanzhou. Le savoir-faire des nouilles au bœuf de Lanzhou figure sur la liste nationale chinoise du patrimoine culturel immatériel, et voici comment la notice de cette liste décrit la ville :'
         } },
         { quote: {
           text: '兰州是黄河唯一穿城而过的省会城市，南岸是农耕文化，北岸是游牧文化。',
           gloss: {
             en: 'Lanzhou is the only provincial capital that the Yellow River runs straight through. On the south bank is the culture of farming, on the north bank the culture of herding.',
-            nl: 'Lanzhou is de enige provinciehoofdstad waar de Gele Rivier dwars doorheen stroomt. Op de zuidoever ligt de cultuur van de akkerbouw, op de noordoever die van de veehoeders.',
-            fr: 'Lanzhou est la seule capitale provinciale que le fleuve Jaune traverse de part en part. Sur la rive sud, la culture des cultivateurs ; sur la rive nord, celle des éleveurs.'
+            nl: 'Lanzhou is de enige provinciehoofdstad waar de Gele Rivier dwars doorheen stroomt. Op de zuidoever ligt de cultuur van de akkerbouwers, op de noordoever die van de veehoeders.',
+            fr: 'Lanzhou est la seule capitale provinciale que le fleuve Jaune traverse de part en part. Sur la rive sud, la civilisation des cultivateurs ; sur la rive nord, celle des éleveurs.'
           },
           src: {
             zh: '中国非物质文化遗产网 · 兰州牛肉面制作技艺',
             en: 'China Intangible Cultural Heritage Network · entry on the craft of Lanzhou beef noodles',
-            nl: 'China Intangible Cultural Heritage Network · lemma over het ambacht van de Lanzhou-rundvleesnoedels',
+            nl: 'China Intangible Cultural Heritage Network · fiche over het ambacht van de Lanzhou-rundvleesnoedels',
             fr: 'China Intangible Cultural Heritage Network · notice sur le savoir-faire des nouilles au bœuf de Lanzhou'
           }
         } },
         { p: {
           zh: '同一个条目里说，黄土高原的小麦，和甘南、青海的牛肉，是这碗面最好的原料。种地的和放牧的，在这里进了同一只碗。',
           en: 'The same entry names the best ingredients for this bowl: wheat from the Loess Plateau, and beef from Gannan and Qinghai. Farmers and herders meet here in one bowl.',
-          nl: 'Hetzelfde lemma noemt de beste grondstoffen voor deze kom: tarwe van het Lössplateau, en rundvlees uit Gannan en Qinghai. Boeren en herders komen hier samen in één kom.',
+          nl: 'Dezelfde fiche noemt de beste ingrediënten voor deze noedels: tarwe van het Lössplateau, en rundvlees uit Gannan en Qinghai. Boeren en herders komen hier samen in één kom.',
           fr: 'La même notice cite les meilleurs produits pour ce bol : le blé du plateau de Lœss, et le bœuf du Gannan et du Qinghai. Cultivateurs et éleveurs se retrouvent ici dans un même bol.'
         } },
         { p: {
           zh: '这门手艺有一百多年了。条目里又写：据近代地方志的记载，它由回族师傅马保子始创。1915 年，他挑着担子，沿街卖现煮的「热锅子面」；1919 年，他在兰州的东城壕开了第一家面馆。',
-          en: 'The craft is more than a hundred years old. The entry adds that, according to local chronicles of the modern era, it was begun by Ma Baozi, a Hui cook. In 1915 he walked the streets with a carrying pole, selling “hot-pot noodles” boiled on the spot. In 1919 he opened his first noodle shop, at Dongchenghao in Lanzhou.',
-          nl: 'Het ambacht is meer dan honderd jaar oud. Het lemma zegt, op gezag van plaatselijke kronieken uit de moderne tijd, dat het begonnen is bij Ma Baozi, een Hui-kok. In 1915 trok hij met een draagstok door de straten en verkocht hij ‘hete-potnoedels’, ter plekke gekookt. In 1919 opende hij zijn eerste noedelzaak, aan de Dongchenghao in Lanzhou.',
+          en: 'The craft is more than a hundred years old. The entry adds that, according to local chronicles of the modern era, it was started by Ma Baozi, a Hui cook. In 1915 he walked the streets with a carrying pole, selling noodles “hot from the pot”, boiled on the spot. In 1919 he opened his first noodle shop, at Dongchenghao in Lanzhou.',
+          nl: 'Het ambacht is meer dan honderd jaar oud. De fiche zegt, op gezag van plaatselijke kronieken uit de moderne tijd, dat het begonnen is bij Ma Baozi, een kok van het Hui-volk. In 1915 trok hij met een draagstok door de straten en verkocht hij ‘hete-potnoedels’, ter plekke gekookt. In 1919 opende hij zijn eerste noedelzaak, aan de Dongchenghao in Lanzhou.',
           fr: 'Ce savoir-faire a plus de cent ans. La notice ajoute que, d’après les chroniques locales de l’époque moderne, il a été créé par Ma Baozi, un cuisinier hui. En 1915, il parcourait les rues, une palanche sur l’épaule, et vendait des « nouilles de la marmite chaude », cuites sur place. En 1919, il a ouvert sa première échoppe, à Dongchenghao, à Lanzhou.'
         } },
         { p: {
           zh: '1925 年，他的儿子马杰三接手。马杰三在一个「清」字上下功夫：汤要清。他把手艺一点点改好，换来了一句夸奖：',
           en: 'In 1925 his son Ma Jiesan took over. He put his effort into one word, “clear”: the broth had to be clear. He kept improving the craft, until it earned this praise:',
           nl: 'In 1925 nam zijn zoon Ma Jiesan de zaak over. Hij legde zich toe op één woord, ‘helder’: de bouillon moest helder zijn. Hij bleef het ambacht verbeteren, tot het deze lof kreeg:',
-          fr: 'En 1925, son fils Ma Jiesan a pris la suite. Il s’est attaché à un seul mot, « clair » : le bouillon devait être clair. Il n’a cessé d’améliorer le métier, jusqu’à lui valoir cet éloge :'
+          fr: 'En 1925, son fils Ma Jiesan a pris la suite. Il s’est attaché à un seul mot, « clair » : le bouillon devait être clair. Il n’a cessé de perfectionner ce savoir-faire, qui a fini par recevoir cet éloge :'
         } },
         { quote: {
           text: '闻香下马，知味停车。',
           gloss: {
             zh: '闻到香味，骑马的下马；知道这个味道，赶车的停车。',
             en: 'At the smell of it, riders get down from their horses. Those who know the taste stop their carts.',
-            nl: 'Wie het ruikt, stijgt van zijn paard. Wie de smaak kent, houdt zijn wagen halt.',
+            nl: 'Wie het ruikt, stijgt van zijn paard. Wie de smaak kent, houdt halt met zijn wagen.',
             fr: 'À son parfum, on descend de cheval. Qui en connaît le goût arrête sa voiture.'
           },
           src: {
             zh: '中国非物质文化遗产网 · 兰州牛肉面制作技艺（条目所记的美誉）',
             en: 'China Intangible Cultural Heritage Network · entry on the craft of Lanzhou beef noodles, which records this praise',
-            nl: 'China Intangible Cultural Heritage Network · lemma over het ambacht van de Lanzhou-rundvleesnoedels, dat deze lof optekent',
+            nl: 'China Intangible Cultural Heritage Network · fiche over het ambacht van de Lanzhou-rundvleesnoedels, die deze lof optekent',
             fr: 'China Intangible Cultural Heritage Network · notice sur le savoir-faire des nouilles au bœuf de Lanzhou, qui rapporte cet éloge'
           }
         } },
         { p: {
           zh: '到今天，这门手艺传了六代。2021 年，它列入国家级非物质文化遗产名录。光兰州一座城，就有一千三百多家牛肉面馆。',
           en: 'Today the craft is in its sixth generation. It was added to the national heritage list in 2021. Lanzhou alone has more than 1,300 beef noodle shops.',
-          nl: 'Vandaag is het ambacht aan zijn zesde generatie toe. In 2021 kwam het op de nationale erfgoedlijst. Lanzhou alleen al telt meer dan 1.300 zaken met rundvleesnoedels.',
+          nl: 'Vandaag is het ambacht aan zijn zesde generatie toe. In 2021 kwam het op de nationale erfgoedlijst. Lanzhou alleen al telt meer dan 1300 zaken met rundvleesnoedels.',
           fr: 'Aujourd’hui, ce savoir-faire en est à sa sixième génération. Il a été inscrit sur la liste nationale du patrimoine en 2021. Lanzhou compte à elle seule plus de 1 300 échoppes de nouilles au bœuf.'
         } }
       ]
@@ -254,7 +254,7 @@ window.HELIN_STORY = {
       id: 'five', sign: '色', pic: 'img/story/five-dishes.jpg',
       no: { zh: '三 · 规矩', en: '03 · The rule', nl: '03 · De regel', fr: '03 · La règle' },
       alt: { zh: '木桌上五个小碟：清汤、白萝卜片、辣椒油、香菜和面条', en: 'Five small dishes on a wooden table: clear broth, slices of white radish, chilli oil, chopped herbs and noodles', nl: 'Vijf schaaltjes op een houten tafel: heldere bouillon, plakjes witte rammenas, chili-olie, gehakte kruiden en noedels', fr: 'Cinq coupelles sur une table en bois : bouillon clair, tranches de radis blanc, huile pimentée, herbes ciselées et nouilles' },
-      title: { zh: '一碗面，\n要有五种颜色。', en: 'A proper bowl has five colours.', nl: 'Een echte kom heeft vijf kleuren.', fr: 'Un vrai bol a cinq couleurs.' },
+      title: { zh: '一碗面，\n要有五种颜色。', en: 'A proper bowl has five colours.', nl: 'Een echte kom noedels heeft vijf kleuren.', fr: 'Un vrai bol a cinq couleurs.' },
       // the five words stand beside the five dishes of the picture: y = the middle of each dish, in percent of the picture's height
       labels: [
         { y: 13.7, t: { zh: '汤', en: 'the broth', nl: 'de bouillon', fr: 'le bouillon' } },
@@ -266,9 +266,9 @@ window.HELIN_STORY = {
       body: [
         { p: {
           zh: '汤要清，萝卜要白，辣椒油要红，香菜蒜苗要绿，面要黄亮。一清、二白、三红、四绿、五黄：非遗名录的条目，把这十个字写作这碗面的「汤面特点」。',
-          en: 'Clear broth, white radish, red chilli oil, green coriander and garlic sprouts, golden noodles. One clear, two white, three red, four green, five yellow: the heritage entry gives these as the marks of the bowl.',
-          nl: 'Heldere bouillon, witte rammenas, rode chili-olie, groene koriander en knoflookscheuten, goudgele noedels. Eén helder, twee wit, drie rood, vier groen, vijf geel: zo somt het erfgoedlemma de kenmerken van de kom op.',
-          fr: 'Bouillon clair, radis blanc, huile pimentée rouge, coriandre et pousses d’ail vertes, nouilles dorées. Un clair, deux blanc, trois rouge, quatre vert, cinq jaune : c’est ainsi que la notice du patrimoine énumère les marques du bol.'
+          en: 'Clear broth, white radish, red chilli oil, green coriander and garlic shoots, golden noodles. One clear, two white, three red, four green, five yellow: the heritage entry gives these as the hallmarks of the bowl.',
+          nl: 'Heldere bouillon, witte rammenas, rode chili-olie, groene koriander en knoflookscheuten, goudgele noedels. Eén helder, twee wit, drie rood, vier groen, vijf geel: zo somt de erfgoedfiche de kenmerken van het gerecht op.',
+          fr: 'Bouillon clair, radis blanc, huile pimentée rouge, coriandre et pousses d’ail vertes, nouilles dorées. Un clair, deux blanc, trois rouge, quatre vert, cinq jaune : c’est ainsi que la notice du patrimoine résume ce qui distingue ce bol.'
         } },
         { p: {
           zh: '同一段里还有一句话，说的是做这碗面的要领：',
@@ -282,19 +282,19 @@ window.HELIN_STORY = {
             zh: '汤清，才亮；肉烂，才香；面细，才长。',
             en: 'Broth that is clear shines. Meat that is tender is fragrant. Noodles that are fine run long.',
             nl: 'Heldere bouillon glanst. Mals vlees geurt. Fijne noedels zijn lang.',
-            fr: 'Un bouillon clair brille. Une viande fondante embaume. Des nouilles fines sont longues.'
+            fr: 'Un bouillon clair brille. Une viande fondante embaume. Une nouille fine est longue.'
           },
           src: {
             zh: '中国非物质文化遗产网 · 兰州牛肉面制作技艺',
             en: 'China Intangible Cultural Heritage Network · entry on the craft of Lanzhou beef noodles',
-            nl: 'China Intangible Cultural Heritage Network · lemma over het ambacht van de Lanzhou-rundvleesnoedels',
+            nl: 'China Intangible Cultural Heritage Network · fiche over het ambacht van de Lanzhou-rundvleesnoedels',
             fr: 'China Intangible Cultural Heritage Network · notice sur le savoir-faire des nouilles au bœuf de Lanzhou'
           }
         } },
         { p: {
           zh: '所以一碗面端上来，看的就是这五种颜色。',
           en: 'So when a bowl arrives, these five colours are what you look for.',
-          nl: 'Komt er een kom op tafel, dan kijk je dus naar deze vijf kleuren.',
+          nl: 'Staat er een kom voor je, dan kijk je dus naar deze vijf kleuren.',
           fr: 'Quand un bol arrive, ce sont donc ces cinq couleurs que l’on regarde.'
         } }
       ]
@@ -303,52 +303,52 @@ window.HELIN_STORY = {
       id: 'noodle', sign: '面', pic: 'img/story/dough.jpg',
       no: { zh: '四 · 面', en: '04 · The noodles', nl: '04 · De noedels', fr: '04 · Les nouilles' },
       alt: { zh: '木桌上一团盖着布的面团', en: 'A ball of dough resting under a cloth on a wooden table', nl: 'Een bol deeg die onder een doek rust op een houten tafel', fr: 'Une boule de pâte qui repose sous un linge sur une table en bois' },
-      title: { zh: '一团面，\n拉成一碗面。', en: 'One piece of dough, pulled into one bowl.', nl: 'Eén stuk deeg, getrokken tot één kom.', fr: 'Un pâton, étiré pour un seul bol.' },
+      title: { zh: '一团面，\n拉成一碗面。', en: 'One piece of dough, pulled into one bowl.', nl: 'Eén stuk deeg, getrokken tot één kom noedels.', fr: 'Un pâton, étiré pour un seul bol.' },
       body: [
         { p: {
           zh: '非遗名录的条目里写，面的制作分五步：选料、和面、饧面、溜条、拉面。',
           en: 'The heritage entry describes the making of the noodles in five steps.',
-          nl: 'Het erfgoedlemma beschrijft het maken van de noedels in vijf stappen.',
+          nl: 'De erfgoedfiche beschrijft het maken van de noedels in vijf stappen.',
           fr: 'La notice du patrimoine décrit la fabrication des nouilles en cinq étapes.'
         } },
         { steps: [
           { b: '选料', t: { zh: '挑面粉。', en: 'Xuanliao: choosing the flour.', nl: 'Xuanliao: de bloem kiezen.', fr: 'Xuanliao : choisir la farine.' } },
           { b: '和面', t: { zh: '面粉加水，揉成面团。', en: 'Huomian: flour and water, kneaded into dough.', nl: 'Huomian: bloem en water, gekneed tot deeg.', fr: 'Huomian : farine et eau, pétries en une pâte.' } },
           { b: '饧面', t: { zh: '盖上布，让面团歇着。我们饧半个小时左右。', en: 'Xingmian: the dough rests under a cloth. Ours rests for about half an hour.', nl: 'Xingmian: het deeg rust onder een doek. Het onze rust ongeveer een half uur.', fr: 'Xingmian : la pâte repose sous un linge. La nôtre repose environ une demi-heure.' } },
-          { b: '溜条', t: { zh: '握住面的两头，在案板上摔打、拉长、对折，反复多次，把面里的筋理顺。然后搓成长条，分成一个个面剂。', en: 'Liutiao: holding both ends, the cook slaps the dough on the board, stretches it and folds it, again and again, until its strands all run one way. Then it is rolled into a rope and divided into portions.', nl: 'Liutiao: de kok neemt het deeg aan beide uiteinden vast, slaat het op de werkbank, rekt het uit en vouwt het dubbel, keer op keer, tot alle draden in één richting lopen. Daarna wordt het tot een streng gerold en in porties verdeeld.', fr: 'Liutiao : on tient la pâte par les deux bouts, on la bat sur le plan de travail, on l’étire et on la replie, encore et encore, jusqu’à ce que ses fibres aillent toutes dans le même sens. Puis on la roule en boudin et on la divise en pâtons.' } },
+          { b: '溜条', t: { zh: '握住面的两头，在案板上摔打、拉长、对折，反复多次，把面里的筋理顺。然后搓成长条，分成一个个面剂。', en: 'Liutiao: holding both ends, the cook slaps the dough on the board, stretches it and folds it, again and again, until its fibres all run one way. Then it is rolled into a rope and divided into portions.', nl: 'Liutiao: de kok neemt het deeg aan beide uiteinden vast, slaat het op de werktafel, rekt het uit en vouwt het dubbel, keer op keer, tot alle draden in één richting lopen. Daarna wordt het tot een streng gerold en in porties verdeeld.', fr: 'Liutiao : on tient la pâte par les deux bouts, on la bat sur le plan de travail, on l’étire et on la replie, encore et encore, jusqu’à ce que ses fibres aillent toutes dans le même sens. Puis on la roule en boudin et on la divise en pâtons.' } },
           { b: '拉面', t: { zh: '一个面剂，拉出来就是一碗面。', en: 'Lamian: one portion, pulled by hand, is one bowl of noodles.', nl: 'Lamian: één portie, met de hand getrokken, is één kom noedels.', fr: 'Lamian : un pâton, étiré à la main, donne un bol de nouilles.' } }
         ] },
         { strip: [
           { src: 'img/story/flour-400.jpg', t: { zh: '面粉', en: 'Flour', nl: 'Bloem', fr: 'Farine' } },
           { src: 'img/story/dough-pieces-400.jpg', t: { zh: '面剂', en: 'Portions', nl: 'Porties', fr: 'Pâtons' } },
-          { src: 'img/story/one-strand-400.jpg', pos: '50% 50%', t: { zh: '一根面', en: 'One strand', nl: 'Eén sliert', fr: 'Un brin' } },
+          { src: 'img/story/one-strand-400.jpg', pos: '50% 50%', t: { zh: '一根面', en: 'One strand', nl: 'Eén sliert', fr: 'Une nouille' } },
           { src: 'img/story/raw-noodles-400.jpg', pos: '50% 50%', t: { zh: '一碗的量', en: 'One bowl’s worth', nl: 'Genoeg voor één kom', fr: 'De quoi faire un bol' } }
         ] },
         { p: {
           zh: '我们现点现拉：你点了，我们才拉。面型，条目里一共列了八种；我们做其中四种，点的时候告诉我们你要哪一种。',
           en: 'We pull to order: your noodles are pulled only once you have ordered. The entry lists eight shapes; we make four of them. Tell us which one you would like.',
-          nl: 'Wij trekken op bestelling: je noedels worden pas getrokken als je besteld hebt. Het lemma telt acht vormen; wij maken er vier. Zeg ons welke je wilt.',
+          nl: 'Wij trekken de noedels op bestelling: ze worden pas getrokken als je besteld hebt. De fiche telt acht vormen; wij maken er vier. Zeg ons welke je wilt.',
           fr: 'Nous étirons à la commande : vos nouilles ne sont étirées qu’une fois la commande passée. La notice compte huit formes ; nous en faisons quatre. Dites-nous laquelle vous préférez.'
         } },
         { facts: [
-          { b: '二细', i: 'èr xì', t: { zh: '圆的，粗一点', en: 'round, thicker', nl: 'rond, dikker', fr: 'rondes, plus épaisses' } },
-          { b: '三细', i: 'sān xì', t: { zh: '圆的，细一点', en: 'round, thin', nl: 'rond, dun', fr: 'rondes, fines' } },
-          { b: '韭叶', i: 'jiǔ yè', t: { zh: '扁的，窄', en: 'flat, narrow', nl: 'plat, smal', fr: 'plates, étroites' } },
+          { b: '二细', i: 'èrxì', t: { zh: '圆的，粗一点', en: 'round, thicker', nl: 'rond, dikker', fr: 'rondes, plus épaisses' } },
+          { b: '三细', i: 'sānxì', t: { zh: '圆的，细一点', en: 'round, thinner', nl: 'rond, dunner', fr: 'rondes, plus fines' } },
+          { b: '韭叶', i: 'jiǔyè', t: { zh: '扁的，窄', en: 'flat, narrow', nl: 'plat, smal', fr: 'plates, étroites' } },
           { b: '宽', i: 'kuān', t: { zh: '扁的，宽', en: 'flat, wide', nl: 'plat, breed', fr: 'plates, larges' } }
         ] },
         { p: {
           zh: '「韭叶」，是说面像韭菜叶那样又扁又窄。这个比法很老：一千四百多年前，北魏的贾思勰在《齐民要术》里写一种叫「水引」的面，用的就是这个比法。',
           en: 'Jiuye means “chive leaf”: a noodle as flat and narrow as a leaf of Chinese chives. The comparison is very old. More than 1,400 years ago, under the Northern Wei dynasty, Jia Sixie described a noodle called shuiyin in his book Qimin Yaoshu, and used the same image.',
-          nl: 'Jiuye betekent ‘bieslookblad’: een noedel zo plat en smal als een blad van Chinese bieslook. Die vergelijking is heel oud. Meer dan 1.400 jaar geleden, onder de Noordelijke Wei-dynastie, beschreef Jia Sixie in zijn boek Qimin Yaoshu een noedel die shuiyin heette, met hetzelfde beeld.',
+          nl: 'Jiuye betekent ‘bieslookblad’: een noedel zo plat en smal als een blad van Chinese bieslook. Die vergelijking is heel oud. Meer dan 1400 jaar geleden, onder de Noordelijke Wei-dynastie, beschreef Jia Sixie in zijn boek Qimin Yaoshu een noedel die shuiyin heette, met hetzelfde beeld.',
           fr: 'Jiuye veut dire « feuille de ciboulette » : une nouille aussi plate et étroite qu’une feuille de ciboulette chinoise. La comparaison est très ancienne. Il y a plus de 1 400 ans, sous les Wei du Nord, Jia Sixie décrivait dans son livre, le Qimin Yaoshu, une nouille appelée shuiyin, avec la même image.'
         } },
         { quote: {
           text: '水引：挼如箸大，一尺一斷，盤中盛水浸，宜以手臨鐺上，挼令薄如韭葉，逐沸煮。',
           gloss: {
             zh: '水引：搓到筷子那么粗，一尺一段，放在盘里用水浸着；站到锅边，用手捋到像韭菜叶一样薄，趁水滚着下锅煮。',
-            en: 'Shuiyin: rub the dough to the thickness of a chopstick and cut it into lengths of one foot. Soak them in a dish of water. Then, by hand, over the pot, work each one until it is as thin as a chive leaf, and boil it in the rolling water.',
-            nl: 'Shuiyin: rol het deeg zo dik als een eetstokje en snijd het in stukken van één voet. Laat ze weken in een schaal water. Werk ze dan met de hand, boven de pot, tot ze zo dun zijn als een bieslookblad, en kook ze in het borrelende water.',
-            fr: 'Shuiyin : rouler la pâte à la grosseur d’une baguette et la couper en longueurs d’un pied. Les faire tremper dans un plat d’eau. Puis, à la main, au-dessus de la marmite, les travailler jusqu’à ce qu’elles soient aussi fines qu’une feuille de ciboulette, et les cuire dans l’eau bouillante.'
+            en: 'Shuiyin: roll the dough to the thickness of a chopstick and cut it into lengths of one foot. Soak them in a dish of water. Then, by hand, over the pot, work each one until it is as thin as a chive leaf, and cook it in the boiling water.',
+            nl: 'Shuiyin: rol het deeg zo dik als een eetstokje en snijd het in stukken van één voet. Laat ze weken in een schaal water. Bewerk ze dan met de hand, boven de pot, tot ze zo dun zijn als een bieslookblad, en kook ze in het borrelende water.',
+            fr: 'Shuiyin : rouler la pâte à la grosseur des baguettes avec lesquelles on mange et la couper en tronçons d’un pied. Les faire tremper dans un plat d’eau. Puis, à la main, au-dessus de la marmite, les travailler jusqu’à ce qu’ils soient aussi fins qu’une feuille de ciboulette, et les cuire dans l’eau bouillante.'
           },
           src: {
             zh: '《齐民要术》卷九 · 饼法 · 北魏 贾思勰',
@@ -359,16 +359,16 @@ window.HELIN_STORY = {
         } },
         { p: {
           zh: '那时候的面，是浸在水里、用手捋薄的。到了明代，宋诩在一本讲饮食的书里，记下了用两只手扯出来的面。原文写作「撦麫」，就是「扯面」：',
-          en: 'Those noodles were soaked in water and worked thin by hand. Under the Ming dynasty, Song Xu set down, in a book on food, a noodle pulled out with both hands. The text writes 撦麫, chemian: “pulled noodles”.',
+          en: 'Those noodles were soaked in water and worked thin by hand. Under the Ming dynasty, Song Xu described, in a book on food, a noodle pulled out with both hands. The text calls it 撦麫, chemian: “pulled noodles”.',
           nl: 'Die noedels werden in water geweekt en met de hand dun gemaakt. Onder de Ming-dynastie beschreef Song Xu, in een boek over eten, een noedel die met twee handen wordt uitgetrokken. In de tekst staat 撦麫, chemian: ‘getrokken noedels’.',
-          fr: 'Ces nouilles-là étaient trempées dans l’eau et affinées à la main. Sous les Ming, Song Xu a noté, dans un livre sur la table, une nouille que l’on étire à deux mains. Le texte écrit 撦麫, chemian : « nouilles étirées ».'
+          fr: 'Ces nouilles-là étaient trempées dans l’eau et amincies à la main. Sous les Ming, Song Xu a décrit, dans un livre sur la cuisine, une nouille que l’on étire à deux mains. Le texte dit 撦麫, chemian : « nouilles étirées ».'
         } },
         { quote: {
           text: '漸以兩手撦長，纒絡於直指、将指、無名指間，為細條。先作沸湯，隨撦隨煑。',
           gloss: {
             zh: '两只手把面一点点扯长，绕在三根手指之间，成了细条。水先烧开，一边扯，一边下锅煮。',
             en: 'Pull it longer little by little with both hands, looping it between three fingers, until it becomes fine strands. Have the water boiling first: boil as you pull.',
-            nl: 'Trek het deeg met beide handen stukje bij beetje langer en wind het tussen drie vingers, tot het fijne draden worden. Zorg dat het water al kookt: kook terwijl je trekt.',
+            nl: 'Trek het deeg met beide handen stukje bij beetje langer en wind het tussen drie vingers, tot het fijne slierten worden. Zorg dat het water al kookt: kook terwijl je trekt.',
             fr: 'Étirer la pâte peu à peu des deux mains, en l’enroulant entre trois doigts, jusqu’à obtenir des brins fins. Avoir d’abord de l’eau bouillante : cuire à mesure que l’on étire.'
           },
           src: {
@@ -395,40 +395,40 @@ window.HELIN_STORY = {
         { p: {
           zh: '五色里排第一的，是「清」。马杰三当年下功夫的，也是这个字。条目里，汤是这样熬的：',
           en: 'The first of the five colours is “clear”. It is the same word Ma Jiesan worked on. This is how the entry describes the making of the broth:',
-          nl: 'De eerste van de vijf kleuren is ‘helder’. Het is hetzelfde woord waar Ma Jiesan zich op toelegde. Zo beschrijft het lemma hoe de bouillon wordt getrokken:',
+          nl: 'De eerste van de vijf kleuren is ‘helder’. Het is hetzelfde woord waar Ma Jiesan zich op toelegde. Zo beschrijft de fiche hoe de bouillon wordt getrokken:',
           fr: 'La première des cinq couleurs est « clair ». C’est le mot même auquel Ma Jiesan s’est attaché. Voici comment la notice décrit la préparation du bouillon :'
         } },
         { quote: {
           text: '熬煮时放入草果、姜片、花椒、肉豆蔻、丁香、胡椒、白芷等十几种调料，小火炖5—7小时，使牛肉、牛骨的鲜味溶于汤中。',
           gloss: {
-            en: 'Into the pot go tsaoko, ginger, Sichuan pepper, nutmeg, cloves, pepper, angelica root and more: over ten seasonings in all. It simmers over a low fire for five to seven hours, until the flavour of the beef and the bones has passed into the broth.',
-            nl: 'In de pot gaan tsaoko, gember, sichuanpeper, nootmuskaat, kruidnagel, peper, engelwortel en nog meer: ruim tien kruiden in totaal. Vijf tot zeven uur trekt alles op een laag vuur, tot de smaak van het vlees en de botten in de bouillon zit.',
-            fr: 'On met dans la marmite du tsao-ko, du gingembre, du poivre du Sichuan, de la muscade, du clou de girofle, du poivre, de la racine d’angélique et d’autres encore : plus de dix épices en tout. Le tout mijote à feu doux de cinq à sept heures, jusqu’à ce que la saveur du bœuf et des os soit passée dans le bouillon.'
+            en: 'Into the pot go black cardamom (tsaoko), ginger, Sichuan pepper, nutmeg, cloves, pepper, angelica root and more: over ten seasonings in all. Everything simmers over a low heat for five to seven hours, until the flavour of the beef and the bones has passed into the broth.',
+            nl: 'In de pot gaan zwarte kardemom (tsaoko), gember, sichuanpeper, nootmuskaat, kruidnagel, peper, engelwortel en nog meer: ruim tien specerijen in totaal. Vijf tot zeven uur trekt alles op een laag vuur, tot de smaak van het vlees en de beenderen in de bouillon zit.',
+            fr: 'On met dans la marmite de la cardamome noire (tsao-ko), du gingembre, du poivre du Sichuan, de la muscade, du clou de girofle, du poivre, de la racine d’angélique et d’autres encore : plus de dix épices en tout. L’ensemble mijote à feu doux pendant cinq à sept heures, jusqu’à ce que la saveur du bœuf et des os soit passée dans le bouillon.'
           },
           src: {
             zh: '中国非物质文化遗产网 · 兰州牛肉面制作技艺',
             en: 'China Intangible Cultural Heritage Network · entry on the craft of Lanzhou beef noodles',
-            nl: 'China Intangible Cultural Heritage Network · lemma over het ambacht van de Lanzhou-rundvleesnoedels',
+            nl: 'China Intangible Cultural Heritage Network · fiche over het ambacht van de Lanzhou-rundvleesnoedels',
             fr: 'China Intangible Cultural Heritage Network · notice sur le savoir-faire des nouilles au bœuf de Lanzhou'
           }
         } },
         { p: {
           zh: '我们的汤，用牛肉、牛骨和十几种香料，每天慢慢熬六个小时左右。',
           en: 'Our own broth is made with beef, beef bones and more than ten spices, and simmers slowly for about six hours every day.',
-          nl: 'Onze eigen bouillon maken we met rundvlees, runderbotten en meer dan tien kruiden. Hij trekt elke dag zo’n zes uur zachtjes.',
+          nl: 'Onze eigen bouillon maken we met rundvlees, runderbeenderen en meer dan tien specerijen. Elke dag laten we hem zo’n zes uur zachtjes trekken.',
           fr: 'Notre bouillon à nous est préparé avec du bœuf, des os de bœuf et plus de dix épices, et mijote doucement environ six heures chaque jour.'
         } },
         { p: {
           zh: '据说，马保子的店里有过一个规矩，叫「进店一碗汤」：客人一进门，伙计先端上一碗热牛肉汤，不要钱。客人觉得汤好，才坐下来吃面。',
-          en: 'Ma Baozi’s shop is said to have had a rule: “a bowl of broth at the door”. As soon as a guest came in, he was handed a bowl of hot beef broth, free of charge. Only if the broth was good did he sit down to eat.',
+          en: 'Ma Baozi’s shop is said to have had a rule: “a bowl of broth at the door”. As soon as guests came in, they were handed a bowl of hot beef broth, free of charge. Only if the broth was good did they sit down to eat.',
           nl: 'In de zaak van Ma Baozi gold naar verluidt een regel: ‘een kom bouillon bij de deur’. Wie binnenkwam, kreeg eerst een kom hete runderbouillon, gratis. Alleen als de bouillon goed was, ging de gast zitten om te eten.',
           fr: 'On raconte que l’échoppe de Ma Baozi avait une règle : « un bol de bouillon à l’entrée ». À peine entré, le client recevait un bol de bouillon de bœuf bien chaud, offert. Ce n’est que si le bouillon était bon qu’il s’asseyait pour manger.'
         } },
         { p: {
           zh: '所以面端上来，先别急着把辣油拌开。先喝一口汤。',
           en: 'So when your bowl arrives, do not stir the chilli oil in straight away. Take a sip of the broth first.',
-          nl: 'Komt je kom op tafel, roer de chili-olie er dan niet meteen door. Neem eerst een slok bouillon.',
-          fr: 'Quand votre bol arrive, n’y mêlez donc pas tout de suite l’huile pimentée. Prenez d’abord une gorgée de bouillon.'
+          nl: 'Staat je kom op tafel, roer de chili-olie er dan niet meteen door. Neem eerst een slok bouillon.',
+          fr: 'Quand votre bol arrive, ne mélangez donc pas tout de suite l’huile pimentée. Prenez d’abord une gorgée de bouillon.'
         } }
       ]
     },
@@ -436,20 +436,20 @@ window.HELIN_STORY = {
       id: 'people', sign: '手', pic: 'img/story/chopsticks.jpg', light: true,
       no: { zh: '六 · 手艺', en: '06 · The craft', nl: '06 · Het ambacht', fr: '06 · Le métier' },
       alt: { zh: '亚麻布上的一双筷子', en: 'A pair of chopsticks on linen', nl: 'Een paar eetstokjes op linnen', fr: 'Une paire de baguettes sur du lin' },
-      title: { zh: '手艺，\n是用年来算的。', en: 'A craft\nis counted in years.', nl: 'Een ambacht\ntel je in jaren.', fr: 'Un métier\nse compte en années.' },
+      title: { zh: '手艺，\n是用年来算的。', en: 'A craft\nis measured in years.', nl: 'Een ambacht\ntel je in jaren.', fr: 'Un métier\nse compte en années.' },
       body: [
         { p: {
           zh: '两千多年前的《庄子》里，有一个厨子，叫庖丁。他为文惠君解一头牛，下刀的声音，合着舞乐的节拍。文惠君赞叹：手艺竟能到这个地步！庖丁放下刀，回答说：',
-          en: 'More than two thousand years ago, the book of Zhuangzi told of a cook called Ding. He was cutting up an ox for Lord Wenhui, and the sound of his knife kept time like the music of a dance. “That skill can reach such heights!” said the lord. The cook put down his knife and answered:',
-          nl: 'Meer dan tweeduizend jaar geleden vertelde het boek Zhuangzi over een kok die Ding heette. Hij versneed een os voor heer Wenhui, en het geluid van zijn mes hield de maat als de muziek bij een dans. ‘Dat vakmanschap zo ver kan reiken!’ zei de heer. De kok legde zijn mes neer en antwoordde:',
-          fr: 'Il y a plus de deux mille ans, le livre de Zhuangzi racontait l’histoire d’un cuisinier nommé Ding. Il dépeçait un bœuf pour le prince Wenhui, et le bruit de son couteau tombait en mesure, comme la musique d’une danse. « Que l’habileté puisse aller si loin ! » dit le prince. Le cuisinier posa son couteau et répondit :'
+          en: 'More than two thousand years ago, the book of Zhuangzi told of a cook called Ding. He was cutting up an ox for Lord Wenhui, and the sound of his knife kept time like the music of a dance. “To think that skill can reach such heights!” said the lord. The cook put down his knife and answered:',
+          nl: 'Meer dan tweeduizend jaar geleden vertelde het boek Zhuangzi over een kok die Ding heette. Hij versneed een os voor heer Wenhui, en het geluid van zijn mes hield de maat als de muziek bij een dans. ‘Dat vakmanschap zo ver kan reiken!’ zei heer Wenhui. De kok legde zijn mes neer en antwoordde:',
+          fr: 'Il y a plus de deux mille ans, le livre de Zhuangzi racontait l’histoire d’un cuisinier nommé Ding. Il dépeçait un bœuf pour le prince Wenhui, et le bruit de son couteau tombait en mesure, comme la musique d’une danse. « Que la technique puisse aller si loin ! » dit le prince. Le cuisinier posa son couteau et répondit :'
         } },
         { quote: {
           text: '臣之所好者，道也，\n進乎技矣。',
           gloss: {
             zh: '我喜欢的是道，它比手艺更进了一层。',
             en: 'What your servant loves is the Way. It goes further than skill.',
-            nl: 'Wat uw dienaar liefheeft, is de Weg. Die gaat verder dan vaardigheid.',
+            nl: 'Wat uw dienaar liefheeft, is de Weg. Die gaat verder dan vakmanschap.',
             fr: 'Ce que votre serviteur aime, c’est la Voie. Elle va plus loin que la technique.'
           },
           src: {
@@ -462,13 +462,13 @@ window.HELIN_STORY = {
         { p: {
           zh: '他说，刚学的时候，眼里看见的是一整头牛；三年以后，就不再看见整头的牛了。好厨子一年换一把刀。他这一把用了十九年，解过几千头牛，刀刃还像新磨的一样。',
           en: 'When he began, he said, all he saw was the whole ox; after three years he no longer saw a whole ox. A good cook changes his knife once a year. His own had served nineteen years and cut up several thousand oxen, and its edge was as if fresh from the whetstone.',
-          nl: 'In het begin, zei hij, zag hij alleen de hele os; na drie jaar zag hij geen hele os meer. Een goede kok neemt elk jaar een nieuw mes. Het zijne was negentien jaar oud en had duizenden ossen versneden, en het lemmet was als pas van de slijpsteen.',
+          nl: 'In het begin, zei hij, zag hij alleen de hele os; na drie jaar zag hij geen hele os meer. Een goede kok neemt elk jaar een nieuw mes. Het zijne was negentien jaar oud en had duizenden ossen versneden, en het lemmet was nog zo scherp als pas geslepen.',
           fr: 'Au début, dit-il, il ne voyait que le bœuf entier ; après trois ans, il ne voyait plus de bœuf entier. Un bon cuisinier change de couteau chaque année. Le sien servait depuis dix-neuf ans, avait dépecé des milliers de bœufs, et son tranchant semblait tout juste sorti de la meule.'
         } },
         { p: {
           zh: '拉面也是这样的手艺。同一团面，到了熟手的手里，十秒钟左右就是一碗：粗细均匀，一根不断。这是练出来的。',
           en: 'Pulling noodles is a craft of the same kind. In practised hands, one piece of dough becomes a bowl of noodles in about ten seconds: every strand even, not one broken. That only comes with practice.',
-          nl: 'Noedels trekken is zo’n ambacht. In geoefende handen wordt één stuk deeg in een tiental seconden een kom noedels: elke draad even dik, geen enkele gebroken. Dat komt alleen met oefenen.',
+          nl: 'Noedels trekken is zo’n ambacht. In geoefende handen wordt één stuk deeg in een tiental seconden een kom noedels: elke sliert even dik, geen enkele gebroken. Dat lukt alleen door te oefenen.',
           fr: 'Étirer des nouilles est un métier de cette sorte. Dans des mains exercées, un pâton devient un bol de nouilles en une dizaine de secondes : des brins réguliers, pas un seul de cassé. Cela ne vient qu’avec la pratique.'
         } },
         { p: {
@@ -479,9 +479,9 @@ window.HELIN_STORY = {
         } },
         { p: {
           zh: '这碗面，我们自己爱吃，吃过一次就没有忘掉。在安特卫普找不到，我们就想自己来做，当一门手艺来做。它的根在兰州，所以我们去了兰州，在兴陇学校学：从一团面，学到一锅汤。',
-          en: 'We love this bowl ourselves; we ate it once and never forgot it. We could not find it in Antwerp, so we decided to make it, and to treat it as a craft. Its roots are in Lanzhou, so to Lanzhou we went, and learned it at the Xinglong school: from a piece of dough to a pot of broth.',
+          en: 'We love this bowl ourselves; we ate it once and never forgot it. We could not find it in Antwerp, so we decided to make it, and to treat it as a craft. Its roots are in Lanzhou, so to Lanzhou we went, and learned to make it at the Xinglong school: from a piece of dough to a pot of broth.',
           nl: 'We eten deze noedels zelf graag; we proefden ze één keer en vergaten ze niet meer. In Antwerpen vonden we ze niet, dus besloten we ze zelf te maken, als een ambacht. De wortels liggen in Lanzhou, dus gingen we naar Lanzhou en leerden het vak aan de Xinglong-school: van een stuk deeg tot een pot bouillon.',
-          fr: 'Ce bol, nous l’aimons nous-mêmes ; nous y avons goûté une fois et ne l’avons plus oublié. Nous ne le trouvions pas à Anvers, alors nous avons décidé de le faire, comme un métier. Ses racines sont à Lanzhou : nous y sommes donc allés, et nous l’avons appris à l’école Xinglong, d’un pâton jusqu’à une marmite de bouillon.'
+          fr: 'Ce bol, nous l’aimons nous-mêmes ; nous y avons goûté une fois et ne l’avons plus oublié. Nous ne le trouvions pas à Anvers, alors nous avons décidé de le faire, comme un métier. Ses racines sont à Lanzhou : nous y sommes donc allés apprendre le métier, à l’école Xinglong, du pâton à la marmite de bouillon.'
         } },
         { p: {
           zh: '庖丁的那把刀，用了十九年。我们这两双手，才刚开头。',
@@ -495,19 +495,19 @@ window.HELIN_STORY = {
       id: 'shop', sign: '阁', pic: 'img/story/window-light.jpg', light: true,
       no: { zh: '七 · 阁', en: '07 · The house', nl: '07 · Het huis', fr: '07 · La maison' },
       alt: { zh: '墙上的一格窗光', en: 'Window light on a plaster wall', nl: 'Het licht van een raam op een gepleisterde muur', fr: 'La lumière d’une fenêtre sur un mur enduit' },
-      title: { zh: '这条街，\n原是一条河。', en: 'This street\nwas once water.', nl: 'Deze straat\nwas ooit water.', fr: 'Cette rue\nétait de l’eau.' },
+      title: { zh: '这条街，\n原是一条河。', en: 'This street\nwas once water.', nl: 'Deze straat\nwas ooit water.', fr: 'Cette rue\nétait jadis de l’eau.' },
       body: [
         { p: {
           zh: '兰州在黄河边上。安特卫普也在一条河边上：斯海尔德河。Suikerrui 这条街，一头是大广场（Grote Markt），一头就是河岸。',
-          en: 'Lanzhou lies on the Yellow River. Antwerp lies on a river too: the Scheldt. The Suikerrui runs from the Grote Markt, the main square, straight down to its bank.',
+          en: 'Lanzhou lies on the Yellow River. Antwerp lies on a river too: the Scheldt. The Suikerrui runs from the Grote Markt, the main square, straight down to the river.',
           nl: 'Lanzhou ligt aan de Gele Rivier. Antwerpen ligt ook aan een rivier: de Schelde. De Suikerrui loopt van de Grote Markt recht naar de oever.',
-          fr: 'Lanzhou est au bord du fleuve Jaune. Anvers est aussi au bord d’un fleuve : l’Escaut. La Suikerrui va de la Grand-Place (Grote Markt) tout droit jusqu’à sa rive.'
+          fr: 'Lanzhou est au bord du fleuve Jaune. Anvers est aussi au bord d’un fleuve : l’Escaut. La Suikerrui va de la Grand-Place (Grote Markt) tout droit jusqu’au fleuve.'
         } },
         { p: {
           zh: '「rui」是老城里的水道。这一条，原是安特卫普第一道城墙南边的护城河：水从斯海尔德河进来，流过今天街面的正中，一直到老市政厅的后面。河上有过三座桥。',
-          en: 'A “rui” is one of the old town’s waterways. This one was the southern moat of Antwerp’s first city wall: the water came in from the Scheldt, ran down the middle of what is now the street, and went on behind the old town hall. Three bridges crossed it.',
+          en: 'A “rui” is one of the old town’s waterways. This one was the southern moat of Antwerp’s first city wall: the water came in from the Scheldt, ran down the middle of what is now the street, and on to the back of the old town hall. Three bridges crossed it.',
           nl: 'Een rui is een waterloop in de oude stad. Deze was de zuidelijke vestinggracht van de eerste Antwerpse stadsomwalling: het water kwam van de Schelde, liep door het midden van wat nu de straat is en verder tot achter het oude stadhuis. Er lagen drie bruggen over.',
-          fr: 'Un « rui » est un cours d’eau de la vieille ville. Celui-ci était le fossé sud de la première enceinte d’Anvers : l’eau venait de l’Escaut, passait au milieu de ce qui est aujourd’hui la rue et continuait jusque derrière l’ancien hôtel de ville. Trois ponts l’enjambaient.'
+          fr: '« Rui » désigne un cours d’eau de la vieille ville. Celui-ci était le fossé sud de la première enceinte d’Anvers : l’eau venait de l’Escaut, passait au milieu de ce qui est aujourd’hui la rue et continuait jusque derrière l’ancien hôtel de ville. Trois ponts l’enjambaient.'
         } },
         { quote: {
           lang: 'nl',
@@ -527,8 +527,8 @@ window.HELIN_STORY = {
         { p: {
           zh: '水盖在了底下，名字留在了上面。糖（suiker）、盐（zout）、黄油（boter）：这条街原来分三段，三个名字，都是吃的。「Suikerrui」这个名字，在 1530 到 1543 年之间第一次出现；1893 年起，整条街都用这个名字。',
           en: 'The water went under; the names stayed on top. Suiker, zout, boter (sugar, salt, butter): the street once had three stretches and three names, each one something to eat. The name “Suikerrui” first appears between 1530 and 1543; since 1893 the whole street has carried it.',
-          nl: 'Het water ging onder de grond; de namen bleven boven. Suiker, zout, boter: de straat had ooit drie stukken en drie namen, alle drie iets om te eten. De naam ‘Suikerrui’ duikt op tussen 1530 en 1543; sinds 1893 heet de hele straat zo.',
-          fr: 'L’eau est passée dessous ; les noms sont restés dessus. Suiker, zout, boter (sucre, sel, beurre) : la rue avait jadis trois tronçons et trois noms, tous des choses qui se mangent. Le nom « Suikerrui » apparaît entre 1530 et 1543 ; depuis 1893, toute la rue le porte.'
+          nl: 'Het water ging onder de grond; de namen bleven boven. Suiker, zout, boter: de straat had ooit drie stukken en drie namen, alle drie iets om te eten. De naam ‘Suikerrui’ duikt voor het eerst op tussen 1530 en 1543; sinds 1893 heet de hele straat zo.',
+          fr: 'L’eau est passée dessous ; les noms sont restés dessus. Suiker, zout, boter (sucre, sel, beurre) : la rue avait jadis trois tronçons et trois noms, ceux de trois choses qui se mangent. Le nom « Suikerrui » apparaît pour la première fois entre 1530 et 1543 ; depuis 1893, toute la rue le porte.'
         } },
         { p: {
           zh: '盖住的水道今天还在。它的入口「Ruihuis」在 21 号。',
@@ -539,14 +539,14 @@ window.HELIN_STORY = {
         { p: {
           zh: '我们在 30 号，就在街对面。这栋房子在佛兰德的遗产名录里有自己的一页：1847 年，承包商兼建筑师 Jean Baptiste Winders 为 Smets 先生设计了它，把两栋十六世纪下半叶或十七世纪上半叶的老山墙房子，改成一栋新古典式的住宅。那两栋老房子盖起来的时候，门前的水还没有盖上。',
           en: 'We are at number 30, across the street. The house has a page of its own in the Flemish heritage inventory: in 1847 the contractor and architect Jean Baptiste Winders designed it for a Mr Smets, turning two old gabled houses from the second half of the 16th or the first half of the 17th century into one neoclassical town house. When those two houses were built, the water at their door was still open to the sky.',
-          nl: 'Wij zitten op nummer 30, aan de overkant. Het huis heeft een eigen pagina in de Inventaris van het Onroerend Erfgoed: in 1847 ontwierp aannemer-architect Jean Baptiste Winders het voor de heer Smets, door twee oude diephuizen met topgevel uit de tweede helft van de 16de of de eerste helft van de 17de eeuw om te bouwen tot één neoclassicistisch burgerhuis. Toen die twee huizen gebouwd werden, lag het water voor hun deur nog open.',
-          fr: 'Nous sommes au numéro 30, en face. La maison a sa propre page dans l’inventaire flamand du patrimoine : en 1847, l’entrepreneur-architecte Jean Baptiste Winders la dessina pour un M. Smets, en réunissant deux vieilles maisons à pignon de la seconde moitié du XVIe ou de la première moitié du XVIIe siècle en une seule maison bourgeoise néoclassique. Quand ces deux maisons furent bâties, l’eau devant leur porte était encore à ciel ouvert.'
+          nl: 'Wij zitten op nummer 30, aan de overkant. Het huis heeft een eigen pagina in de Inventaris Onroerend Erfgoed: in 1847 ontwierp aannemer-architect Jean Baptiste Winders het voor de heer Smets, door twee oude diephuizen met topgevel uit de tweede helft van de 16de of de eerste helft van de 17de eeuw om te bouwen tot één neoclassicistisch burgerhuis. Toen die twee huizen gebouwd werden, lag het water voor hun deur nog open.',
+          fr: 'Nous sommes au numéro 30, en face. La maison a sa propre page dans l’inventaire flamand du patrimoine : en 1847, l’entrepreneur-architecte Jean Baptiste Winders l’a dessinée pour un M. Smets, en réunissant deux vieilles maisons à pignon de la seconde moitié du XVIe ou de la première moitié du XVIIe siècle en une seule maison bourgeoise néoclassique. Quand ces deux maisons ont été bâties, l’eau devant leur porte était encore à ciel ouvert.'
         } },
         { p: {
           zh: '店名的后两个字：临，是靠近；阁，是有楼的小屋。唐代的王勃写江边的滕王阁，有一句，正好有这两个字：',
-          en: 'The last two characters of our name: 临 (lin), to be near; 阁 (ge), a small house with an upper floor. In the Tang dynasty, Wang Bo wrote about the Pavilion of Prince Teng, which stands beside a river. One of his lines happens to hold both characters:',
-          nl: 'De laatste twee tekens van onze naam: 临 (lin), dichtbij zijn; 阁 (ge), een klein huis met een verdieping. In de Tang-dynastie schreef Wang Bo over het Paviljoen van Prins Teng, dat aan een rivier staat. In een van zijn regels staan toevallig beide tekens:',
-          fr: 'Les deux derniers caractères de notre nom : 临 (lin), être tout près ; 阁 (ge), une petite maison à étage. Sous les Tang, Wang Bo écrivit sur le pavillon du prince Teng, qui se dresse au bord d’un fleuve. L’un de ses vers contient justement ces deux caractères :'
+          en: 'The last two characters of our name: 临 (lín), to be near; 阁 (gé), a small house with an upper floor. In the Tang dynasty, Wang Bo wrote about the Pavilion of Prince Teng, which stands beside a river. One of his lines happens to hold both characters:',
+          nl: 'De laatste twee tekens van onze naam: 临 (lín), dichtbij zijn; 阁 (gé), een klein huis met een verdieping. Onder de Tang-dynastie schreef Wang Bo over het Paviljoen van Prins Teng, dat aan een rivier staat. In een van zijn regels staan toevallig beide tekens:',
+          fr: 'Les deux derniers caractères de notre nom : 临 (lín), être tout près ; 阁 (gé), une petite maison à étage. Sous les Tang, Wang Bo a écrit sur le pavillon du prince Teng, qui se dresse au bord d’un fleuve. L’un de ses vers contient justement ces deux caractères :'
         } },
         { quote: {
           text: '飛閣流丹，下臨無地。',
@@ -582,7 +582,7 @@ window.HELIN_STORY = {
   // Where every fact comes from. The page lists them under the last chapter.
   sources: [
     { url: 'https://zh.wikisource.org/wiki/說文解字/07', site: 'zh.wikisource.org',
-      t: { zh: '许慎《说文解字》卷七，禾部（东汉）。', en: 'Xu Shen, Shuowen Jiezi, chapter 7, section 禾 (Eastern Han dynasty).', nl: 'Xu Shen, Shuowen Jiezi, hoofdstuk 7, afdeling 禾 (Oostelijke Han-dynastie).', fr: 'Xu Shen, Shuowen Jiezi, chapitre 7, section 禾 (dynastie des Han orientaux).' } },
+      t: { zh: '许慎《说文解字》卷七，禾部（东汉）。', en: 'Xu Shen, Shuowen Jiezi, book 7, section 禾 (Eastern Han dynasty).', nl: 'Xu Shen, Shuowen Jiezi, boek 7, afdeling 禾 (Oostelijke Han-dynastie).', fr: 'Xu Shen, Shuowen Jiezi, livre 7, section 禾 (dynastie des Han orientaux).' } },
     { url: 'https://www.zdic.net/hans/禾', site: 'zdic.net',
       t: { zh: '段玉裁《说文解字注》「禾」条（清），其中引高诱注《淮南子》。', en: 'Duan Yucai, Shuowen Jiezi Zhu, entry 禾 (Qing dynasty), which quotes Gao You’s note on the Huainanzi.', nl: 'Duan Yucai, Shuowen Jiezi Zhu, lemma 禾 (Qing-dynastie), met de noot van Gao You bij de Huainanzi.', fr: 'Duan Yucai, Shuowen Jiezi Zhu, entrée 禾 (dynastie des Qing), qui cite la note de Gao You sur le Huainanzi.' } },
     { url: 'https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=禾', site: 'humanum.arts.cuhk.edu.hk',

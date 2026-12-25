@@ -156,6 +156,9 @@ html:not(:lang(zh)) .ch-body .note { text-align: left; text-wrap: pretty; }
 .src li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); counter-increment: src; overflow-wrap: anywhere; }
 .src li::before { content: counter(src); font: 400 13px/1.7 var(--display); color: var(--accent); }
 .src a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+/* a source link is one short word in small type: the area that can be touched is taller than the word (nothing moves) */
+.src a, .st-end .foot a { position: relative; }
+.src a::after, .st-end .foot a::after { content: ''; position: absolute; top: -15px; right: -8px; bottom: -15px; left: -8px; }
 .src .src-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 
 /* Closing: come and eat */

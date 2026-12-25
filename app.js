@@ -183,6 +183,46 @@
     return box;
   }
 
+  // The four noodle shapes, each with a few words about it. In Chinese these are two characters and the four stay
+  // in one row; in the other languages the notes are longer and the four stand two by two on a phone.
+  // Drawn under the head of the noodle section and inside the sheet of each noodle dish.
+  function typesList(lang) {
+    return h('ul', { class: lang !== 'zh' ? 'noted' : null }, D.noodleTypes.map(function (n) {
+      var note = n.note && n.note[lang];
+      return h('li', { lang: 'zh-Hans', class: note ? 'has-note' : null }, [
+        h('span', { class: 'type-name' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]),
+        note ? h('span', { class: 'type-note', lang: HTML_LANG[lang] }, [note]) : null
+      ]);
+    }));
+  }
+
+  // The group a section points to (the extras, from the noodles), wherever it stands on the menu.
+  function groupById(id) {
+    var found = null;
+    D.sections.forEach(function (sec) {
+      sec.groups.forEach(function (g) { if (g.id === id) { found = g; } });
+    });
+    return found;
+  }
+
+  // What a guest decides along with a noodle dish: the shape of the noodles and what to add.
+  // Nothing new is claimed here: both already stand on the page for the whole section, this brings them to the dish.
+  function choiceNodes(section, lang) {
+    var kids = [];
+    if (section.showNoodleTypes) {
+      kids.push(h('h3', { class: 'sheet-h' }, [D.ui.chooseNoodle[lang]]));
+      kids.push(h('div', { class: 'types in-sheet' }, [typesList(lang)]));
+    }
+    var extras = section.more && groupById(section.more.to);
+    if (extras && extras.title) {
+      kids.push(h('h3', { class: 'sheet-h' }, [extras.title[lang]]));
+      kids.push(h('ul', { class: 'variants sheet-extras' }, extras.items.map(function (x) {
+        return h('li', null, [h('span', null, [x.pendingName ? x.name.zh : x.name[lang]]), x.price ? priceNode(x.price) : null]);
+      })));
+    }
+    return kids;
+  }
+
   function allergenNodes(item, lang) {
     var ui = D.ui;
     var kids = [h('h3', { class: 'sheet-h' }, [ui.allergens[lang]])];
@@ -259,6 +299,7 @@
       })));
     }
     if (item.info && item.info[lang]) { body.push(h('p', { class: 'sheet-info' }, [item.info[lang]])); }
+    choiceNodes(section, lang).forEach(function (node) { body.push(node); });
     allergenNodes(item, lang).forEach(function (node) { body.push(node); });
     kids.push(h('div', { class: 'sheet-body' }, body));
     kids.forEach(function (node) { scroll.appendChild(node); });
@@ -396,15 +437,7 @@
     if (section.showNoodleTypes) {
       kids.push(h('div', { class: 'types' }, [
         h('p', null, [D.ui.chooseNoodle[lang]]),
-        // each shape with a few words about it. In Chinese these are two characters and the four stay in one row;
-        // in the other languages the notes are longer and the four stand two by two on a phone
-        h('ul', { class: lang !== 'zh' ? 'noted' : null }, D.noodleTypes.map(function (n) {
-          var note = n.note && n.note[lang];
-          return h('li', { lang: 'zh-Hans', class: note ? 'has-note' : null }, [
-            h('span', { class: 'type-name' }, [n.zh, lang !== 'zh' ? h('span', { lang: 'zh-Latn' }, [n.pinyin]) : null]),
-            note ? h('span', { class: 'type-note', lang: HTML_LANG[lang] }, [note]) : null
-          ]);
-        }))
+        typesList(lang)
       ]));
     }
     section.groups.forEach(function (group) { kids.push(groupNode(group, lang, section)); });

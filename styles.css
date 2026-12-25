@@ -4,6 +4,24 @@
    Since 2026-12-22: the opening screen shows the bowl itself, the menu is set as a printed menu
    (a dish shows a photo once it has one), and the page says when the shop opens. */
 
+/* A Song face for devices that have none of their own (Android phones, Windows).
+   Apple devices keep their own Songti SC and fetch nothing: it stands before "Helin Song" in --display and --song.
+   "Helin Song" = Noto Serif SC (Source Han Serif, SIL Open Font License, see fonts/OFL.txt), reduced to the characters this site uses,
+   in five parts, so that a page fetches only what it shows:
+   a = Chinese signs and the Chinese of a home page in another language; b + c = more for a story page in another language;
+   b + d = more for the Chinese home page; e = the Chinese story.
+   It holds Chinese only. Latin letters, figures and Western signs stay with the device's own serif faces: a Chinese typeface
+   draws the curly quotes, the apostrophe and the dash at full width, which tears Western words apart.
+   It is drawn at normal weight (400) also where a rule asks for 500, as on Apple devices: their Songti SC has no medium weight,
+   and that lighter headline is the look that was approved.
+   When a text gains a Chinese character that is not in these parts, that character falls back to the device's own face:
+   run check_fonts.js (it lists such characters) and make the parts again. */
+@font-face { font-family: "Helin Song"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/helin-song-a.a8761158.woff2") format("woff2"); unicode-range: U+3001-3002, U+300A-300D, U+4E00, U+4E09, U+4E1A, U+4E1D, U+4E2D, U+4E34, U+4E50, U+4E8B-4E8C, U+4E91, U+4E94-4E95, U+4EEC, U+4EFD, U+4F60, U+505A, U+5170, U+5173, U+5178, U+517B, U+51B0, U+51B7, U+51C9, U+5230, U+529B, U+52A0, U+5355, U+5377, U+53D1, U+53E3, U+53EF, U+53F6, U+5403, U+5409, U+541E, U+5496, U+54B8, U+54C1, U+5561, U+5564, U+56DB, U+56FE, U+571F, U+591A, U+5929, U+5939, U+5987, U+5B50, U+5BBD, U+5BFC, U+5C0F, U+5C71, U+5C9B, U+5DDE, U+5DE5, U+5E03, U+5E72, U+5E74, U+5E97, U+5EA6, U+5F00, U+5F85, U+6211, U+624B, U+6253, U+62C9, U+62CC, U+62DB, U+63D0, U+6545, U+6587, U+6599, U+65E0, U+65E5, U+6625, U+662F, U+666E, U+6708-6709, U+671D, U+6728, U+6761, U+6768, U+677F, U+6797, U+679C-679D, U+67A3, U+67D1, U+67E0, U+67E5, U+67FF, U+6837, U+6930, U+6A31, U+6AAC, U+6BDB, U+6C14, U+6C34, U+6C64, U+6C99, U+6CA1, U+6CB9, U+6CC9, U+6CD5, U+6CE1, U+6CFC, U+6D31, U+6D77, U+6E05, U+70B8, U+70E7, U+7247, U+724C, U+725B, U+738B, U+73AB, U+7470, U+74DC, U+7518, U+751C, U+751F, U+767D, U+7684, U+770B, U+77FF, U+786E, U+79BE, U+7A3F, U+7ACB, U+7AD9, U+7C73, U+7C89, U+7CD6, U+7D20, U+7EA2, U+7EC6, U+7ECF, U+7EFF, U+7F51, U+7F57, U+8001, U+8033, U+8089, U+808B, U+822A, U+8272, U+82AC, U+82B1, U+82CF, U+8309, U+8336, U+8349, U+8354, U+8389, U+83CA, U+83DC, U+8471, U+84DD, U+867E, U+86CB, U+897F, U+8A00, U+8BA4, U+8BD5, U+8BED, U+8C46, U+8FA3, U+8FBE, U+9152, U+9171, U+9178, U+95ED, U+9601, U+96F6, U+9732, U+9752, U+9762, U+97ED, U+987F, U+996E, U+997A, U+998D, U+9E21, U+9EC4, U+9F99, U+FF01, U+FF08-FF09, U+FF0C, U+FF1A-FF1B, U+FF1F; }
+@font-face { font-family: "Helin Song"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/helin-song-b.bc216cae.woff2") format("woff2"); unicode-range: U+4E01, U+4E0A, U+4E0D, U+4EE5, U+5148, U+548C, U+5730, U+5927, U+59CB, U+5F97, U+653E, U+65F6, U+6912, U+6CB3, U+7096, U+70C2, U+79CD, U+8C03, U+8FC7, U+9009, U+9053, U+9999, U+9EBB; }
+@font-face { font-family: "Helin Song"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/helin-song-c.1d467e55.woff2") format("woff2"); unicode-range: U+4E0B, U+4E39, U+4E4B, U+4E4E, U+4E5D, U+4E5F, U+4E8E, U+4EAE, U+4EE4, U+4F1A, U+4F55, U+4F5C, U+4F7F, U+505C, U+5165, U+5169, U+516B, U+519C, U+51E0, U+5316-5317, U+5341, U+5357, U+540D, U+5411, U+541B, U+5473, U+552F, U+5609, U+5703, U+5782, U+57CE, U+5834, U+597D, U+5982, U+59DC, U+5B70, U+5B9C, U+5C06, U+5C3A, U+5CB8, U+5E02, U+5F15, U+5FD8, U+6240, U+6280, U+6307, U+633C, U+64A6, U+65B7, U+65BC, U+6642, U+672C, U+6839, U+689D, U+6CB8, U+6D41, U+6D78, U+6E38, U+6E6F, U+6E9C, U+6EB6, U+6F38, U+706B, U+70BA, U+7121, U+7151, U+716E, U+71AC, U+7267, U+76DB, U+76E4, U+76F4, U+7701, U+77E3, U+77E5, U+79D1, U+7A37, U+7A3C, U+7A40, U+7A4B, U+7A57, U+7A7F, U+7B49, U+7BB8, U+7BC9, U+7D0D, U+7D30, U+7D61, U+7E92, U+8005, U+800C, U+8015, U+80E1, U+81E3, U+81E8, U+82B7, U+83FD, U+8449, U+853B, U+8584, U+8B02, U+8F66, U+9010, U+9032, U+91CD, U+943A, U+9577, U+957F, U+9593, U+95A3, U+95FB, U+96A8, U+98DB, U+9967, U+9A6C, U+9AA8, U+9C9C, U+9EA5, U+9EAB, U+9ECD; }
+@font-face { font-family: "Helin Song"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/helin-song-d.599e05cc.woff2") format("woff2"); unicode-range: U+4E2A, U+4E3A, U+4E86, U+4E9A, U+4ECB, U+4ECE, U+4ED6, U+4EF7, U+4EFB, U+4F20, U+4F4D, U+4F53, U+4FDD, U+4FE1, U+503C, U+5143, U+5168, U+5176, U+518D, U+5206, U+52A8, U+52FA, U+5300, U+535C, U+536B, U+539F, U+53A8, U+53EA, U+540C, U+540E, U+542B, U+544A, U+5458, U+5706, U+5728, U+5740, U+5757, U+575A, U+578B, U+589E, U+58F3, U+58F6, U+5904, U+5934, U+5976, U+5B57, U+5B83, U+5B89, U+5B8C, U+5B9A, U+5B9E, U+5C11, U+5C31, U+5C42, U+5E26, U+5FAE, U+606F, U+610F, U+6162, U+6210, U+6216, U+623F, U+6241, U+6247, U+62CD, U+654F, U+6574, U+66F4, U+6700, U+672B, U+6750, U+682A, U+683C, U+6B27, U+6B63, U+6BCF, U+6D53, U+6ED1, U+6EDA, U+70B9, U+7167, U+723D, U+7269, U+7279, U+73B0, U+7406, U+7532, U+7535, U+767E, U+76D0, U+76D6, U+786B, U+788E, U+7897, U+793A, U+7A0E, U+7A84, U+7B80, U+7C7B, U+7C97, U+7EAF, U+7ECD, U+7EDF, U+7FBD, U+80C3, U+80FD, U+8292, U+829D, U+82A5, U+82B9, U+82D7, U+8393, U+841D, U+8425, U+849C, U+8857, U+89C1, U+89C8, U+89E3, U+8BC1, U+8BC9, U+8BDD, U+8BF4, U+8BF7, U+8BFB, U+8D1D, U+8D28, U+8DB3, U+8DF3, U+8F6F, U+8FB9, U+8FD8-8FD9, U+914D, U+91CC, U+91CF, U+94FA, U+95F4, U+9875, U+987A, U+9884, U+989C, U+98DF, U+9996, U+9C7C, U+9EA6, U+9EB8; }
+@font-face { font-family: "Helin Song"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/helin-song-e.8609ffc1.woff2") format("woff2"); unicode-range: U+4E03, U+4E16, U+4E1C, U+4E24, U+4E3B, U+4E45, U+4E48-4E49, U+4E66, U+4EA7, U+4EBA, U+4EC0-4EC1, U+4ECA, U+4EE3, U+4F19, U+4F1F, U+4F4F, U+4F5B, U+5012, U+5019, U+5085, U+50CF, U+513F, U+5149, U+516D, U+5171, U+5174, U+517C, U+5185, U+5192, U+5199, U+51CC, U+51FA, U+5200, U+5203, U+5217, U+521A-521B, U+522B, U+5236, U+5242, U+524D, U+529F, U+52C3, U+52F0, U+5305, U+5343, U+5347, U+534A, U+534E, U+5356, U+5385, U+539A, U+53BB, U+53C8, U+53CA, U+53CC-53CD, U+53E4-53E5, U+53EB, U+53F3, U+53F7, U+53F9, U+5404, U+5408, U+5415, U+5468, U+54EA, U+5510, U+5546, U+5566, U+5587, U+559C-559D, U+56DE, U+56E2, U+56FD, U+573A, U+5747, U+5750, U+57F9, U+5899, U+58D5, U+58F0, U+590D, U+5916, U+592B, U+592F, U+5938, U+5956, U+59D3, U+5B54, U+5B58, U+5B66, U+5B85, U+5B8B, U+5B98, U+5BA2, U+5BB6, U+5BF9, U+5C14, U+5C4B, U+5C5E, U+5C7F, U+5DE6, U+5DF1-5DF2, U+5E08, U+5E7F, U+5E84, U+5E8F, U+5E93, U+5E95-5E96, U+5E9C, U+5EA7, U+5EFA, U+5F0F, U+5F52-5F53, U+5F55, U+5F62, U+5F69, U+5F80, U+5F88, U+5FB7, U+5FD7, U+600E, U+601D, U+6025, U+603B, U+60E0, U+60F3, U+614E, U+6218, U+624D, U+6263, U+626F, U+6279, U+627E-627F, U+628A, U+6298, U+62A4-62A5, U+62C5, U+62F1, U+6311, U+634B, U+6362, U+636E, U+6389, U+6392, U+63A5, U+63C9, U+63E1, U+63ED, U+6413, U+6454, U+64C2, U+652F, U+6536, U+6539, U+653F, U+6570, U+65AD, U+65AF-65B0, U+65B9, U+65CF, U+65E9, U+660E, U+6653, U+665A, U+667A, U+66F2, U+672F, U+6731, U+6742, U+675C, U+6765, U+6770, U+67AD, U+6807, U+680B, U+6821, U+6848, U+684C, U+6863, U+6865, U+690D, U+697C, U+6B21-6B22, U+6B47, U+6B65, U+6BB5, U+6BD4, U+6C11, U+6C41, U+6C49, U+6C5F, U+6CBF, U+6CE8, U+6D2A, U+6DEE, U+6E2F, U+6EA2, U+6ED5, U+6F06, U+70ED, U+7136, U+719F, U+71B9, U+71D5, U+7231, U+7248, U+7389, U+7528, U+7530-7531, U+753B, U+7559, U+758F, U+767B, U+76D8, U+76EE, U+773C, U+7740, U+77E9, U+7814, U+789F, U+78E8, U+793E, U+79C6, U+79CB, U+79D2, U+79F8, U+7A31, U+7A3B, U+7A76, U+7A7A, U+7A97, U+7ADF-7AE0, U+7AEF, U+7AF9, U+7B2C, U+7B4B, U+7B51, U+7B54, U+7B77, U+7B97, U+7BA1, U+7BC7, U+7C9F, U+7CAE, U+7CB1, U+7CFB, U+7EA6-7EA7, U+7EAA, U+7EC3, U+7ED5, U+7ED9, U+7F20, U+7F8E, U+8003, U+804C, U+8083, U+8131, U+81EA, U+81F3, U+821E, U+827A, U+8282, U+82BD, U+8302, U+830E, U+88C1, U+8981, U+89C4, U+89C9, U+8A89, U+8BA1, U+8BA8-8BA9, U+8BAD, U+8BB0, U+8BB2, U+8BB8, U+8BBA, U+8BBE, U+8BD1, U+8BD7, U+8BE9, U+8BF1, U+8C37, U+8C73, U+8D3E, U+8D44, U+8D5E, U+8D70, U+8D76-8D77, U+8D81, U+8DC3, U+8DDD, U+8F7D, U+8FC1, U+8FD1, U+8FDB-8FDC, U+8FDE, U+8FF0, U+9057, U+90A3, U+90E8, U+90FD, U+91CA, U+949F, U+94B1, U+94FE, U+9505, U+95E8, U+9605, U+9647, U+9662, U+9676, U+968F, U+9694, U+96C6, U+975E, U+9760, U+97F3, U+9876, U+9879, U+9886, U+9896, U+9898, U+98CE, U+9966, U+996F, U+997C, U+9986, U+998E, U+9A91, U+9AD8, U+9B4F, U+9F50; }
+
 :root {
   --paper: #EFE8DA;
   --paper-2: #E5DBC8;
@@ -23,9 +41,10 @@
   --veg: #4E6A35;
   --hot: #8E2F25;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
-  /* Headlines: a Latin serif first (it also sets the figures), then a Song face for the Chinese */
-  --display: "Helin Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Helin Song", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
-  --song: "Helin Song", "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
+  /* Headlines: a Latin serif first (it also sets the figures), then a Song face for the Chinese:
+     the device's own Songti SC where there is one (Apple), else our "Helin Song" from the fonts folder */
+  --display: "Helin Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Helin Song", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "SimSun", serif;
+  --song: "Songti SC", "Helin Song", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "STSong", "Palatino Linotype", Georgia, "SimSun", serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --nav-h: 52px;
   color-scheme: light;
@@ -60,6 +79,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .nav-in { max-width: 1248px; margin: 0 auto; height: var(--nav-h); padding: 0 10px 0 20px; display: flex; align-items: center; justify-content: space-between; }
 .nav-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; white-space: nowrap; }
 .nav-brand svg { height: 22px; width: auto; display: block; }
+.nav-brand { padding: 0 6px 0 14px; margin: 0 -6px 0 -14px; }
 .lang { display: flex; }
 .lang button { min-width: 40px; height: 44px; padding: 0 8px; border: 0; background: none; color: var(--cream-dim); font: 12px/1 var(--sans); letter-spacing: 0.08em; cursor: pointer; transition: color 0.2s ease; }
 .lang button:active { color: var(--cream); }
@@ -140,7 +160,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .jump.stuck { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
 .jump-in { max-width: 760px; margin: 0 auto; padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .jump-in::-webkit-scrollbar { display: none; }
-.jump a { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 13px; font-size: 13.5px; letter-spacing: 0.06em; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.2s ease, box-shadow 0.2s ease; }
+.jump a { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 48px; padding: 0 13px; font-size: 13.5px; letter-spacing: 0.06em; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.2s ease, box-shadow 0.2s ease; }
 .jump a:active { color: var(--ink); }
 .jump a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
 
@@ -151,7 +171,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .sec-head h2.cjk { font-size: 40px; letter-spacing: 0.14em; padding-left: 0.14em; }
 .sec-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
 .types { margin: 26px 0 0; text-align: center; }
-.types p { margin: 0; font-size: 12.5px; letter-spacing: 0.12em; color: var(--muted); }
+.types p { margin: 0; font-size: 12.5px; letter-spacing: 0.12em; color: var(--muted); text-wrap: balance; }
 .types ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; }
 .types li { padding: 0 18px; border-left: 1px solid var(--line); font: 500 19px/1.4 var(--song); }
 .types li:first-child { border-left: 0; }
@@ -240,6 +260,15 @@ html.viewing, html.sheet-open { overflow: hidden; }
 .sheet-body .variants { margin-top: 10px; }
 .sheet-info { margin: 16px 0 0; font-size: 16px; line-height: 1.75; color: var(--text); }
 .sheet-h { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.4; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+/* in the sheet of a noodle dish: the four shapes (the same list as under the section head, set to the left and a size smaller) and the extras with their prices */
+.types.in-sheet { margin: 14px 0 0; text-align: left; }
+.types.in-sheet ul { margin: 0; justify-content: flex-start; }
+.types.in-sheet li { padding: 0 16px; font-size: 17px; }
+.types.in-sheet li:first-child { padding-left: 0; }
+.types.in-sheet li.has-note { align-items: flex-start; justify-content: flex-start; }
+.sheet-body .sheet-extras { margin-top: 12px; line-height: 1.95; color: var(--text); }
+/* a sheet without a photo can now be longer than a small screen: what scrolls under the close button is covered by the sheet's own colour */
+.sheet-card.no-photo .sheet-close::before { background: var(--card); }
 .al { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .al li { padding: 6px 12px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; line-height: 1.4; font-weight: 500; }
 .sheet-soon, .sheet-none { margin: 10px 0 0; font-size: 15px; line-height: 1.6; }
@@ -277,6 +306,8 @@ html.viewing, html.sheet-open { overflow: hidden; }
   /* the four noodle shapes with their notes: two by two */
   .types ul.noted { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; gap: 16px 0; }
   .types ul.noted li:nth-child(odd) { border-left: 0; }
+  .types.in-sheet ul.noted { justify-content: start; }
+  .types.in-sheet ul.noted li:nth-child(odd) { padding-left: 0; }
 }
 
 /* The narrowest phones: the four shapes in Chinese stay in one row (they fell into three and one) */
